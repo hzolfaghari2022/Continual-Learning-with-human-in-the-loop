@@ -1,0 +1,33 @@
+\documentclass[11pt]{article}\usepackage[T1]{fontenc}\usepackage[margin=.8in]{geometry}\usepackage{graphicx,longtable,booktabs}\begin{document}\section*{Clear tracking and retention results}
+\begin{longtable}{llll}\toprule Case & No CL RMSE & CL RMSE & Accurate trials\\\midrule
+A\_90 & not available & not available & 0/0 vs 0/0\\
+B\_60 & not available & not available & 0/0 vs 0/0\\
+C\_30 & not available & not available & 0/0 vs 0/0\\
+D\_45 & not available & not available & 0/0 vs 0/0\\
+\bottomrule\end{longtable}
+\subsection*{INTEGRATION CHECK ONLY}
+This short check truncates episodes deliberately. It does not establish tracking quality or CL superiority.
+\subsection*{What the experiment asks}
+Can one controller learn later muscle-strength cases while keeping earlier tracking accurate? Read the final table for accuracy and the same-reference retention plot for forgetting. Training losses are stored in logs, but they are not the main control-performance evidence.
+\subsection*{How to read the main table}
+RMSE is elbow-angle error in degrees: lower is better. Accurate trials count both RMSE $\leq$ 0.5 degrees and peak $\leq$ 2 degrees. A method can complete a simulation yet fail the accuracy requirement. Missing or failed trial errors are never replaced by zero.
+\subsection*{What changed in the new code}
+All strengths now use the same reaches, speeds, initial conditions, shoulder/yaw settings and loads. Six fixed validation references are repeated at every checkpoint. The original authors SAC.run and PackNet learning/pruning methods are inherited unchanged. The old parallel collector and compiled outer update loop are not used. Screening has 50k new steps per case; the explicit full run has 1M.
+\subsection*{What has not changed}
+Same OpenSim plant, six fixed-excitation muscles, 5 kg payload, 28 encoded features plus known-case selector, force range 0-650 N, reward formula, SAC network/losses and source-verified PackNet implementation. This is a new controlled-strength protocol; it does not overwrite or retroactively change the previous mixed-scenario results.
+\subsection*{Flat context lines}
+Shoulder and yaw can be held fixed or prescribed; the elbow cable policy does not learn them. Zero extra downward load means no additional pulse, not no dumbbell gravity. Constant lines therefore described fixed context, not absence of elbow tracking. Those mixed-context plots have been removed from the main report.
+\subsection*{Important interpretation}
+CL may improve, tie or worsen a particular case. If both methods learn and retain well, that is a valid outcome. Initial acquisition must be established before interpreting later error as forgetting. Screening checks feasibility; it is not a publication-strength multi-seed result. The strength-only conclusion requires the new run, not the previous report.
+\subsection*{Controller in brief}
+The actor uses four 256-neuron hidden layers and outputs one cable-force action. Two critics learn action values; they are not physical arm models. Inputs include elbow state, tracking errors/reference acceleration, muscle activations/fiber lengths, force history and known load/strength/shoulder/yaw context. SAC uses FIFO replay capacity 1M, minibatch 128, Adam 0.001 and discount 0.99. PackNet protects actor weights; critics are not protected. This is not a cross-case replay-beta or CLEAR experiment.
+\subsection*{Reward}
+\paragraph{Angle tracking} exp[-(error in degrees / 5)\textasciicircum{}2]. Gives 1 at zero error; about 0.37 at 5 degrees
+\paragraph{Force size} subtract 0.01 (force / 650)\textasciicircum{}2. Softly discourages excessive cable force
+\paragraph{Force changes} subtract 0.01 (force change / 650)\textasciicircum{}2. Softly discourages abrupt changes; not a hard rate limit
+\paragraph{Velocity error} subtract 0.05 min[(velocity error / 0.5)\textasciicircum{}2,25]. Velocity error is rad/s; encourages matching motion speed
+\paragraph{Physical failure} replace normal reward by -20. Ends invalid physical trajectories; no fabricated completion
+\clearpage\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/learning_progress.pdf}
+
+Real control progress on the same fixed validation references at every checkpoint. Accurate means a completed motion with angle RMSE $\leq$ 0.5 degrees AND peak error $\leq$ 2 degrees. Gray/untrained-case interpretation follows the stated case order; a failure before acquiring a case is not forgetting. A flat 100\% line means every monitored reference continues to pass, not that the program stopped learning. This is validation, not the reserved final test.
+\end{document}
