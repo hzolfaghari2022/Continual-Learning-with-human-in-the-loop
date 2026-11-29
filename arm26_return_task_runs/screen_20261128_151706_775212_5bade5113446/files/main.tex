@@ -1,9 +1,9 @@
 \documentclass[11pt]{article}\usepackage[T1]{fontenc}\usepackage[margin=.8in]{geometry}\usepackage{graphicx,longtable,booktabs}\begin{document}\section*{Clear tracking and retention results}
 \begin{longtable}{llll}\toprule Case & No CL RMSE & CL RMSE & Accurate trials\\\midrule
-A\_90 & not available & not available & 0/0 vs 0/0\\
-B\_60 & not available & not available & 0/0 vs 0/0\\
-C\_30 & not available & not available & 0/0 vs 0/0\\
-D\_45 & not available & not available & 0/0 vs 0/0\\
+A\_90 & 29.793 & not available & 0/30 vs 0/0\\
+B\_60 & 2.257 & not available & 0/30 vs 0/0\\
+C\_30 & 1.138 & not available & 0/30 vs 0/0\\
+D\_45 & 0.216 & not available & 30/30 vs 0/0\\
 \bottomrule\end{longtable}
 \subsection*{What the experiment asks}
 Can one controller learn later muscle-strength cases while keeping earlier tracking accurate? Read the final table for accuracy and the same-reference retention plot for forgetting. Training losses are stored in logs, but they are not the main control-performance evidence.
@@ -28,4 +28,16 @@ The actor uses four 256-neuron hidden layers and outputs one cable-force action.
 \clearpage\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/learning_progress.pdf}
 
 Real control progress on the same fixed validation references at every checkpoint. Accurate means a completed motion with angle RMSE $\leq$ 0.5 degrees AND peak error $\leq$ 2 degrees. Gray/untrained-case interpretation follows the stated case order; a failure before acquiring a case is not forgetting. A flat 100\% line means every monitored reference continues to pass, not that the program stopped learning. This is validation, not the reserved final test.
+\clearpage\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/tracking_A_90.pdf}
+
+Black dashed: desired elbow angle. Orange: No CL. Blue: PackNet. Top shows whether the arm follows the motion; middle shows the error clearly even when angle curves overlap; bottom shows cable assistance. This first reserved ID was selected without using its error. Startup is retained. A failed episode ends at its recorded failure; no continuation is invented. Small visual differences may be genuine: read the full-case table alongside the example.
+\clearpage\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/tracking_B_60.pdf}
+
+Black dashed: desired elbow angle. Orange: No CL. Blue: PackNet. Top shows whether the arm follows the motion; middle shows the error clearly even when angle curves overlap; bottom shows cable assistance. This first reserved ID was selected without using its error. Startup is retained. A failed episode ends at its recorded failure; no continuation is invented. Small visual differences may be genuine: read the full-case table alongside the example.
+\clearpage\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/tracking_C_30.pdf}
+
+Black dashed: desired elbow angle. Orange: No CL. Blue: PackNet. Top shows whether the arm follows the motion; middle shows the error clearly even when angle curves overlap; bottom shows cable assistance. This first reserved ID was selected without using its error. Startup is retained. A failed episode ends at its recorded failure; no continuation is invented. Small visual differences may be genuine: read the full-case table alongside the example.
+\clearpage\includegraphics[width=\linewidth,height=.65\textheight,keepaspectratio]{figures/tracking_D_45.pdf}
+
+Black dashed: desired elbow angle. Orange: No CL. Blue: PackNet. Top shows whether the arm follows the motion; middle shows the error clearly even when angle curves overlap; bottom shows cable assistance. This first reserved ID was selected without using its error. Startup is retained. A failed episode ends at its recorded failure; no continuation is invented. Small visual differences may be genuine: read the full-case table alongside the example.
 \end{document}
