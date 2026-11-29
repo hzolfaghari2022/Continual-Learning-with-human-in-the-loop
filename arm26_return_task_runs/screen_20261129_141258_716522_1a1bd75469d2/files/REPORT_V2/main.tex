@@ -47,7 +47,7 @@ An untrained policy may fail physically. Such episodes have no invented full-mot
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-A\_90 & passes 0/6 to 0/0; RMSE pending to pending & pending & pending\\
+A\_90 & passes 0/6 to 0/6; RMSE pending to 0.6570 & pending & pending\\
 B\_60 & passes 0/6 to 0/0; RMSE pending to pending & pending & pending\\
 C\_30 & passes 0/6 to 0/0; RMSE pending to pending & pending & pending\\
 D\_45 & passes 0/6 to 0/0; RMSE pending to pending & pending & pending\\
@@ -56,6 +56,8 @@ D\_45 & passes 0/6 to 0/0; RMSE pending to pending & pending & pending\\
 \caption{Same six validation references at every checkpoint; lower error is better. Gray means the case has not yet been trained. Missing points mean at least one fixed reference was incomplete, not zero error. After learning the case, increases may indicate regression. The dashed RMSE threshold alone is not the full pass criterion. This is validation evidence from one seed.}\end{figure}
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/rl_learning_passes.pdf}
 \caption{Companion to continuous RMSE: completion, RMSE and peak limits must all pass. A flat 100\% means every monitored motion remains accurate; read the RMSE curve for changes below the pass threshold. Six motions give a coarse 16.7 percentage-point resolution; no smoothing or invented points are added.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/learning_example_A_90.pdf}
+\caption{No CL learning example on the same first fixed validation ID: A\_90\_A\_e50\_validation\_00. Gray is initial, blue is just after acquisition, orange is after later cases. This shows learning and any subsequent regression separately. Failed traces stop at recorded failure; they are not extended. For D the acquired/final checkpoints coincide.}\end{figure}
 \clearpage
 \section{Why continual learning: retention after acquisition}
 The central comparison is each method with itself: tracking immediately after learning a case versus tracking after the sequence. Final-minus-acquired RMSE above zero means regression on the same references.
@@ -70,7 +72,7 @@ Case D is last, so its acquired and final checkpoints coincide. It cannot demons
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-A\_90 & pending to pending deg; change pending; Acquisition incomplete & pending & pending\\
+A\_90 & 0.6570 to pending deg; change pending; Acquisition incomplete & pending & pending\\
 B\_60 & pending to pending deg; change pending; Acquisition incomplete & pending & pending\\
 C\_30 & pending to pending deg; change pending; Acquisition incomplete & pending & pending\\
 D\_45 & pending to pending deg; change pending; No later case & pending & pending\\
