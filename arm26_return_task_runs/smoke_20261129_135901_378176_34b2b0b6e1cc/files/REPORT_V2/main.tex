@@ -50,7 +50,7 @@ An untrained policy may fail physically. Such episodes have no invented full-mot
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
 A\_90 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & pending\\
-B\_60 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/0; RMSE pending to pending & pending\\
+B\_60 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & pending\\
 C\_30 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/0; RMSE pending to pending & pending\\
 D\_45 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/0; RMSE pending to pending & pending\\
 \bottomrule\end{longtable}\endgroup
@@ -119,6 +119,9 @@ Known strength/context and case labels are supplied by simulation. Case masks/he
 
 
 Intervals resample matched final reference episodes, not individual time points. They describe reference variability within this seed, not training-seed uncertainty. Positive EWC-minus-PackNet favors PackNet. Missing/failed pairs remain in status tables but cannot yield full RMSE differences.
+
+
+Measured maximum checkpoint change of already-protected actor kernels: 0.0000. This checks weight preservation, not overall CL superiority.
 
 
 \begin{landscape}
