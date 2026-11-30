@@ -49,10 +49,10 @@ An untrained policy may fail physically. Such episodes have no invented full-mot
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-A\_90 & passes 0/6 to 0/6; RMSE pending to 0.6570 & pending & pending\\
-B\_60 & passes 0/6 to 6/6; RMSE pending to 0.2926 & pending & pending\\
-C\_30 & passes 0/6 to 6/6; RMSE pending to 0.2191 & pending & pending\\
-D\_45 & passes 0/6 to 6/6; RMSE pending to 0.3538 & pending & pending\\
+A\_90 & passes 0/6 to 0/6; RMSE pending to 0.6570 & passes 0/6 to 0/0; RMSE pending to pending & pending\\
+B\_60 & passes 0/6 to 6/6; RMSE pending to 0.2926 & passes 0/6 to 0/0; RMSE pending to pending & pending\\
+C\_30 & passes 0/6 to 6/6; RMSE pending to 0.2191 & passes 0/6 to 0/0; RMSE pending to pending & pending\\
+D\_45 & passes 0/6 to 6/6; RMSE pending to 0.3538 & passes 0/6 to 0/0; RMSE pending to pending & pending\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/rl_learning_rmse.pdf}
 \caption{Same six validation references at every checkpoint; lower error is better. Gray means the case has not yet been trained. Missing points mean at least one fixed reference was incomplete, not zero error. After learning the case, increases may indicate regression. The dashed RMSE threshold alone is not the full pass criterion. This is validation evidence from one seed.}\end{figure}
@@ -74,10 +74,10 @@ Case D is last, so its acquired and final checkpoints coincide. It cannot demons
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-A\_90 & 0.6570 to 4.5232 deg; change 3.8662; Acquisition incomplete & pending & pending\\
-B\_60 & 0.2926 to 5.4075 deg; change 5.1149; Acquired all & pending & pending\\
-C\_30 & 0.2191 to 1.9170 deg; change 1.6979; Acquired all & pending & pending\\
-D\_45 & 0.3538 to 0.3538 deg; change 0.0000; No later case & pending & pending\\
+A\_90 & 0.6570 to 4.5232 deg; change 3.8662; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending\\
+B\_60 & 0.2926 to 5.4075 deg; change 5.1149; Acquired all & pending to pending deg; change pending; Acquisition incomplete & pending\\
+C\_30 & 0.2191 to 1.9170 deg; change 1.6979; Acquired all & pending to pending deg; change pending; Acquisition incomplete & pending\\
+D\_45 & 0.3538 to 0.3538 deg; change 0.0000; No later case & pending to pending deg; change pending; No later case & pending\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/retention_acquired_vs_final.pdf}
 \caption{Upward lines mean error increased after later-case learning. Flat low error means retention. These are the same fixed validation IDs at both endpoints, after PackNet task-end pruning/retraining. See acquired pass counts before calling a change forgetting. Incomplete suites are omitted from the mean lines, never zero-filled.}\end{figure}
@@ -135,7 +135,10 @@ D\_45 & 0 & pending & unavailable & 0 & 0 & 0\\
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}}
 \toprule Method & New steps/case & Extra updates/boundary & Wall seconds & Status\\\midrule\endhead
 No CL (SAC) & 50000 & 0 & 12633.0150 & completed\\
+PackNet + SAC & 50000 & 5000 & pending & running\\
 \bottomrule\end{longtable}\endgroup
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/packnet_capacity.pdf}
+\caption{Read-only ownership counts from the original PackNet object. At a checkpoint only owner indices below finalized\_case\_count are protected; later indices include the free pool for upcoming cases. Output heads and biases are not counted here. Allocation is not a measured importance score or proof that PackNet outperforms EWC.}\end{figure}
 \clearpage
 \section{Direct control comparison: trajectory, error and force}
 For each case, the first recorded reserved reference by ID is shown. Selection does not depend on which method wins. Full-case statistics include every recorded trial; this single trace is an illustration.
