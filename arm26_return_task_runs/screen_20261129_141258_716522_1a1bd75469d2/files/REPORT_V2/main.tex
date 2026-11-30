@@ -52,7 +52,7 @@ An untrained policy may fail physically. Such episodes have no invented full-mot
 A\_90 & passes 0/6 to 0/6; RMSE pending to 0.6570 & passes 0/6 to 3/6; RMSE pending to 0.3746 & passes 0/6 to 5/6; RMSE pending to 0.4405\\
 B\_60 & passes 0/6 to 6/6; RMSE pending to 0.2926 & passes 0/6 to 6/6; RMSE pending to 0.1882 & passes 0/6 to 6/6; RMSE pending to 0.1767\\
 C\_30 & passes 0/6 to 6/6; RMSE pending to 0.2191 & passes 0/6 to 6/6; RMSE pending to 0.2423 & passes 0/6 to 0/6; RMSE pending to 0.9739\\
-D\_45 & passes 0/6 to 6/6; RMSE pending to 0.3538 & passes 0/6 to 3/6; RMSE pending to 0.4948 & passes 0/6 to 0/0; RMSE pending to pending\\
+D\_45 & passes 0/6 to 6/6; RMSE pending to 0.3538 & passes 0/6 to 3/6; RMSE pending to 0.4948 & passes 0/6 to 6/6; RMSE pending to 0.3447\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/rl_learning_rmse.pdf}
 \caption{Same six validation references at every checkpoint; lower error is better. Gray means the case has not yet been trained. Missing points mean at least one fixed reference was incomplete, not zero error. After learning the case, increases may indicate regression. The dashed RMSE threshold alone is not the full pass criterion. This is validation evidence from one seed.}\end{figure}
@@ -74,10 +74,10 @@ Case D is last, so its acquired and final checkpoints coincide. It cannot demons
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-A\_90 & 0.6570 to 4.5232 deg; change 3.8662; Acquisition incomplete & 0.3746 to 0.3746 deg; change 0.0000; Acquisition incomplete & 0.4405 to pending deg; change pending; Acquisition incomplete\\
-B\_60 & 0.2926 to 5.4075 deg; change 5.1149; Acquired all & 0.1882 to 0.1882 deg; change 0.0000; Acquired all & 0.1767 to pending deg; change pending; Acquired all\\
-C\_30 & 0.2191 to 1.9170 deg; change 1.6979; Acquired all & 0.2423 to 0.2423 deg; change 0.0000; Acquired all & 0.9739 to pending deg; change pending; Acquisition incomplete\\
-D\_45 & 0.3538 to 0.3538 deg; change 0.0000; No later case & 0.4948 to 0.4948 deg; change 0.0000; No later case & pending to pending deg; change pending; No later case\\
+A\_90 & 0.6570 to 4.5232 deg; change 3.8662; Acquisition incomplete & 0.3746 to 0.3746 deg; change 0.0000; Acquisition incomplete & 0.4405 to 0.4197 deg; change -0.0208; Acquisition incomplete\\
+B\_60 & 0.2926 to 5.4075 deg; change 5.1149; Acquired all & 0.1882 to 0.1882 deg; change 0.0000; Acquired all & 0.1767 to 0.1757 deg; change -0.0010; Acquired all\\
+C\_30 & 0.2191 to 1.9170 deg; change 1.6979; Acquired all & 0.2423 to 0.2423 deg; change 0.0000; Acquired all & 0.9739 to 0.9738 deg; change -0.0002; Acquisition incomplete\\
+D\_45 & 0.3538 to 0.3538 deg; change 0.0000; No later case & 0.4948 to 0.4948 deg; change 0.0000; No later case & 0.3447 to 0.3447 deg; change 0.0000; No later case\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/retention_acquired_vs_final.pdf}
 \caption{Upward lines mean error increased after later-case learning. Flat low error means retention. These are the same fixed validation IDs at both endpoints, after PackNet task-end pruning/retraining. See acquired pass counts before calling a change forgetting. Incomplete suites are omitted from the mean lines, never zero-filled.}\end{figure}
