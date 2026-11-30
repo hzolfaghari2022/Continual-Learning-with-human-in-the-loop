@@ -25,10 +25,10 @@ Accuracy pass: motion RMSE \textless{}= 0.5 degrees AND motion peak error \textl
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-A\_90 & 4.5271 deg; accurate 0/30; complete 30/30 & 0.3763 deg; accurate 15/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30\\
-B\_60 & 5.4237 deg; accurate 0/30; complete 30/30 & 0.1952 deg; accurate 30/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30\\
-C\_30 & 1.9200 deg; accurate 0/30; complete 30/30 & 0.2626 deg; accurate 30/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30\\
-D\_45 & 0.3632 deg; accurate 30/30; complete 30/30 & 0.4895 deg; accurate 15/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30\\
+A\_90 & 4.5271 deg; accurate 0/30; complete 30/30 & 0.3763 deg; accurate 15/30; complete 30/30 & 0.4463 deg; accurate 23/30; complete 30/30\\
+B\_60 & 5.4237 deg; accurate 0/30; complete 30/30 & 0.1952 deg; accurate 30/30; complete 30/30 & 0.1776 deg; accurate 30/30; complete 30/30\\
+C\_30 & 1.9200 deg; accurate 0/30; complete 30/30 & 0.2626 deg; accurate 30/30; complete 30/30 & 0.9177 deg; accurate 1/30; complete 30/30\\
+D\_45 & 0.3632 deg; accurate 30/30; complete 30/30 & 0.4895 deg; accurate 15/30; complete 30/30 & 0.3647 deg; accurate 30/30; complete 30/30\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/final_case_comparison.pdf}
 \caption{All recorded final trials. Left uses a symmetric-log axis to keep small errors readable; use the table for exact values. Right exposes whether small error differences affect the declared accuracy criterion. Pending methods are not shown as zero. Completed-only errors require the completion table alongside them.}\end{figure}
@@ -134,10 +134,10 @@ EWC importance diagnostic: maximum accumulated importance at last checkpoint = 1
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}}
 \toprule Case & Complete pairs & EWC - PackNet (deg) & 95\% paired interval & PackNet lower & EWC lower & Small difference\\\midrule\endhead
-A\_90 & 0 & pending & unavailable & 0 & 0 & 0\\
-B\_60 & 0 & pending & unavailable & 0 & 0 & 0\\
-C\_30 & 0 & pending & unavailable & 0 & 0 & 0\\
-D\_45 & 0 & pending & unavailable & 0 & 0 & 0\\
+A\_90 & 30 & 0.0701 & [-0.0035, 0.1446] & 15 & 10 & 5\\
+B\_60 & 30 & -0.0176 & [-0.0261, -0.0086] & 0 & 1 & 29\\
+C\_30 & 30 & 0.6552 & [0.5622, 0.7485] & 30 & 0 & 0\\
+D\_45 & 30 & -0.1248 & [-0.1797, -0.0692] & 3 & 16 & 11\\
 \bottomrule\end{longtable}\endgroup
 \end{landscape}
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
@@ -145,7 +145,7 @@ D\_45 & 0 & pending & unavailable & 0 & 0 & 0\\
 \toprule Method & New steps/case & Extra updates/boundary & Wall seconds & Status\\\midrule\endhead
 No CL (SAC) & 50000 & 0 & 12633.0150 & completed\\
 PackNet + SAC & 50000 & 5000 & 15445.6880 & completed\\
-EWC + SAC & 50000 & 0 & pending & running\\
+EWC + SAC & 50000 & 0 & 11392.4840 & completed\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/paired_method_advantage.pdf}
 \caption{Paired episode mean differences with 95\% bootstrap intervals where at least two complete pairs exist. Positive means PackNet error is lower. The shaded display margin is not a validated equivalence zone. EWC values remain pending until EWC is run. This describes one seed and does not account for training-seed variability.}\end{figure}
