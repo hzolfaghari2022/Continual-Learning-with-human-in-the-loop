@@ -36,10 +36,10 @@ D\_45 & Late load pulse & 1.0 & 6.0\\
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-A\_90 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/0; complete 0/1\\
-B\_60 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/0; complete 0/1\\
-C\_30 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/0; complete 0/1\\
-D\_45 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/0; complete 0/1\\
+A\_90 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/1; complete 0/1\\
+B\_60 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/1; complete 0/1\\
+C\_30 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/1; complete 0/1\\
+D\_45 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/1; complete 0/1 & pending deg; accurate 0/1; complete 0/1\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/final_case_comparison.pdf}
 \caption{All recorded final trials. Left uses a symmetric-log axis to keep small errors readable; use the table for exact values. Right exposes whether small error differences affect the declared accuracy criterion. Pending methods are not shown as zero. Completed-only errors require the completion table alongside them.}\end{figure}
@@ -144,7 +144,10 @@ Intervals resample matched final reference episodes, not individual time points.
 Each change is final minus acquired RMSE on the same motions completed at both checkpoints by both methods. A positive EWC minus PackNet change means PackNet had smaller error growth. Inspect acquisition passes before interpreting change as forgetting. The last case has no subsequent training stage.
 
 
-METHOD SELECTION PENDING: scheduled final evaluations for both EWC and PackNet are not fully recorded. Do not rank unequal partial totals.
+A pass requires completion and both the RMSE and peak-error limits. EWC can have more passes even when mean completed-episode RMSE is similar. The pass counts and retention results answer different questions.
+
+
+METHOD SELECTION: Recorded final pass totals are equal. Use paired cases, retention and resource constraints to distinguish them; equal totals alone do not prove equivalence or justify a forced winner.
 
 
 Measured maximum change of previously reserved controller connections: 0.0000. This checks weight preservation, not overall CL superiority.
@@ -171,7 +174,7 @@ D\_45 & 0 & pending & unavailable & 0 & 0 & 0\\
 \toprule Method & New steps/case & Extra updates/boundary & Wall seconds & Status\\\midrule\endhead
 No CL (SAC) & 100 & 0 & 145.3910 & completed\\
 PackNet + SAC & 100 & 20 & 167.4220 & completed\\
-EWC + SAC & 100 & 0 & pending & running\\
+EWC + SAC & 100 & 0 & 173.2350 & completed\\
 \bottomrule\end{longtable}\endgroup
 \begin{landscape}
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
@@ -180,6 +183,16 @@ EWC + SAC & 100 & 0 & pending & running\\
 A\_90 & 0 & pending & pending & pending & 0/1 & 0/1\\
 B\_60 & 0 & pending & pending & pending & 0/1 & 0/1\\
 C\_30 & 0 & pending & pending & pending & 0/1 & 0/1\\
+\bottomrule\end{longtable}\endgroup
+\end{landscape}
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1567\linewidth}>{\raggedright\arraybackslash}p{0.1567\linewidth}>{\raggedright\arraybackslash}p{0.1567\linewidth}>{\raggedright\arraybackslash}p{0.1567\linewidth}>{\raggedright\arraybackslash}p{0.1567\linewidth}>{\raggedright\arraybackslash}p{0.1567\linewidth}}
+\toprule Case & Matched test motions & EWC only passes & PackNet only passes & Both pass & Neither passes\\\midrule\endhead
+A\_90 & 1 & 0 & 0 & 0 & 1\\
+B\_60 & 1 & 0 & 0 & 0 & 1\\
+C\_30 & 1 & 0 & 0 & 0 & 1\\
+D\_45 & 1 & 0 & 0 & 0 & 1\\
 \bottomrule\end{longtable}\endgroup
 \end{landscape}
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
