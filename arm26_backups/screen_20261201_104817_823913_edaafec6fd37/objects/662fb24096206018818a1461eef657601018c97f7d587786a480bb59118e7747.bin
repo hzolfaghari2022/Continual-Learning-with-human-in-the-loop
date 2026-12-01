@@ -1,0 +1,49 @@
+{
+  "name": "motion_load_interference_v1",
+  "source_template": "A_90",
+  "controls": "Same per-case references, splits, force limits and reward across methods.",
+  "changed_factor": "Strength, speed, payload, coupled shoulder motion and load timing vary across cases.",
+  "cases": {
+    "A_90": {
+      "name": "Slow reach",
+      "speed_multiplier": 0.85,
+      "payload_kg": 5.0,
+      "shoulder_gain": 0.0,
+      "load_pulses": []
+    },
+    "B_60": {
+      "name": "Fast reach",
+      "speed_multiplier": 1.35,
+      "payload_kg": 5.0,
+      "shoulder_gain": 0.0,
+      "load_pulses": []
+    },
+    "C_30": {
+      "name": "Early load pulse",
+      "speed_multiplier": 1.0,
+      "payload_kg": 4.0,
+      "shoulder_gain": 0.15,
+      "load_pulses": [
+        [
+          2.0,
+          2.0,
+          12.0
+        ]
+      ]
+    },
+    "D_45": {
+      "name": "Late load pulse",
+      "speed_multiplier": 1.0,
+      "payload_kg": 6.0,
+      "shoulder_gain": -0.15,
+      "load_pulses": [
+        [
+          7.0,
+          2.0,
+          12.0
+        ]
+      ]
+    }
+  },
+  "note": "Joint-shift stress test. Compare with the strength-only run to establish context; this design does not isolate individual factors."
+}

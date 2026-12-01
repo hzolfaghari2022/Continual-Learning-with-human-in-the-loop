@@ -21,6 +21,7 @@ Every run below contains original named files in **files/**, source, models, rep
 - [screen_20261129_141258_716522_1a1bd75469d2](screen_20261129_141258_716522_1a1bd75469d2/files/) — [manifest](screen_20261129_141258_716522_1a1bd75469d2/LATEST_MANIFEST.json)
 - [screen_20261201_100427_625420_6c2f3f065e0e](screen_20261201_100427_625420_6c2f3f065e0e/files/) — [manifest](screen_20261201_100427_625420_6c2f3f065e0e/LATEST_MANIFEST.json)
 - [screen_20261201_104300_642530_a99856ea7ae1](screen_20261201_104300_642530_a99856ea7ae1/files/) — [manifest](screen_20261201_104300_642530_a99856ea7ae1/LATEST_MANIFEST.json)
+- [screen_20261201_104817_823913_edaafec6fd37](screen_20261201_104817_823913_edaafec6fd37/files/) — [manifest](screen_20261201_104817_823913_edaafec6fd37/LATEST_MANIFEST.json)
 - [smoke_20261122_220400_289343_dd63d58f443b](smoke_20261122_220400_289343_dd63d58f443b/files/) — [manifest](smoke_20261122_220400_289343_dd63d58f443b/LATEST_MANIFEST.json)
 - [smoke_20261123_083337_128470_a60f3d8015a2](smoke_20261123_083337_128470_a60f3d8015a2/files/) — [manifest](smoke_20261123_083337_128470_a60f3d8015a2/LATEST_MANIFEST.json)
 - [smoke_20261123_123514_075998_a86a1e22dbca](smoke_20261123_123514_075998_a86a1e22dbca/files/) — [manifest](smoke_20261123_123514_075998_a86a1e22dbca/LATEST_MANIFEST.json)
