@@ -60,10 +60,10 @@ An untrained policy may fail physically. Such episodes have no invented full-mot
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-A\_90 & passes 0/6 to 6/6; RMSE pending to 0.3360 & passes 0/6 to 3/6; RMSE pending to 0.3836 & pending\\
-B\_60 & passes 0/6 to 6/6; RMSE pending to 0.2637 & passes 0/6 to 0/6; RMSE pending to 0.9939 & pending\\
-C\_30 & passes 0/6 to 0/6; RMSE pending to 0.6654 & passes 0/6 to 1/6; RMSE pending to 0.5993 & pending\\
-D\_45 & passes 0/6 to 0/6; RMSE pending to 0.6375 & passes 0/6 to 0/6; RMSE pending to 0.6552 & pending\\
+A\_90 & passes 0/6 to 6/6; RMSE pending to 0.3360 & passes 0/6 to 3/6; RMSE pending to 0.3836 & passes 0/6 to 0/0; RMSE pending to pending\\
+B\_60 & passes 0/6 to 6/6; RMSE pending to 0.2637 & passes 0/6 to 0/6; RMSE pending to 0.9939 & passes 0/6 to 0/0; RMSE pending to pending\\
+C\_30 & passes 0/6 to 0/6; RMSE pending to 0.6654 & passes 0/6 to 1/6; RMSE pending to 0.5993 & passes 0/6 to 0/0; RMSE pending to pending\\
+D\_45 & passes 0/6 to 0/6; RMSE pending to 0.6375 & passes 0/6 to 0/6; RMSE pending to 0.6552 & passes 0/6 to 0/0; RMSE pending to pending\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
@@ -94,10 +94,10 @@ Case D is last, so its acquired and final checkpoints coincide. It cannot demons
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-A\_90 & 0.3360 to pending deg; change pending; Acquired all & 0.3836 to 0.3836 deg; change 0.0000; Acquisition incomplete & pending\\
-B\_60 & 0.2637 to pending deg; change pending; Acquired all & 0.9939 to 0.9939 deg; change 0.0000; Acquisition incomplete & pending\\
-C\_30 & 0.6654 to 2.0382 deg; change 1.3728; Acquisition incomplete & 0.5993 to 0.5993 deg; change 0.0000; Acquisition incomplete & pending\\
-D\_45 & 0.6375 to 0.6375 deg; change 0.0000; No later case & 0.6552 to 0.6552 deg; change 0.0000; No later case & pending\\
+A\_90 & 0.3360 to pending deg; change pending; Acquired all & 0.3836 to 0.3836 deg; change 0.0000; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete\\
+B\_60 & 0.2637 to pending deg; change pending; Acquired all & 0.9939 to 0.9939 deg; change 0.0000; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete\\
+C\_30 & 0.6654 to 2.0382 deg; change 1.3728; Acquisition incomplete & 0.5993 to 0.5993 deg; change 0.0000; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete\\
+D\_45 & 0.6375 to 0.6375 deg; change 0.0000; No later case & 0.6552 to 0.6552 deg; change 0.0000; No later case & pending to pending deg; change pending; No later case\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/retention_acquired_vs_final.pdf}
 \caption{Upward lines mean error increased after later-case learning. Flat low error means retention. These are the same fixed validation IDs at both endpoints, after PackNet task-end pruning/retraining. See acquired pass counts before calling a change forgetting. Incomplete suites are omitted from the mean lines, never zero-filled.}\end{figure}
@@ -153,6 +153,9 @@ Measured maximum change of previously reserved controller connections: 0.0000. T
 Plain explanation: a weight is the strength of one connection inside the controller. Once PackNet finishes pruning and retraining a case, it reserves some connections and freezes them for later training. These counts explain storage allocation, not performance. The force-response figure above shows the consequence in newtons when measured. The count table excludes biases and output heads.
 
 
+EWC importance diagnostic: maximum accumulated importance at last checkpoint = 0.0000. Positive values verify importance estimation is active; they do not validate the coefficient.
+
+
 \begin{landscape}
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}}
@@ -168,6 +171,7 @@ D\_45 & 0 & pending & unavailable & 0 & 0 & 0\\
 \toprule Method & New steps/case & Extra updates/boundary & Wall seconds & Status\\\midrule\endhead
 No CL (SAC) & 50000 & 0 & 7387.3280 & completed\\
 PackNet + SAC & 50000 & 5000 & 9508.6720 & completed\\
+EWC + SAC & 50000 & 0 & pending & running\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
