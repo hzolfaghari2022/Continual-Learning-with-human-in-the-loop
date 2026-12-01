@@ -132,13 +132,19 @@
 <p>Reward guides training; it is not the same as the independent accuracy pass criterion. A policy can obtain reasonable reward while missing a strict tracking threshold. Reward tradeoffs should be assessed using both angle and force measurements.</p>
 <p>The PID reference below is model-assisted acceleration control, using the known OpenSim dynamics and stored gains. It is not a simple fixed-gain force PID. Its privileged model information must be disclosed when comparing it with the learned policy.</p>
 <p>PID is evaluated through the same force override, dynamics, timing and guard checks. It does not generate learning labels or intervene in the RL controller. Successful PID tracking would refute the claim that RL is necessary for this tracking problem; RL may still offer a different implementation/optimization tradeoff.</p>
-<p>PID reference is not yet available. Do not claim RL outperforms or is required instead of PID. Run RUN_PID_REFERENCE.py for this saved run to add the comparator without retraining RL.</p>
+<p>Positive PID-minus-learned means lower learned-controller error; negative means lower known-model PID error. This is not an equal-information, equal-tuning comparison. Timing of the complete physics server includes communication and integration, so it cannot isolate controller computation cost.</p>
 <div class="wrap"><table><tr><th>Term</th><th>Actual rule</th><th>Purpose</th></tr>
 <tr><td>Angle benefit</td><td>exp[-(angle error / 5.0)^2]</td><td>Closer tracking increases reward</td></tr>
 <tr><td>Force penalty</td><td>-0.01 (force / 650.0)^2</td><td>Discourage unnecessarily high force</td></tr>
 <tr><td>Force-change penalty</td><td>-0.01 (force change / 650.0)^2</td><td>Discourage abrupt commands; no hard rate bound</td></tr>
 <tr><td>Speed penalty</td><td>-0.05 min[(speed error / 0.5)^2, 25]</td><td>Match elbow speed; speed error is rad/s</td></tr>
 <tr><td>Physical failure</td><td>-20.0</td><td>Replace that step reward and terminate invalid episode</td></tr>
+</table></div>
+<div class="wrap"><table><tr><th>Case</th><th>Known-model PID</th><th>PID minus No CL (SAC)</th><th>PID minus PackNet + SAC</th><th>PID minus EWC + SAC</th></tr>
+<tr><td>A_90</td><td>pending deg; accurate 0/1</td><td>pending deg (0 pairs)</td><td>pending deg (0 pairs)</td><td>pending deg (0 pairs)</td></tr>
+<tr><td>B_60</td><td>pending deg; accurate 0/1</td><td>pending deg (0 pairs)</td><td>pending deg (0 pairs)</td><td>pending deg (0 pairs)</td></tr>
+<tr><td>C_30</td><td>pending deg; accurate 0/1</td><td>pending deg (0 pairs)</td><td>pending deg (0 pairs)</td><td>pending deg (0 pairs)</td></tr>
+<tr><td>D_45</td><td>pending deg; accurate 0/1</td><td>pending deg (0 pairs)</td><td>pending deg (0 pairs)</td><td>pending deg (0 pairs)</td></tr>
 </table></div>
 </section>
 <section id="s7"><h2>8. Protocol, limitations and next decisions</h2>
