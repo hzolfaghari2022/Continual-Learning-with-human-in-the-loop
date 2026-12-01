@@ -36,11 +36,13 @@ D\_45 & Late load pulse & 1.0 & 6.0\\
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-A\_90 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-B\_60 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-C\_30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-D\_45 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+A\_90 & pending deg; accurate 0/30; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+B\_60 & pending deg; accurate 0/30; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+C\_30 & 2.0272 deg; accurate 0/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+D\_45 & 0.6448 deg; accurate 0/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
 \bottomrule\end{longtable}\endgroup
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/final_case_comparison.pdf}
+\caption{All recorded final trials. Left uses a symmetric-log axis to keep small errors readable; use the table for exact values. Right exposes whether small error differences affect the declared accuracy criterion. Pending methods are not shown as zero. Completed-only errors require the completion table alongside them.}\end{figure}
 \clearpage
 \section{Why reinforcement learning, and what it actually learned}
 Motivation: learn a nonlinear feedback law from interaction and reward, rather than imitate PID commands. At each control step the actor sees state/reference/context, chooses cable force, OpenSim advances the arm, and SAC updates from stored transitions.
@@ -155,7 +157,7 @@ D\_45 & 0 & pending & unavailable & 0 & 0 & 0\\
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}}
 \toprule Method & New steps/case & Extra updates/boundary & Wall seconds & Status\\\midrule\endhead
-No CL (SAC) & 50000 & 0 & pending & running\\
+No CL (SAC) & 50000 & 0 & 7387.3280 & completed\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
@@ -174,6 +176,14 @@ For each case, the first recorded reserved reference by ID is shown. Selection d
 Desired angle is black dashed; No CL is orange; PackNet is blue; EWC is purple; the known-model PID reference is green when available. The error panel resolves differences hidden by overlapping angle curves. Cable force is the control output; shoulder/yaw/load are context and are not separate learned outputs.
 
 
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/tracking_A_90.pdf}
+\caption{A\_90 | A\_90\_A\_e50\_test\_00. Actual recorded traces, including startup. A failed physical trajectory stops at its recorded endpoint; no extrapolation or fabricated continuation. A lower force is beneficial only if acceptable tracking is maintained.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/tracking_B_60.pdf}
+\caption{B\_60 | B\_60\_A\_e50\_test\_00. Actual recorded traces, including startup. A failed physical trajectory stops at its recorded endpoint; no extrapolation or fabricated continuation. A lower force is beneficial only if acceptable tracking is maintained.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/tracking_C_30.pdf}
+\caption{C\_30 | C\_30\_A\_e50\_test\_00. Actual recorded traces, including startup. A failed physical trajectory stops at its recorded endpoint; no extrapolation or fabricated continuation. A lower force is beneficial only if acceptable tracking is maintained.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/tracking_D_45.pdf}
+\caption{D\_45 | D\_45\_A\_e50\_test\_00. Actual recorded traces, including startup. A failed physical trajectory stops at its recorded endpoint; no extrapolation or fabricated continuation. A lower force is beneficial only if acceptable tracking is maintained.}\end{figure}
 \clearpage
 \section{Reward and the PID reference}
 Reward guides training; it is not the same as the independent accuracy pass criterion. A policy can obtain reasonable reward while missing a strict tracking threshold. Reward tradeoffs should be assessed using both angle and force measurements.
@@ -197,6 +207,8 @@ Force-change penalty & -0.01 (force change / 650.0)\textasciicircum{}2 & Discour
 Speed penalty & -0.05 min[(speed error / 0.5)\textasciicircum{}2, 25] & Match elbow speed; speed error is rad/s\\
 Physical failure & -20.0 & Replace that step reward and terminate invalid episode\\
 \bottomrule\end{longtable}\endgroup
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/reward_components.pdf}
+\caption{Measured reward components averaged per step over completed final episodes; methods with failures may be survivor-biased, so use completion counts too. Penalty terms are drawn negative. This is an optimization explanation, not a substitute for tracking and force metrics.}\end{figure}
 \clearpage
 \section{Protocol, limitations and next decisions}
 Strength, speed, payload, coupled shoulder motion and load timing vary across cases.. Same per-case references, splits, force limits and reward across methods.
