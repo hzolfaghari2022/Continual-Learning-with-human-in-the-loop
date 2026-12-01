@@ -61,13 +61,14 @@ An untrained policy may fail physically. Such episodes have no invented full-mot
 A\_90 & passes 0/1 to 0/1; RMSE pending to pending & pending & pending\\
 B\_60 & passes 0/1 to 0/1; RMSE pending to pending & pending & pending\\
 C\_30 & passes 0/1 to 0/1; RMSE pending to pending & pending & pending\\
-D\_45 & passes 0/1 to 0/0; RMSE pending to pending & pending & pending\\
+D\_45 & passes 0/1 to 0/1; RMSE pending to pending & pending & pending\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Policy checkpoint & Outcome & Last recorded time (s) & End reason\\\midrule\endhead
 Initial policy & truncated & 0.20 & integration-check horizon\\
 After this case & truncated & 0.20 & integration-check horizon\\
+After all cases & truncated & 0.20 & integration-check horizon\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/rl_learning_rmse_A_B.pdf}
 \caption{Left: RMSE exists only when ALL scheduled references finish. Crosses along the bottom mean an incomplete suite; the adjacent number gives completed/expected motions. Those crosses are status marks, NOT zero error. Vertical ticks labeled no record mean evaluation data are missing. Right: completed motions at those same checkpoints. Shading marks when this case is trained; D45 is trained last, so early failures do not mean forgetting. Different line styles and hollow markers help identify overlapping methods.}\end{figure}
@@ -106,16 +107,16 @@ The declared display margin is 0.05 degrees of mean RMSE. This is an analysis co
 Measured facts below come from saved outcomes. Mechanistic explanations remain hypotheses unless a targeted ablation supports them. One training seed cannot establish a robust algorithm ranking.
 
 
-A\_90 | MEASURED: Awaiting paired results
+A\_90 | MEASURED: No CL did not pass every monitored reference at acquisition; separate incomplete learning from forgetting
 
 
-B\_60 | MEASURED: Awaiting paired results
+B\_60 | MEASURED: No CL did not pass every monitored reference at acquisition; separate incomplete learning from forgetting
 
 
-C\_30 | MEASURED: Awaiting paired results
+C\_30 | MEASURED: No CL did not pass every monitored reference at acquisition; separate incomplete learning from forgetting
 
 
-D\_45 | MEASURED: This case is trained last; it tests latest-case acquisition, not retention after later cases
+D\_45 | MEASURED: This case is trained last; it tests latest-case acquisition, not retention after later cases; No CL did not pass every monitored reference at acquisition; separate incomplete learning from forgetting
 
 
 \clearpage
@@ -159,6 +160,9 @@ No CL (SAC) & 100 & 0 & pending & running\\
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Earlier case & Method & Identical inputs & Mean force-command change (N)\\\midrule\endhead
+A\_90 & No CL (SAC) & 1 & 138.0349\\
+B\_60 & No CL (SAC) & 1 & 4.8746\\
+C\_30 & No CL (SAC) & 1 & 51.0398\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/remembered_force_response.pdf}
 \caption{The same stored initial-state input vectors are sent to the acquired and final controllers, without stepping physics. Bars show mean absolute change of the deterministic cable-force command. Zero means that force response was preserved at these probes; it does NOT mean zero tracking error or universally better control. PackNet selects the earlier case mask. These few initial-state probes are a mechanism check, not coverage of every state or a replacement for full trajectories.}\end{figure}
