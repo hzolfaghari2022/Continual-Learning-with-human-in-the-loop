@@ -75,16 +75,16 @@ Case D is last, so its acquired and final checkpoints coincide. It cannot demons
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-T01 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending\\
-T02 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending\\
-T03 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending\\
-T04 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending\\
-T05 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending\\
-T06 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending\\
-T07 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending\\
-T08 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending\\
-T09 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending\\
-T10 & pending to pending deg; change pending; No later case & pending to pending deg; change pending; No later case & pending\\
+T01 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete\\
+T02 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete\\
+T03 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete\\
+T04 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete\\
+T05 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete\\
+T06 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete\\
+T07 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete\\
+T08 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete\\
+T09 & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete & pending to pending deg; change pending; Acquisition incomplete\\
+T10 & pending to pending deg; change pending; No later case & pending to pending deg; change pending; No later case & pending to pending deg; change pending; No later case\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/retention_acquired_vs_final_1.pdf}
 \caption{Upward lines mean error increased after later-case learning. Flat low error means retention. These are the same fixed validation IDs at both endpoints, after PackNet task-end pruning/retraining. See acquired pass counts before calling a change forgetting. Incomplete suites are omitted from the mean lines, never zero-filled.}\end{figure}
@@ -121,6 +121,9 @@ Measured maximum change of previously reserved controller connections: 0.0000. T
 Plain explanation: a weight is the strength of one connection inside the controller. Once PackNet finishes pruning and retraining a case, it reserves some connections and freezes them for later training. These counts explain storage allocation, not performance. The force-response figure above shows the consequence in newtons when measured. The count table excludes biases and output heads.
 
 
+EWC importance diagnostic: maximum accumulated importance at last checkpoint = 0.0000. Positive values verify importance estimation is active; they do not validate the coefficient.
+
+
 \begin{landscape}
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}}
@@ -142,6 +145,7 @@ T10 & 0 & pending & unavailable & 0 & 0 & 0\\
 \toprule Method & New steps/case & Extra updates/boundary & Wall seconds & Status\\\midrule\endhead
 No CL (SAC) & 100 & 0 & 497.7970 & completed\\
 PackNet + SAC & 100 & 20 & 723.8750 & completed\\
+EWC + SAC & 100 & 0 & pending & running\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
@@ -203,16 +207,16 @@ An untrained policy may fail physically. Such episodes have no invented full-mot
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-T01 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & pending\\
-T02 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & pending\\
-T03 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & pending\\
-T04 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & pending\\
-T05 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & pending\\
-T06 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & pending\\
-T07 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & pending\\
-T08 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & pending\\
-T09 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & pending\\
-T10 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & pending\\
+T01 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending\\
+T02 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/0; RMSE pending to pending\\
+T03 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/0; RMSE pending to pending\\
+T04 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/0; RMSE pending to pending\\
+T05 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/0; RMSE pending to pending\\
+T06 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/0; RMSE pending to pending\\
+T07 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/0; RMSE pending to pending\\
+T08 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/0; RMSE pending to pending\\
+T09 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/0; RMSE pending to pending\\
+T10 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/0; RMSE pending to pending\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
