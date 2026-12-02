@@ -54,7 +54,7 @@ An untrained policy may fail physically. Such episodes have no invented full-mot
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
 A\_90 & passes 0/6 to 0/6; RMSE pending to 0.6332 & passes 0/6 to 6/6; RMSE pending to 0.1648 & passes 0/6 to 4/6; RMSE pending to 0.4462\\
 B\_60 & passes 0/6 to 6/6; RMSE pending to 0.2678 & passes 0/6 to 6/6; RMSE pending to 0.1234 & passes 0/6 to 6/6; RMSE pending to 0.2496\\
-C\_30 & passes 0/6 to 6/6; RMSE pending to 0.3230 & passes 0/6 to 6/6; RMSE pending to 0.1331 & passes 0/6 to 0/0; RMSE pending to pending\\
+C\_30 & passes 0/6 to 6/6; RMSE pending to 0.3230 & passes 0/6 to 6/6; RMSE pending to 0.1331 & passes 0/6 to 6/6; RMSE pending to 0.1071\\
 D\_45 & passes 0/6 to 6/6; RMSE pending to 0.0674 & passes 0/6 to 6/6; RMSE pending to 0.2163 & passes 0/6 to 0/0; RMSE pending to pending\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
@@ -88,7 +88,7 @@ Case D is last, so its acquired and final checkpoints coincide. It cannot demons
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
 A\_90 & 0.6332 to 1.8917 deg; change 1.2585; Acquisition incomplete & 0.1648 to 0.1648 deg; change 0.0000; Acquired all & 0.4462 to pending deg; change pending; Acquisition incomplete\\
 B\_60 & 0.2678 to 0.5406 deg; change 0.2728; Acquired all & 0.1234 to 0.1234 deg; change 0.0000; Acquired all & 0.2496 to pending deg; change pending; Acquired all\\
-C\_30 & 0.3230 to 0.2304 deg; change -0.0925; Acquired all & 0.1331 to 0.1331 deg; change 0.0000; Acquired all & pending to pending deg; change pending; Acquisition incomplete\\
+C\_30 & 0.3230 to 0.2304 deg; change -0.0925; Acquired all & 0.1331 to 0.1331 deg; change 0.0000; Acquired all & 0.1071 to pending deg; change pending; Acquired all\\
 D\_45 & 0.0674 to 0.0674 deg; change 0.0000; No later case & 0.2163 to 0.2163 deg; change 0.0000; No later case & pending to pending deg; change pending; No later case\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/retention_acquired_vs_final.pdf}
@@ -323,7 +323,7 @@ B\_60 & PackNet + SAC & 2e+04 & 2222 & 0.95 & 0.1234 & not reached / unavailable
 B\_60 & EWC + SAC & 5e+04 & 5115 & 0.5667 & 0.2496 & not reached / unavailable\\
 C\_30 & No CL (SAC) & 4e+04 & 2309 & 0.75 & 0.323 & not reached / unavailable\\
 C\_30 & PackNet + SAC & 2e+04 & 1397 & 0.9 & 0.1331 & not reached / unavailable\\
-C\_30 & EWC + SAC & 4e+04 & 3970 & not reached / unavailable & not reached / unavailable & not reached / unavailable\\
+C\_30 & EWC + SAC & 4e+04 & 3970 & 0.85 & 0.1071 & not reached / unavailable\\
 D\_45 & No CL (SAC) & 4e+04 & 2570 & 0.75 & 0.06737 & not reached / unavailable\\
 D\_45 & PackNet + SAC & 4e+04 & 3594 & 0.7667 & 0.2163 & not reached / unavailable\\
 D\_45 & EWC + SAC & not reached / unavailable & not reached / unavailable & not reached / unavailable & not reached / unavailable & not reached / unavailable\\
@@ -334,7 +334,7 @@ D\_45 & EWC + SAC & not reached / unavailable & not reached / unavailable & not 
 \toprule Case & PackNet fewer steps vs EWC (\%) & PackNet less wall time vs EWC (\%) & PackNet minus EWC pass AUC\\\midrule\endhead
 A\_90 & -133.3 & -67.81 & -0.2667\\
 B\_60 & 60 & 56.56 & 0.3833\\
-C\_30 & 50 & 64.8 & not reached / unavailable\\
+C\_30 & 50 & 64.8 & 0.05\\
 D\_45 & not reached / unavailable & not reached / unavailable & not reached / unavailable\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/acquisition_A_90.pdf}
