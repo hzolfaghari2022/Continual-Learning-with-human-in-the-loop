@@ -53,7 +53,7 @@ An untrained policy may fail physically. Such episodes have no invented full-mot
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
 A\_90 & passes 0/6 to 6/6; RMSE pending to 0.1622 & passes 0/6 to 6/6; RMSE pending to 0.2464 & pending\\
-B\_60 & passes 0/6 to 6/6; RMSE pending to 0.1213 & passes 0/6 to 0/0; RMSE pending to pending & pending\\
+B\_60 & passes 0/6 to 6/6; RMSE pending to 0.1213 & passes 0/6 to 6/6; RMSE pending to 0.1383 & pending\\
 C\_30 & passes 0/6 to 6/6; RMSE pending to 0.2054 & passes 0/6 to 0/0; RMSE pending to pending & pending\\
 D\_45 & passes 0/6 to 6/6; RMSE pending to 0.2392 & passes 0/6 to 0/0; RMSE pending to pending & pending\\
 \bottomrule\end{longtable}\endgroup
@@ -87,7 +87,7 @@ Case D is last, so its acquired and final checkpoints coincide. It cannot demons
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
 A\_90 & 0.1622 to pending deg; change pending; Acquired all & 0.2464 to pending deg; change pending; Acquired all & pending\\
-B\_60 & 0.1213 to 2.2217 deg; change 2.1004; Acquired all & pending to pending deg; change pending; Acquisition incomplete & pending\\
+B\_60 & 0.1213 to 2.2217 deg; change 2.1004; Acquired all & 0.1383 to pending deg; change pending; Acquired all & pending\\
 C\_30 & 0.2054 to 0.6995 deg; change 0.4941; Acquired all & pending to pending deg; change pending; Acquisition incomplete & pending\\
 D\_45 & 0.2392 to 0.2392 deg; change 0.0000; No later case & pending to pending deg; change pending; No later case & pending\\
 \bottomrule\end{longtable}\endgroup
@@ -188,6 +188,7 @@ C\_30 & No CL (SAC) & 6 & 53.3423\\
 170000 & A\_90 & 50939 & 152837\\
 180000 & A\_90 & 50939 & 152837\\
 190000 & A\_90 & 50939 & 152837\\
+200000 & A\_90, B\_60 & 101883 & 101893\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/remembered_force_response.pdf}
 \caption{The same stored initial-state input vectors are sent to the acquired and final controllers, without stepping physics. Bars show mean absolute change of the deterministic cable-force command. Zero means that force response was preserved at these probes; it does NOT mean zero tracking error or universally better control. PackNet selects the earlier case mask. These few initial-state probes are a mechanism check, not coverage of every state or a replacement for full trajectories.}\end{figure}
@@ -285,7 +286,7 @@ These are single-seed estimates. Independent scratch learning tests the benefit 
 A\_90 & No CL (SAC) & 5e+04 & 1792 & 0.8 & 0.1622 & not reached / unavailable\\
 A\_90 & PackNet + SAC & 9e+04 & 5680 & 0.6 & 0.2464 & not reached / unavailable\\
 B\_60 & No CL (SAC) & 6e+04 & 2919 & 0.6667 & 0.1213 & not reached / unavailable\\
-B\_60 & PackNet + SAC & 5e+04 & 3710 & not reached / unavailable & not reached / unavailable & not reached / unavailable\\
+B\_60 & PackNet + SAC & 5e+04 & 3710 & 0.65 & 0.1383 & not reached / unavailable\\
 C\_30 & No CL (SAC) & 4e+04 & 2675 & 0.7667 & 0.2054 & not reached / unavailable\\
 C\_30 & PackNet + SAC & not reached / unavailable & not reached / unavailable & not reached / unavailable & not reached / unavailable & not reached / unavailable\\
 D\_45 & No CL (SAC) & 9e+04 & 5965 & 0.6167 & 0.2392 & not reached / unavailable\\
