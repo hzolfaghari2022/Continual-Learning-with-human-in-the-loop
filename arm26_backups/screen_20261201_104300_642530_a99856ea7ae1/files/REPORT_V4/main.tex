@@ -55,7 +55,7 @@ An untrained policy may fail physically. Such episodes have no invented full-mot
 A\_90 & passes 0/6 to 0/6; RMSE pending to 0.6332 & passes 0/6 to 6/6; RMSE pending to 0.1648 & passes 0/6 to 4/6; RMSE pending to 0.4462\\
 B\_60 & passes 0/6 to 6/6; RMSE pending to 0.2678 & passes 0/6 to 6/6; RMSE pending to 0.1234 & passes 0/6 to 6/6; RMSE pending to 0.2496\\
 C\_30 & passes 0/6 to 6/6; RMSE pending to 0.3230 & passes 0/6 to 6/6; RMSE pending to 0.1331 & passes 0/6 to 6/6; RMSE pending to 0.1071\\
-D\_45 & passes 0/6 to 6/6; RMSE pending to 0.0674 & passes 0/6 to 6/6; RMSE pending to 0.2163 & passes 0/6 to 0/0; RMSE pending to pending\\
+D\_45 & passes 0/6 to 6/6; RMSE pending to 0.0674 & passes 0/6 to 6/6; RMSE pending to 0.2163 & passes 0/6 to 6/6; RMSE pending to 0.3098\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
@@ -86,10 +86,10 @@ Case D is last, so its acquired and final checkpoints coincide. It cannot demons
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-A\_90 & 0.6332 to 1.8917 deg; change 1.2585; Acquisition incomplete & 0.1648 to 0.1648 deg; change 0.0000; Acquired all & 0.4462 to pending deg; change pending; Acquisition incomplete\\
-B\_60 & 0.2678 to 0.5406 deg; change 0.2728; Acquired all & 0.1234 to 0.1234 deg; change 0.0000; Acquired all & 0.2496 to pending deg; change pending; Acquired all\\
-C\_30 & 0.3230 to 0.2304 deg; change -0.0925; Acquired all & 0.1331 to 0.1331 deg; change 0.0000; Acquired all & 0.1071 to pending deg; change pending; Acquired all\\
-D\_45 & 0.0674 to 0.0674 deg; change 0.0000; No later case & 0.2163 to 0.2163 deg; change 0.0000; No later case & pending to pending deg; change pending; No later case\\
+A\_90 & 0.6332 to 1.8917 deg; change 1.2585; Acquisition incomplete & 0.1648 to 0.1648 deg; change 0.0000; Acquired all & 0.4462 to 0.4498 deg; change 0.0036; Acquisition incomplete\\
+B\_60 & 0.2678 to 0.5406 deg; change 0.2728; Acquired all & 0.1234 to 0.1234 deg; change 0.0000; Acquired all & 0.2496 to 0.2162 deg; change -0.0335; Acquired all\\
+C\_30 & 0.3230 to 0.2304 deg; change -0.0925; Acquired all & 0.1331 to 0.1331 deg; change 0.0000; Acquired all & 0.1071 to 0.1062 deg; change -0.0009; Acquired all\\
+D\_45 & 0.0674 to 0.0674 deg; change 0.0000; No later case & 0.2163 to 0.2163 deg; change 0.0000; No later case & 0.3098 to 0.3098 deg; change 0.0000; No later case\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/retention_acquired_vs_final.pdf}
 \caption{Upward lines mean error increased after later-case learning. Flat low error means retention. These are the same fixed validation IDs at both endpoints, after PackNet task-end pruning/retraining. See acquired pass counts before calling a change forgetting. Incomplete suites are omitted from the mean lines, never zero-filled.}\end{figure}
@@ -136,6 +136,9 @@ Known strength/context and case labels are supplied by simulation. Case masks/he
 Intervals resample matched final reference episodes, not individual time points. They describe reference variability within this seed, not training-seed uncertainty. Positive EWC-minus-PackNet favors PackNet. Missing/failed pairs remain in status tables but cannot yield full RMSE differences.
 
 
+Each change is final minus acquired RMSE on the same motions completed at both checkpoints by both methods. A positive EWC minus PackNet change means PackNet had smaller error growth. Inspect acquisition passes before interpreting change as forgetting. The last case has no subsequent training stage.
+
+
 METHOD SELECTION PENDING: scheduled final evaluations for both EWC and PackNet are not fully recorded. Do not rank unequal partial totals.
 
 
@@ -165,15 +168,27 @@ No CL (SAC) & 100000 & 0 & 20979.4690 & completed\\
 PackNet + SAC & 100000 & 10000 & 34208.8440 & completed\\
 EWC + SAC & 100000 & 0 & pending & running\\
 \bottomrule\end{longtable}\endgroup
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}}
+\toprule Earlier case & Shared complete motions & EWC RMSE change (deg) & PackNet RMSE change (deg) & EWC minus PackNet change (deg) & EWC passes at acquisition & PackNet passes at acquisition\\\midrule\endhead
+A\_90 & 6 & 0.0036 & 0.0000 & 0.0036 & 4/6 & 6/6\\
+B\_60 & 6 & -0.0335 & 0.0000 & -0.0335 & 6/6 & 6/6\\
+C\_30 & 6 & -0.0009 & 0.0000 & -0.0009 & 6/6 & 6/6\\
+\bottomrule\end{longtable}\endgroup
+\end{landscape}
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Earlier case & Method & Identical inputs & Mean force-command change (N)\\\midrule\endhead
 A\_90 & No CL (SAC) & 6 & 97.5260\\
 A\_90 & PackNet + SAC & 6 & 0.0000\\
+A\_90 & EWC + SAC & 6 & 0.2154\\
 B\_60 & No CL (SAC) & 6 & 140.7950\\
 B\_60 & PackNet + SAC & 6 & 0.0000\\
+B\_60 & EWC + SAC & 6 & 3.0688\\
 C\_30 & No CL (SAC) & 6 & 80.3258\\
 C\_30 & PackNet + SAC & 6 & 0.0000\\
+C\_30 & EWC + SAC & 6 & 1.7080\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
@@ -326,7 +341,7 @@ C\_30 & PackNet + SAC & 2e+04 & 1397 & 0.9 & 0.1331 & not reached / unavailable\
 C\_30 & EWC + SAC & 4e+04 & 3970 & 0.85 & 0.1071 & not reached / unavailable\\
 D\_45 & No CL (SAC) & 4e+04 & 2570 & 0.75 & 0.06737 & not reached / unavailable\\
 D\_45 & PackNet + SAC & 4e+04 & 3594 & 0.7667 & 0.2163 & not reached / unavailable\\
-D\_45 & EWC + SAC & 5e+04 & 7052 & not reached / unavailable & not reached / unavailable & not reached / unavailable\\
+D\_45 & EWC + SAC & 5e+04 & 7052 & 0.8167 & 0.3098 & not reached / unavailable\\
 \bottomrule\end{longtable}\endgroup
 \end{landscape}
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
@@ -335,7 +350,7 @@ D\_45 & EWC + SAC & 5e+04 & 7052 & not reached / unavailable & not reached / una
 A\_90 & -133.3 & -67.81 & -0.2667\\
 B\_60 & 60 & 56.56 & 0.3833\\
 C\_30 & 50 & 64.8 & 0.05\\
-D\_45 & 20 & 49.04 & not reached / unavailable\\
+D\_45 & 20 & 49.04 & -0.05\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/acquisition_A_90.pdf}
 \caption{Matched validation references during acquisition. Missing RMSE points indicate at least one incomplete motion or missing evaluation. The pass panel retains physical failures as nonpasses. Scratch starts with fresh weights and receives only this case. A\_90 is the first case, so its comparison cannot show transfer from earlier cases.}\end{figure}
