@@ -28,10 +28,10 @@ Accuracy pass: motion RMSE \textless{}= 0.5 degrees AND motion peak error \textl
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-A\_90 & 1.8792 deg; accurate 0/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-B\_60 & 0.5378 deg; accurate 15/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-C\_30 & 0.2328 deg; accurate 30/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-D\_45 & 0.0663 deg; accurate 30/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+A\_90 & 1.8792 deg; accurate 0/30; complete 30/30 & 0.1575 deg; accurate 30/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30\\
+B\_60 & 0.5378 deg; accurate 15/30; complete 30/30 & 0.1283 deg; accurate 30/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30\\
+C\_30 & 0.2328 deg; accurate 30/30; complete 30/30 & 0.1230 deg; accurate 30/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30\\
+D\_45 & 0.0663 deg; accurate 30/30; complete 30/30 & 0.2149 deg; accurate 30/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/final_case_comparison.pdf}
 \caption{All recorded final trials. Left uses a symmetric-log axis to keep small errors readable; use the table for exact values. Right exposes whether small error differences affect the declared accuracy criterion. Pending methods are not shown as zero. Completed-only errors require the completion table alongside them.}\end{figure}
@@ -101,16 +101,19 @@ The declared display margin is 0.05 degrees of mean RMSE. This is an analysis co
 Measured facts below come from saved outcomes. Mechanistic explanations remain hypotheses unless a targeted ablation supports them. One training seed cannot establish a robust algorithm ranking.
 
 
-A\_90 | MEASURED: No CL did not pass every monitored reference at acquisition; separate incomplete learning from forgetting; No CL fixed-suite RMSE change after acquisition: +1.2585 degrees; PackNet fixed-suite RMSE change after acquisition: +0.0000 degrees
+A\_90 | MEASURED: Accuracy passes: 0/30 versus 30/30; No CL did not pass every monitored reference at acquisition; separate incomplete learning from forgetting; No CL fixed-suite RMSE change after acquisition: +1.2585 degrees; PackNet fixed-suite RMSE change after acquisition: +0.0000 degrees; PackNet has lower mean RMSE in this run
 
 
-B\_60 | MEASURED: No CL fixed-suite RMSE change after acquisition: +0.2728 degrees; PackNet fixed-suite RMSE change after acquisition: +0.0000 degrees
+B\_60 | MEASURED: Accuracy passes: 15/30 versus 30/30; No CL fixed-suite RMSE change after acquisition: +0.2728 degrees; PackNet fixed-suite RMSE change after acquisition: +0.0000 degrees; PackNet has lower mean RMSE in this run
 
 
-C\_30 | MEASURED: No CL fixed-suite RMSE change after acquisition: -0.0925 degrees; PackNet fixed-suite RMSE change after acquisition: +0.0000 degrees
+C\_30 | MEASURED: Accuracy passes: 30/30 versus 30/30; Both methods meet the declared tracking criterion: a pass-rate ceiling hides small error differences; No CL fixed-suite RMSE change after acquisition: -0.0925 degrees; PackNet fixed-suite RMSE change after acquisition: +0.0000 degrees; PackNet has lower mean RMSE in this run
 
 
-D\_45 | MEASURED: This case is trained last; it tests latest-case acquisition, not retention after later cases; No CL fixed-suite RMSE change after acquisition: +0.0000 degrees; PackNet fixed-suite RMSE change after acquisition: +0.0000 degrees
+D\_45 | MEASURED: Accuracy passes: 30/30 versus 30/30; Both methods meet the declared tracking criterion: a pass-rate ceiling hides small error differences; This case is trained last; it tests latest-case acquisition, not retention after later cases; No CL fixed-suite RMSE change after acquisition: +0.0000 degrees; PackNet fixed-suite RMSE change after acquisition: +0.0000 degrees; No CL has lower mean RMSE in this run
+
+
+UNVERIFIED EXPLANATIONS FOR CLOSE/NO CL-FAVORED CASES: Related motions, observed strength/context and separate case heads may let No CL reuse a representation successfully; a context/head ablation is required to attribute this; PackNet constrains available actor kernels and uses pruning/retraining plus method-specific clipping; these can trade acquisition flexibility for retention. A compute/setting-matched ablation is needed to identify the cause
 
 
 \clearpage
@@ -156,7 +159,7 @@ D\_45 & 0 & pending & unavailable & 0 & 0 & 0\\
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}}
 \toprule Method & New steps/case & Extra updates/boundary & Wall seconds & Status\\\midrule\endhead
 No CL (SAC) & 100000 & 0 & 20979.4690 & completed\\
-PackNet + SAC & 100000 & 10000 & pending & running\\
+PackNet + SAC & 100000 & 10000 & 34208.8440 & completed\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
@@ -213,6 +216,8 @@ C\_30 & PackNet + SAC & 6 & 0.0000\\
 390000 & A\_90, B\_60, C\_30 & 152828 & 50948\\
 400000 & A\_90, B\_60, C\_30 & 152828 & 50948\\
 \bottomrule\end{longtable}\endgroup
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/paired_method_advantage.pdf}
+\caption{Paired episode mean differences with 95\% bootstrap intervals where at least two complete pairs exist. Positive means PackNet error is lower. The shaded display margin is not a validated equivalence zone. EWC values remain pending until EWC is run. This describes one seed and does not account for training-seed variability.}\end{figure}
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/remembered_force_response.pdf}
 \caption{The same stored initial-state input vectors are sent to the acquired and final controllers, without stepping physics. Bars show mean absolute change of the deterministic cable-force command. Zero means that force response was preserved at these probes; it does NOT mean zero tracking error or universally better control. PackNet selects the earlier case mask. These few initial-state probes are a mechanism check, not coverage of every state or a replacement for full trajectories.}\end{figure}
 \clearpage
