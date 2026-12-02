@@ -255,7 +255,7 @@ The PID reference below is model-assisted acceleration control, using the known 
 PID is evaluated through the same force override, dynamics, timing and guard checks. It does not generate learning labels or intervene in the RL controller. Successful PID tracking would refute the claim that RL is necessary for this tracking problem; RL may still offer a different implementation/optimization tradeoff.
 
 
-PID reference is not yet available. Do not claim RL outperforms or is required instead of PID. Run RUN\_PID\_REFERENCE.py for this saved run to add the comparator without retraining RL.
+Positive PID-minus-learned means lower learned-controller error; negative means lower known-model PID error. This is not an equal-information, equal-tuning comparison. Timing of the complete physics server includes communication and integration, so it cannot isolate controller computation cost.
 
 
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
@@ -266,6 +266,14 @@ Force penalty & -0.01 (force / 650.0)\textasciicircum{}2 & Discourage unnecessar
 Force-change penalty & -0.01 (force change / 650.0)\textasciicircum{}2 & Discourage abrupt commands; no hard rate bound\\
 Speed penalty & -0.05 min[(speed error / 0.5)\textasciicircum{}2, 25] & Match elbow speed; speed error is rad/s\\
 Physical failure & -20.0 & Replace that step reward and terminate invalid episode\\
+\bottomrule\end{longtable}\endgroup
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}}
+\toprule Case & Known-model PID & PID minus No CL (SAC) & PID minus PackNet + SAC & PID minus EWC + SAC\\\midrule\endhead
+A\_90 & 0.0142 deg; accurate 30/30 & pending deg (0 pairs) & -0.3701 deg (30 pairs) & -0.2387 deg (30 pairs)\\
+B\_60 & 0.0182 deg; accurate 30/30 & pending deg (0 pairs) & -0.9914 deg (30 pairs) & -0.3336 deg (30 pairs)\\
+C\_30 & 0.0225 deg; accurate 30/30 & -2.0047 deg (30 pairs) & -0.6085 deg (30 pairs) & -0.4810 deg (30 pairs)\\
+D\_45 & 0.0163 deg; accurate 30/30 & -0.6285 deg (30 pairs) & -0.6379 deg (30 pairs) & -0.7611 deg (30 pairs)\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/reward_components.pdf}
 \caption{Measured reward components averaged per step over completed final episodes; methods with failures may be survivor-biased, so use completion counts too. Penalty terms are drawn negative. This is an optimization explanation, not a substitute for tracking and force metrics.}\end{figure}
