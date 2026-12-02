@@ -112,6 +112,9 @@ Known strength/context and case labels are supplied by simulation. Case masks/he
 Intervals resample matched final reference episodes, not individual time points. They describe reference variability within this seed, not training-seed uncertainty. Positive EWC-minus-PackNet favors PackNet. Missing/failed pairs remain in status tables but cannot yield full RMSE differences.
 
 
+Each change is final minus acquired RMSE on the same motions completed at both checkpoints by both methods. A positive EWC minus PackNet change means PackNet had smaller error growth. Inspect acquisition passes before interpreting change as forgetting. The last case has no subsequent training stage.
+
+
 METHOD SELECTION PENDING: scheduled final evaluations for both EWC and PackNet are not fully recorded. Do not rank unequal partial totals.
 
 
@@ -121,7 +124,7 @@ Measured maximum change of previously reserved controller connections: 0.0000. T
 Plain explanation: a weight is the strength of one connection inside the controller. Once PackNet finishes pruning and retraining a case, it reserves some connections and freezes them for later training. These counts explain storage allocation, not performance. The force-response figure above shows the consequence in newtons when measured. The count table excludes biases and output heads.
 
 
-EWC importance diagnostic: maximum accumulated importance at last checkpoint = 0.1848. Positive values verify importance estimation is active; they do not validate the coefficient.
+EWC importance diagnostic: maximum accumulated importance at last checkpoint = 0.2085. Positive values verify importance estimation is active; they do not validate the coefficient.
 
 
 \begin{landscape}
@@ -147,27 +150,51 @@ No CL (SAC) & 100 & 0 & 497.7970 & completed\\
 PackNet + SAC & 100 & 20 & 723.8750 & completed\\
 EWC + SAC & 100 & 0 & pending & running\\
 \bottomrule\end{longtable}\endgroup
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}}
+\toprule Earlier case & Shared complete motions & EWC RMSE change (deg) & PackNet RMSE change (deg) & EWC minus PackNet change (deg) & EWC passes at acquisition & PackNet passes at acquisition\\\midrule\endhead
+T01 & 0 & pending & pending & pending & 0/1 & 0/1\\
+T02 & 0 & pending & pending & pending & 0/1 & 0/1\\
+T03 & 0 & pending & pending & pending & 0/1 & 0/1\\
+T04 & 0 & pending & pending & pending & 0/1 & 0/1\\
+T05 & 0 & pending & pending & pending & 0/1 & 0/1\\
+T06 & 0 & pending & pending & pending & 0/1 & 0/1\\
+T07 & 0 & pending & pending & pending & 0/1 & 0/1\\
+T08 & 0 & pending & pending & pending & 0/1 & 0/1\\
+T09 & 0 & pending & pending & pending & 0/1 & 0/1\\
+\bottomrule\end{longtable}\endgroup
+\end{landscape}
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Earlier case & Method & Identical inputs & Mean force-command change (N)\\\midrule\endhead
 T01 & No CL (SAC) & 1 & 109.7907\\
 T01 & PackNet + SAC & 1 & 0.0000\\
+T01 & EWC + SAC & 1 & 15.1129\\
 T02 & No CL (SAC) & 1 & 26.4170\\
 T02 & PackNet + SAC & 1 & 0.0000\\
+T02 & EWC + SAC & 1 & 20.3618\\
 T03 & No CL (SAC) & 1 & 74.0140\\
 T03 & PackNet + SAC & 1 & 0.0000\\
+T03 & EWC + SAC & 1 & 2.1511\\
 T04 & No CL (SAC) & 1 & 43.2099\\
 T04 & PackNet + SAC & 1 & 0.0000\\
+T04 & EWC + SAC & 1 & 2.5091\\
 T05 & No CL (SAC) & 1 & 45.0872\\
 T05 & PackNet + SAC & 1 & 0.0000\\
+T05 & EWC + SAC & 1 & 8.9722\\
 T06 & No CL (SAC) & 1 & 50.8105\\
 T06 & PackNet + SAC & 1 & 0.0000\\
+T06 & EWC + SAC & 1 & 8.8344\\
 T07 & No CL (SAC) & 1 & 2.7505\\
 T07 & PackNet + SAC & 1 & 0.0000\\
+T07 & EWC + SAC & 1 & 1.3982\\
 T08 & No CL (SAC) & 1 & 27.9841\\
 T08 & PackNet + SAC & 1 & 0.0000\\
+T08 & EWC + SAC & 1 & 1.0176\\
 T09 & No CL (SAC) & 1 & 7.9002\\
 T09 & PackNet + SAC & 1 & 0.0000\\
+T09 & EWC + SAC & 1 & 5.4022\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
@@ -216,7 +243,7 @@ T06 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pendi
 T07 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending\\
 T08 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending\\
 T09 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending\\
-T10 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/0; RMSE pending to pending\\
+T10 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
