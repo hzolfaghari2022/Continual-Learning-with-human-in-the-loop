@@ -1,0 +1,386 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,graphicx,longtable,booktabs,array,pdflscape}
+\usepackage[margin=.75in]{geometry}\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.6em}
+\begin{document}\section*{Exosuit control: learning, retention and comparison}
+\section{Result at a glance}
+Question: can a force controller acquire each muscle-strength case and retain earlier tracking after later training?
+
+
+This is a MuJoCo application of the authors SAC and PackNet/EWC implementations, not a reproduction of the original robot benchmark. PackNet and EWC are CL methods; SAC is the RL learner used by every learned controller.
+
+
+No CL can legitimately match or outperform a CL method. Read acquisition, retention, accuracy passes and force outcomes separately. A low final error alone cannot establish forgetting or its prevention.
+
+
+SMOKE ONLY: deliberately truncated integration episodes; do not interpret tracking scores as research results.
+
+
+The reserved set is untouched by training. If you use its outcomes to redesign or tune the experiment, it becomes development evidence; use a new untouched holdout for a confirmatory claim.
+
+
+Native MuJoCo rigid-body dynamics with six fitted native muscle actuators, two massless attached visual cuffs and one force-controlled spatial tendon. Thelen elastic-tendon states are approximated by the native muscle model. Normalized fiber-length inputs use native inferred L0/LT. Consult the separate measured transfer validation; exact OpenSim equivalence is not claimed.
+
+
+MuJoCo XML SHA256: 352ecd7886b813e6ca0d7a7b6a68a53c96e459e5b711e87bcb949b8a24d304ac
+
+
+Scenario design recorded for this run: ten\_task\_exosuit\_v1. Domain adaptation of CW10 sequencing with original SAC/PackNet/EWC. OpenSim/MuJoCo exosuit tasks replace Meta-World robot manipulation tasks. No outcome-based task selection or guaranteed winner.
+
+
+Accuracy pass: motion RMSE \textless{}= 0.5 degrees AND motion peak error \textless{}= 2.0 degrees, with a complete valid episode. RMSE averages cover completed episodes only; inspect incomplete counts.
+
+
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
+\toprule Case & Scenario & Speed multiplier & Payload (kg)\\\midrule\endhead
+T01 & Comfortable smooth reach & 1.0 & 3.0\\
+T02 & Large-range smooth reach & 1.0 & 3.0\\
+T03 & Slow repeated reversals & 0.75 & 3.0\\
+T04 & Fast repeated reversals & 1.15 & 3.0\\
+T05 & Multifrequency tracking & 1.0 & 3.0\\
+T06 & Increasing-frequency tracking & 1.0 & 3.0\\
+T07 & Reach with heavier payload & 1.0 & 5.0\\
+T08 & Selective flexor weakness & 0.85 & 4.0\\
+T09 & Selective extensor weakness & 1.0 & 4.0\\
+T10 & Combined demand and load pulse & 0.85 & 5.0\\
+\bottomrule\end{longtable}\endgroup
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
+\toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
+T01 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1\\
+T02 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1\\
+T03 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1\\
+T04 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1\\
+T05 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1\\
+T06 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1\\
+T07 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1\\
+T08 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1\\
+T09 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1\\
+T10 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1 & pending deg; accurate 0/0; complete 0/1\\
+\bottomrule\end{longtable}\endgroup
+\clearpage
+\section{Why continual learning: retention after acquisition}
+The central comparison is each method with itself: tracking immediately after learning a case versus tracking after the sequence. Final-minus-acquired RMSE above zero means regression on the same references.
+
+
+Good final tracking by PackNet alone is insufficient. Strong evidence for retention requires adequate initial acquisition, a measurable No CL regression, and a smaller regression for the CL method on matched references.
+
+
+Case D is last, so its acquired and final checkpoints coincide. It cannot demonstrate forgetting caused by later training. CL does not have to beat No CL on D.
+
+
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
+\toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
+T01 & pending to pending deg; change pending; Acquisition incomplete & pending & pending\\
+T02 & pending to pending deg; change pending; Acquisition incomplete & pending & pending\\
+T03 & pending to pending deg; change pending; Acquisition incomplete & pending & pending\\
+T04 & pending to pending deg; change pending; Acquisition incomplete & pending & pending\\
+T05 & pending to pending deg; change pending; Acquisition incomplete & pending & pending\\
+T06 & pending to pending deg; change pending; Acquisition incomplete & pending & pending\\
+T07 & pending to pending deg; change pending; Acquisition incomplete & pending & pending\\
+T08 & pending to pending deg; change pending; Acquisition incomplete & pending & pending\\
+T09 & pending to pending deg; change pending; Acquisition incomplete & pending & pending\\
+T10 & pending to pending deg; change pending; No later case & pending & pending\\
+\bottomrule\end{longtable}\endgroup
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/retention_acquired_vs_final_1.pdf}
+\caption{Upward lines mean error increased after later-case learning. Flat low error means retention. These are the same fixed validation IDs at both endpoints, after PackNet task-end pruning/retraining. See acquired pass counts before calling a change forgetting. Incomplete suites are omitted from the mean lines, never zero-filled.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/retention_acquired_vs_final_4.pdf}
+\caption{Upward lines mean error increased after later-case learning. Flat low error means retention. These are the same fixed validation IDs at both endpoints, after PackNet task-end pruning/retraining. See acquired pass counts before calling a change forgetting. Incomplete suites are omitted from the mean lines, never zero-filled.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/retention_acquired_vs_final_7.pdf}
+\caption{Upward lines mean error increased after later-case learning. Flat low error means retention. These are the same fixed validation IDs at both endpoints, after PackNet task-end pruning/retraining. See acquired pass counts before calling a change forgetting. Incomplete suites are omitted from the mean lines, never zero-filled.}\end{figure}
+\clearpage
+\section{PackNet versus EWC: mechanism, performance and cost}
+PackNet prunes low-magnitude actor kernels, retrains and freezes earlier ownership groups. Earlier-case evaluation selects the matching mask. EWC permits parameter changes but penalizes changes to parameters assigned high Fisher importance.
+
+
+Both use the authors original SAC learner and known-case output heads. Both protect the actor only; critics remain unprotected. SAC replay is reset at case changes, so this is not CLEAR-style cross-case replay.
+
+
+EWC coefficient: 10000.0. This is a preset starting value, not the best setting for MuJoCo. A poor single-coefficient EWC run does not prove EWC is intrinsically worse. Use validation-only coefficient tuning, equal tuning budgets and multiple seeds before a strong ranking.
+
+
+The imported PackNet setting uses gradient clipping 0.00002; No CL/EWC do not. PackNet also performs extra retraining updates. Equal new simulator interactions are not equal optimization or wall-time budgets. A matched-cost/setting ablation is needed to isolate pruning from these differences.
+
+
+Known strength/context and case labels are supplied by simulation. Case masks/heads are selected using those labels; automatic identification of an unknown user condition is not implemented.
+
+
+Intervals resample matched final reference episodes, not individual time points. They describe reference variability within this seed, not training-seed uncertainty. Positive EWC-minus-PackNet favors PackNet. Missing/failed pairs remain in status tables but cannot yield full RMSE differences.
+
+
+METHOD SELECTION PENDING: scheduled final evaluations for both EWC and PackNet are not fully recorded. Do not rank unequal partial totals.
+
+
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}}
+\toprule Case & Complete pairs & EWC - PackNet (deg) & 95\% paired interval & PackNet lower & EWC lower & Small difference\\\midrule\endhead
+T01 & 0 & pending & unavailable & 0 & 0 & 0\\
+T02 & 0 & pending & unavailable & 0 & 0 & 0\\
+T03 & 0 & pending & unavailable & 0 & 0 & 0\\
+T04 & 0 & pending & unavailable & 0 & 0 & 0\\
+T05 & 0 & pending & unavailable & 0 & 0 & 0\\
+T06 & 0 & pending & unavailable & 0 & 0 & 0\\
+T07 & 0 & pending & unavailable & 0 & 0 & 0\\
+T08 & 0 & pending & unavailable & 0 & 0 & 0\\
+T09 & 0 & pending & unavailable & 0 & 0 & 0\\
+T10 & 0 & pending & unavailable & 0 & 0 & 0\\
+\bottomrule\end{longtable}\endgroup
+\end{landscape}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}}
+\toprule Method & New steps/case & Extra updates/boundary & Wall seconds & Status\\\midrule\endhead
+No CL (SAC) & 100 & 0 & pending & running\\
+\bottomrule\end{longtable}\endgroup
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
+\toprule Earlier case & Method & Identical inputs & Mean force-command change (N)\\\midrule\endhead
+\bottomrule\end{longtable}\endgroup
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/remembered_force_response_1.pdf}
+\caption{The same stored initial-state input vectors are sent to the acquired and final controllers, without stepping physics. Bars show mean absolute change of the deterministic cable-force command. Zero means that force response was preserved at these probes; it does NOT mean zero tracking error or universally better control. PackNet selects the earlier case mask. These few initial-state probes are a mechanism check, not coverage of every state or a replacement for full trajectories.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/remembered_force_response_4.pdf}
+\caption{The same stored initial-state input vectors are sent to the acquired and final controllers, without stepping physics. Bars show mean absolute change of the deterministic cable-force command. Zero means that force response was preserved at these probes; it does NOT mean zero tracking error or universally better control. PackNet selects the earlier case mask. These few initial-state probes are a mechanism check, not coverage of every state or a replacement for full trajectories.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/remembered_force_response_7.pdf}
+\caption{The same stored initial-state input vectors are sent to the acquired and final controllers, without stepping physics. Bars show mean absolute change of the deterministic cable-force command. Zero means that force response was preserved at these probes; it does NOT mean zero tracking error or universally better control. PackNet selects the earlier case mask. These few initial-state probes are a mechanism check, not coverage of every state or a replacement for full trajectories.}\end{figure}
+\clearpage
+\section{Why reinforcement learning, and what it actually learned}
+Motivation: learn a nonlinear feedback law from interaction and reward, rather than imitate PID commands. At each control step the actor sees state/reference/context, chooses cable force, MuJoCo advances the arm, and SAC updates from stored transitions.
+
+
+RL is a design choice, not a demonstrated necessity. A successful PID comparator would show that tracking alone does not require RL. Potential benefits such as avoiding online model inversion, optimizing force, or adapting across users require direct measurements.
+
+
+Learning evidence must compare the initial policy with the policy immediately after learning the SAME case on the SAME fixed references. Later error regression is analyzed separately in section 3. Critic loss and entropy are optimization diagnostics, not proof of good arm control.
+
+
+An untrained policy may fail physically. Such episodes have no invented full-motion RMSE; compare completion/pass counts and only plot completed RMSE means with their counts.
+
+
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
+\toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
+T01 & passes 0/1 to 0/1; RMSE pending to pending & pending & pending\\
+T02 & passes 0/1 to 0/0; RMSE pending to pending & pending & pending\\
+T03 & passes 0/1 to 0/0; RMSE pending to pending & pending & pending\\
+T04 & passes 0/1 to 0/0; RMSE pending to pending & pending & pending\\
+T05 & passes 0/1 to 0/0; RMSE pending to pending & pending & pending\\
+T06 & passes 0/1 to 0/0; RMSE pending to pending & pending & pending\\
+T07 & passes 0/1 to 0/0; RMSE pending to pending & pending & pending\\
+T08 & passes 0/1 to 0/0; RMSE pending to pending & pending & pending\\
+T09 & passes 0/1 to 0/0; RMSE pending to pending & pending & pending\\
+T10 & passes 0/1 to 0/0; RMSE pending to pending & pending & pending\\
+\bottomrule\end{longtable}\endgroup
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
+\toprule Policy checkpoint & Outcome & Last recorded time (s) & End reason\\\midrule\endhead
+Initial policy & truncated & 0.20 & integration-check horizon\\
+After this case & truncated & 0.20 & integration-check horizon\\
+\bottomrule\end{longtable}\endgroup
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/rl_learning_rmse_1_2.pdf}
+\caption{Left: RMSE exists only when ALL scheduled references finish. Crosses along the bottom mean an incomplete suite; the adjacent number gives completed/expected motions. Those crosses are status marks, NOT zero error. Vertical ticks labeled no record mean evaluation data are missing. Right: completed motions at those same checkpoints. Shading marks when this case is trained; The final task is trained last, so early failures do not mean forgetting. Different line styles and hollow markers help identify overlapping methods.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/rl_learning_rmse_3_4.pdf}
+\caption{Left: RMSE exists only when ALL scheduled references finish. Crosses along the bottom mean an incomplete suite; the adjacent number gives completed/expected motions. Those crosses are status marks, NOT zero error. Vertical ticks labeled no record mean evaluation data are missing. Right: completed motions at those same checkpoints. Shading marks when this case is trained; The final task is trained last, so early failures do not mean forgetting. Different line styles and hollow markers help identify overlapping methods.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/rl_learning_rmse_5_6.pdf}
+\caption{Left: RMSE exists only when ALL scheduled references finish. Crosses along the bottom mean an incomplete suite; the adjacent number gives completed/expected motions. Those crosses are status marks, NOT zero error. Vertical ticks labeled no record mean evaluation data are missing. Right: completed motions at those same checkpoints. Shading marks when this case is trained; The final task is trained last, so early failures do not mean forgetting. Different line styles and hollow markers help identify overlapping methods.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/rl_learning_rmse_7_8.pdf}
+\caption{Left: RMSE exists only when ALL scheduled references finish. Crosses along the bottom mean an incomplete suite; the adjacent number gives completed/expected motions. Those crosses are status marks, NOT zero error. Vertical ticks labeled no record mean evaluation data are missing. Right: completed motions at those same checkpoints. Shading marks when this case is trained; The final task is trained last, so early failures do not mean forgetting. Different line styles and hollow markers help identify overlapping methods.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/rl_learning_rmse_9_10.pdf}
+\caption{Left: RMSE exists only when ALL scheduled references finish. Crosses along the bottom mean an incomplete suite; the adjacent number gives completed/expected motions. Those crosses are status marks, NOT zero error. Vertical ticks labeled no record mean evaluation data are missing. Right: completed motions at those same checkpoints. Shading marks when this case is trained; The final task is trained last, so early failures do not mean forgetting. Different line styles and hollow markers help identify overlapping methods.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/rl_learning_passes_1.pdf}
+\caption{A motion passes when it completes and meets both the RMSE and peak-error limits. Each additional pass moves the curve by one motion. The shaded interval marks training on that case.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/rl_learning_passes_5.pdf}
+\caption{A motion passes when it completes and meets both the RMSE and peak-error limits. Each additional pass moves the curve by one motion. The shaded interval marks training on that case.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/rl_learning_passes_9.pdf}
+\caption{A motion passes when it completes and meets both the RMSE and peak-error limits. Each additional pass moves the curve by one motion. The shaded interval marks training on that case.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/learning_example_T01.pdf}
+\caption{No CL learning example on the same first fixed validation ID: T01\_A\_e50\_validation\_00. Gray is initial, blue is just after acquisition, orange is after later cases. This shows learning and any subsequent regression separately. Failed traces stop at recorded failure; they are not extended. For D the acquired/final checkpoints coincide.}\end{figure}
+\clearpage
+\section{System implementation and paper concepts}
+The training process runs physics in background workers with no OpenSim or MuJoCo viewer. The actor selects cable force, the simulated arm responds, and SAC updates actor/critics from transitions. PackNet or EWC modifies actor learning. A FIFO buffer inside SAC is reset at case boundaries; it is not cross-case CLEAR replay.
+
+
+After the complete comparison finishes, separate commands load a frozen deterministic actor, including its case-specific PackNet mask, for interactive viewing or movie export. Those commands perform no optimizer updates or PID fallback. Native PID remains a secondary privileged-dynamics reference.
+
+
+This is an adapted ten-stage human-assistance study. It measures average performance, acquisition, forward transfer and forgetting. It does not reproduce every experiment, task or result in Continual World, and does not establish superior performance on unobserved future tasks.
+
+
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}}
+\toprule Paper concept & Implementation here & Evidence\\\midrule\endhead
+Continual task sequence & Ten known-context stages with declared motion and muscle capacity & SCENARIOS.json and stage diagram\\
+SAC reinforcement learning & Original authors actor, critics and optimization loop & Reward/learning curves and initial-versus-trained control\\
+PackNet / EWC & Protected actor weights / importance-weighted actor penalty & Acquisition, retention, paired RMSE and cost\\
+Forward transfer & Normalized validation success AUC compared with fresh SAC & Per-stage curves and scratch comparison\\
+Average performance / Forgetting & Final mean success / post-acquisition success regression & Paper metric tables\\
+Simulation fidelity & Converted native muscles and original cable/cuff geometry & Measured OpenSim-versus-MuJoCo discrepancy\\
+\bottomrule\end{longtable}\endgroup
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/system_implementation.pdf}
+\caption{Actual execution structure. Graphics are launched separately after the study. The OpenSim comparison uses source dynamics and is explicitly labeled when rendered with MuJoCo geometry. Visual resemblance does not prove equal dynamics.}\end{figure}
+\clearpage
+\section{Individual muscle strength and model inventory}
+The supplied OpenSim source contains six Thelen2003 muscles: TRIlong, TRIlat, TRImed, BIClong, BICshort and BRA. Three joint coordinates are separate model variables; they are not extra muscles. A nine-muscle model requires its actual source file and a new validated conversion.
+
+
+MUSCLE\_STRENGTHS.json defines absolute capacity ratios for each source muscle under each case. A ratio of 0.4 means 40\% of that muscle baseline maximum force. It changes force capacity, not excitation or mechanical power in watts. MuJoCo active/passive force parameters and OpenSim maximum isometric force are scaled on fresh models and audited.
+
+
+The 28 physical inputs retain one nominal strength scalar and muscle-state features; six capacity ratios are not individually supplied as extra actor inputs. The known case selector supplies scenario identity. Native baseline peak forces are fitted parameters and can differ from the original OpenSim peak forces. Equal ratios do not remove the measured simulator discrepancy.
+
+
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.0783\linewidth}>{\raggedright\arraybackslash}p{0.0783\linewidth}>{\raggedright\arraybackslash}p{0.0783\linewidth}>{\raggedright\arraybackslash}p{0.0783\linewidth}>{\raggedright\arraybackslash}p{0.0783\linewidth}>{\raggedright\arraybackslash}p{0.0783\linewidth}>{\raggedright\arraybackslash}p{0.0783\linewidth}>{\raggedright\arraybackslash}p{0.0783\linewidth}>{\raggedright\arraybackslash}p{0.0783\linewidth}>{\raggedright\arraybackslash}p{0.0783\linewidth}>{\raggedright\arraybackslash}p{0.0783\linewidth}>{\raggedright\arraybackslash}p{0.0783\linewidth}}
+\toprule Muscle & Original peak force (N) & T01 & T02 & T03 & T04 & T05 & T06 & T07 & T08 & T09 & T10\\\midrule\endhead
+TRIlong & 798.52 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.600 & 0.300 & 0.450\\
+TRIlat & 624.30 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.600 & 0.300 & 0.450\\
+TRImed & 624.30 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.600 & 0.300 & 0.450\\
+BIClong & 624.30 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.350 & 0.600 & 0.450\\
+BICshort & 435.56 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.350 & 0.600 & 0.450\\
+BRA & 987.26 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.900 & 0.450 & 0.600 & 0.450\\
+\bottomrule\end{longtable}\endgroup
+\end{landscape}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/muscle_capacity_profiles.pdf}
+\caption{Actual scenario capacity ratios. Compare episode muscle\_strength\_audit.json files to verify that these settings were applied in the selected engine.}\end{figure}
+\clearpage
+\section{Direct control comparison: trajectory, error and force}
+For each case, the first recorded reserved reference by ID is shown. Selection does not depend on which method wins. Full-case statistics include every recorded trial; this single trace is an illustration.
+
+
+Desired angle is black dashed; No CL is orange; PackNet is blue; EWC is purple; the known-model PID reference is green when available. The error panel resolves differences hidden by overlapping angle curves. Cable force is the control output; shoulder/yaw/load are context and are not separate learned outputs.
+
+
+\clearpage
+\section{Protocol, limitations and next decisions}
+Ten declared motion/load/muscle-capacity demands. Paired references, splits, force envelope, model, learning budget and observed context across methods
+
+
+Cases describe muscle capacity; tasks describe reference trajectories and speed; episodes are complete motions under one case. Order is T01 through T10. The scenario design below describes the factors varied in this run.
+
+
+This models controlled strength changes, not distinct real patients. Muscles use fixed prescribed excitation in this setup; the policy controls the assistive cable, not muscle recruitment. The dumbbell and the additional downward force are separate loads.
+
+
+Network: four hidden layers of 256 neurons, 28 encoded physical/context features plus a ten-way known-task selector, ten output heads, one normalized action mapped to 0-650 N. Two critic networks estimate action values; they are not learned arm simulators.
+
+
+SAC: FIFO replay up to one million transitions, minibatch 128, Adam learning rate 0.001, discount 0.99, automatic entropy adjustment. Buffers and optimizer state reset at case changes; actor and critics are carried forward. Smoke intentionally uses smaller buffers/batches and short episodes.
+
+
+Original upstream executable/text files are hash-verified. Learner losses, original SAC.run loop, PackNet pruning/retraining and EWC importance/penalty code are unchanged. OpenSim environment binding, reward, scenario catalog, evaluation, diagnostics, reports and storage are local adapters.
+
+
+One active training environment preserves the original authors collector. Neural training requires CUDA; MuJoCo dynamics are CPU. GPU use alone cannot accelerate CPU physics or prove a speedup.
+
+
+Forward transfer is not established by this comparison. It requires an otherwise matched train-from-scratch reference for each later case and learning-curve comparison. Unseen-user generalization, real-exosuit safety and multi-seed robustness are also not established.
+
+
+Next decisions: if initial acquisition is poor, investigate learning budget and validation behavior; if both methods retain well, report that result; if EWC underperforms, tune its coefficient using validation only and retest with equal tuning budgets; replicate the locked protocol across independent seeds before publication-strength conclusions.
+
+
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1567\linewidth}>{\raggedright\arraybackslash}p{0.1567\linewidth}>{\raggedright\arraybackslash}p{0.1567\linewidth}>{\raggedright\arraybackslash}p{0.1567\linewidth}>{\raggedright\arraybackslash}p{0.1567\linewidth}>{\raggedright\arraybackslash}p{0.1567\linewidth}}
+\toprule Case & Motion/load & Speed multiplier & Payload (kg) & Shoulder gain & Load pulse (template onset s, duration s, peak N)\\\midrule\endhead
+T01 & Comfortable smooth reach & 1.0 & 3.0 & not recorded & []\\
+T02 & Large-range smooth reach & 1.0 & 3.0 & not recorded & []\\
+T03 & Slow repeated reversals & 0.75 & 3.0 & not recorded & []\\
+T04 & Fast repeated reversals & 1.15 & 3.0 & not recorded & []\\
+T05 & Multifrequency tracking & 1.0 & 3.0 & not recorded & []\\
+T06 & Increasing-frequency tracking & 1.0 & 3.0 & not recorded & []\\
+T07 & Reach with heavier payload & 1.0 & 5.0 & not recorded & []\\
+T08 & Selective flexor weakness & 0.85 & 4.0 & not recorded & []\\
+T09 & Selective extensor weakness & 1.0 & 4.0 & not recorded & []\\
+T10 & Combined demand and load pulse & 0.85 & 5.0 & not recorded & [[3.0, 2.0, 8.0]]\\
+\bottomrule\end{longtable}\endgroup
+\end{landscape}
+\clearpage
+\section{Native MuJoCo model and measured OpenSim discrepancy}
+The source configuration contains two massless visual cuffs and one cable, with six human muscles. The native model preserves the rigid-body data and explicit cable attachment points. Thelen elastic-tendon dynamics are approximated by fitted native MuJoCo muscle actuators.
+
+
+A native-model PID success measures controllability. A matched-force experiment measures response differences between simulators. These answer different questions. The full measured transfer report is included in the package transfer\_validation directory. Native-policy results in this report should not be presented as reproduced OpenSim outcomes.
+
+
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}}
+\toprule Strength & Shared matched-force horizon (s) & Angle difference RMSE (deg) & OpenSim outcome & MuJoCo outcome\\\midrule\endhead
+0.9 & 1.1800 & 40.8454 & truncated & failed\\
+0.6 & 1.4200 & 39.8525 & truncated & failed\\
+0.3 & 1.9200 & 33.8300 & truncated & failed\\
+0.45 & 1.6000 & 37.0612 & truncated & failed\\
+\bottomrule\end{longtable}\endgroup
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
+\toprule Native feedback strength & Status & RMSE (deg) & Peak (deg)\\\midrule\endhead
+0.9 & completed & 0.0094 & 0.0220\\
+0.6 & completed & 0.0090 & 0.0210\\
+0.3 & completed & 0.0088 & 0.0201\\
+0.45 & completed & 0.0089 & 0.0205\\
+\bottomrule\end{longtable}\endgroup
+\clearpage
+\section{When No CL is close or better: evidence and possible explanations}
+The declared display margin is 0.05 degrees of mean RMSE. This is an analysis convention, not a clinically validated threshold or an equivalence test. Report exact errors and pass counts.
+
+
+Measured facts below come from saved outcomes. Mechanistic explanations remain hypotheses unless a targeted ablation supports them. One training seed cannot establish a robust algorithm ranking.
+
+
+T01 | MEASURED: Awaiting paired results
+
+
+T02 | MEASURED: Awaiting paired results
+
+
+T03 | MEASURED: Awaiting paired results
+
+
+T04 | MEASURED: Awaiting paired results
+
+
+T05 | MEASURED: Awaiting paired results
+
+
+T06 | MEASURED: Awaiting paired results
+
+
+T07 | MEASURED: Awaiting paired results
+
+
+T08 | MEASURED: Awaiting paired results
+
+
+T09 | MEASURED: Awaiting paired results
+
+
+T10 | MEASURED: This case is trained last; it tests latest-case acquisition, not retention after later cases
+
+
+\clearpage
+\section{Reward and the PID reference}
+Reward guides training; it is not the same as the independent accuracy pass criterion. A policy can obtain reasonable reward while missing a strict tracking threshold. Reward tradeoffs should be assessed using both angle and force measurements.
+
+
+The PID reference below is model-assisted acceleration control, using the known MuJoCo dynamics and stored gains. It is not a simple fixed-gain force PID. Its privileged model information must be disclosed when comparing it with the learned policy.
+
+
+PID is evaluated through the same force override, dynamics, timing and guard checks. It does not generate learning labels or intervene in the RL controller. Successful PID tracking would refute the claim that RL is necessary for this tracking problem; RL may still offer a different implementation/optimization tradeoff.
+
+
+PID reference is not yet available. Do not claim RL outperforms or is required instead of PID. Run RUN\_PID\_REFERENCE.py for this saved run to add the comparator without retraining RL.
+
+
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}>{\raggedright\arraybackslash}p{0.3133\linewidth}}
+\toprule Term & Actual rule & Purpose\\\midrule\endhead
+Angle benefit & exp[-(angle error / 5.0)\textasciicircum{}2] & Closer tracking increases reward\\
+Force penalty & -0.01 (force / 650.0)\textasciicircum{}2 & Discourage unnecessarily high force\\
+Force-change penalty & -0.01 (force change / 650.0)\textasciicircum{}2 & Discourage abrupt commands; no hard rate bound\\
+Speed penalty & -0.05 min[(speed error / 0.5)\textasciicircum{}2, 25] & Match elbow speed; speed error is rad/s\\
+Physical failure & -20.0 & Replace that step reward and terminate invalid episode\\
+\bottomrule\end{longtable}\endgroup
+\clearpage
+\end{document}
