@@ -55,7 +55,7 @@ An untrained policy may fail physically. Such episodes have no invented full-mot
 A\_90 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending\\
 B\_60 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending\\
 C\_30 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending\\
-D\_45 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/0; RMSE pending to pending\\
+D\_45 & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending & passes 0/1 to 0/1; RMSE pending to pending\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
@@ -133,6 +133,9 @@ Known strength/context and case labels are supplied by simulation. Case masks/he
 Intervals resample matched final reference episodes, not individual time points. They describe reference variability within this seed, not training-seed uncertainty. Positive EWC-minus-PackNet favors PackNet. Missing/failed pairs remain in status tables but cannot yield full RMSE differences.
 
 
+Each change is final minus acquired RMSE on the same motions completed at both checkpoints by both methods. A positive EWC minus PackNet change means PackNet had smaller error growth. Inspect acquisition passes before interpreting change as forgetting. The last case has no subsequent training stage.
+
+
 METHOD SELECTION PENDING: scheduled final evaluations for both EWC and PackNet are not fully recorded. Do not rank unequal partial totals.
 
 
@@ -142,7 +145,7 @@ Measured maximum change of previously reserved controller connections: 0.0000. T
 Plain explanation: a weight is the strength of one connection inside the controller. Once PackNet finishes pruning and retraining a case, it reserves some connections and freezes them for later training. These counts explain storage allocation, not performance. The force-response figure above shows the consequence in newtons when measured. The count table excludes biases and output heads.
 
 
-EWC importance diagnostic: maximum accumulated importance at last checkpoint = 0.0707. Positive values verify importance estimation is active; they do not validate the coefficient.
+EWC importance diagnostic: maximum accumulated importance at last checkpoint = 0.0777. Positive values verify importance estimation is active; they do not validate the coefficient.
 
 
 \begin{landscape}
@@ -162,15 +165,27 @@ No CL (SAC) & 100 & 0 & 133.0630 & completed\\
 PackNet + SAC & 100 & 20 & 151.1100 & completed\\
 EWC + SAC & 100 & 0 & pending & running\\
 \bottomrule\end{longtable}\endgroup
+\begin{landscape}
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}>{\raggedright\arraybackslash}p{0.1343\linewidth}}
+\toprule Earlier case & Shared complete motions & EWC RMSE change (deg) & PackNet RMSE change (deg) & EWC minus PackNet change (deg) & EWC passes at acquisition & PackNet passes at acquisition\\\midrule\endhead
+A\_90 & 0 & pending & pending & pending & 0/1 & 0/1\\
+B\_60 & 0 & pending & pending & pending & 0/1 & 0/1\\
+C\_30 & 0 & pending & pending & pending & 0/1 & 0/1\\
+\bottomrule\end{longtable}\endgroup
+\end{landscape}
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Earlier case & Method & Identical inputs & Mean force-command change (N)\\\midrule\endhead
 A\_90 & No CL (SAC) & 1 & 98.8530\\
 A\_90 & PackNet + SAC & 1 & 0.0000\\
+A\_90 & EWC + SAC & 1 & 13.0146\\
 B\_60 & No CL (SAC) & 1 & 9.0167\\
 B\_60 & PackNet + SAC & 1 & 0.0000\\
+B\_60 & EWC + SAC & 1 & 14.3059\\
 C\_30 & No CL (SAC) & 1 & 42.5886\\
 C\_30 & PackNet + SAC & 1 & 0.0000\\
+C\_30 & EWC + SAC & 1 & 0.7337\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
