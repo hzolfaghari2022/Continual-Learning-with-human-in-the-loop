@@ -42,5 +42,6 @@ Every run below contains original named files in **files/**, source, models, rep
 - [smoke_20261202_113057_405777_dd7cbce8023d](smoke_20261202_113057_405777_dd7cbce8023d/files/) — [manifest](smoke_20261202_113057_405777_dd7cbce8023d/LATEST_MANIFEST.json)
 - [smoke_20261202_162415_232189_bf848ae521e7](smoke_20261202_162415_232189_bf848ae521e7/files/) — [manifest](smoke_20261202_162415_232189_bf848ae521e7/LATEST_MANIFEST.json)
 - [smoke_20261202_175848_209472_57acbd1747f4](smoke_20261202_175848_209472_57acbd1747f4/files/) — [manifest](smoke_20261202_175848_209472_57acbd1747f4/LATEST_MANIFEST.json)
+- [smoke_20261202_193033_577111_32ad95c75442](smoke_20261202_193033_577111_32ad95c75442/files/) — [manifest](smoke_20261202_193033_577111_32ad95c75442/LATEST_MANIFEST.json)
 
 Data and NN results have separate run folders. A successful model-result upload does not upload an external input dataset again. Legacy backups may need the newline-compatible restore/repair utility before deletion of local originals.
