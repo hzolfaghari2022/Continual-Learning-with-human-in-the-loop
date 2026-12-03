@@ -53,7 +53,7 @@ An untrained policy may fail physically. Such episodes have no invented full-mot
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
 A\_90 & passes 0/6 to 6/6; RMSE pending to 0.1622 & passes 0/6 to 6/6; RMSE pending to 0.2464 & passes 0/6 to 6/6; RMSE pending to 0.2767\\
-B\_60 & passes 0/6 to 6/6; RMSE pending to 0.1213 & passes 0/6 to 6/6; RMSE pending to 0.1383 & passes 0/6 to 0/0; RMSE pending to pending\\
+B\_60 & passes 0/6 to 6/6; RMSE pending to 0.1213 & passes 0/6 to 6/6; RMSE pending to 0.1383 & passes 0/6 to 0/6; RMSE pending to 0.7385\\
 C\_30 & passes 0/6 to 6/6; RMSE pending to 0.2054 & passes 0/6 to 6/6; RMSE pending to 0.4138 & passes 0/6 to 0/0; RMSE pending to pending\\
 D\_45 & passes 0/6 to 6/6; RMSE pending to 0.2392 & passes 0/6 to 6/6; RMSE pending to 0.2858 & passes 0/6 to 0/0; RMSE pending to pending\\
 \bottomrule\end{longtable}\endgroup
@@ -87,7 +87,7 @@ Case D is last, so its acquired and final checkpoints coincide. It cannot demons
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
 A\_90 & 0.1622 to pending deg; change pending; Acquired all & 0.2464 to 0.2464 deg; change 0.0000; Acquired all & 0.2767 to pending deg; change pending; Acquired all\\
-B\_60 & 0.1213 to 2.2217 deg; change 2.1004; Acquired all & 0.1383 to 0.1383 deg; change 0.0000; Acquired all & pending to pending deg; change pending; Acquisition incomplete\\
+B\_60 & 0.1213 to 2.2217 deg; change 2.1004; Acquired all & 0.1383 to 0.1383 deg; change 0.0000; Acquired all & 0.7385 to pending deg; change pending; Acquisition incomplete\\
 C\_30 & 0.2054 to 0.6995 deg; change 0.4941; Acquired all & 0.4138 to 0.4138 deg; change 0.0000; Acquired all & pending to pending deg; change pending; Acquisition incomplete\\
 D\_45 & 0.2392 to 0.2392 deg; change 0.0000; No later case & 0.2858 to 0.2858 deg; change 0.0000; No later case & pending to pending deg; change pending; No later case\\
 \bottomrule\end{longtable}\endgroup
@@ -320,7 +320,7 @@ A\_90 & PackNet + SAC & 9e+04 & 5680 & 0.6 & 0.2464 & not reached / unavailable\
 A\_90 & EWC + SAC & 5e+04 & 4356 & 0.7167 & 0.2767 & not reached / unavailable\\
 B\_60 & No CL (SAC) & 6e+04 & 2919 & 0.6667 & 0.1213 & not reached / unavailable\\
 B\_60 & PackNet + SAC & 5e+04 & 3710 & 0.65 & 0.1383 & not reached / unavailable\\
-B\_60 & EWC + SAC & 8e+04 & 9505 & not reached / unavailable & not reached / unavailable & not reached / unavailable\\
+B\_60 & EWC + SAC & 8e+04 & 9505 & 0.55 & 0.7385 & not reached / unavailable\\
 C\_30 & No CL (SAC) & 4e+04 & 2675 & 0.7667 & 0.2054 & not reached / unavailable\\
 C\_30 & PackNet + SAC & 3e+04 & 2651 & 0.9 & 0.4138 & not reached / unavailable\\
 C\_30 & EWC + SAC & not reached / unavailable & not reached / unavailable & not reached / unavailable & not reached / unavailable & not reached / unavailable\\
@@ -333,7 +333,7 @@ D\_45 & EWC + SAC & not reached / unavailable & not reached / unavailable & not 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & PackNet fewer steps vs EWC (\%) & PackNet less wall time vs EWC (\%) & PackNet minus EWC pass AUC\\\midrule\endhead
 A\_90 & -80 & -30.39 & -0.1167\\
-B\_60 & 37.5 & 60.97 & not reached / unavailable\\
+B\_60 & 37.5 & 60.97 & 0.1\\
 C\_30 & not reached / unavailable & not reached / unavailable & not reached / unavailable\\
 D\_45 & not reached / unavailable & not reached / unavailable & not reached / unavailable\\
 \bottomrule\end{longtable}\endgroup
