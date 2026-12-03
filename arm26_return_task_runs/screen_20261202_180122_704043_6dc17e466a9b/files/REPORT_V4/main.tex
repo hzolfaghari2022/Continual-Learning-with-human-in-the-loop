@@ -50,10 +50,16 @@ An untrained policy may fail physically. Such episodes have no invented full-mot
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.4700\linewidth}>{\raggedright\arraybackslash}p{0.4700\linewidth}}
 \toprule Case & No CL (SAC)\\\midrule\endhead
-A\_90 & passes 0/6 to 0/0; RMSE pending to pending\\
+A\_90 & passes 0/6 to 0/6; RMSE pending to pending\\
 B\_60 & passes 0/6 to 0/0; RMSE pending to pending\\
 C\_30 & passes 0/6 to 0/0; RMSE pending to pending\\
 D\_45 & passes 0/6 to 0/0; RMSE pending to pending\\
+\bottomrule\end{longtable}\endgroup
+\begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
+\toprule Policy checkpoint & Outcome & Last recorded time (s) & End reason\\\midrule\endhead
+Initial policy & failed & 0.28 & RuntimeError: Elbow left3..123deg simulation envelope\\
+After this case & failed & 0.92 & RuntimeError: Elbow left3..123deg simulation envelope\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/rl_learning_rmse_A_B.pdf}
 \caption{Left: RMSE exists only when ALL scheduled references finish. Crosses along the bottom mean an incomplete suite; the adjacent number gives completed/expected motions. Those crosses are status marks, NOT zero error. Vertical ticks labeled no record mean evaluation data are missing. Right: completed motions at those same checkpoints. Shading marks when this case is trained; D45 is trained last, so early failures do not mean forgetting. Different line styles and hollow markers help identify overlapping methods.}\end{figure}
@@ -61,6 +67,8 @@ D\_45 & passes 0/6 to 0/0; RMSE pending to pending\\
 \caption{Left: RMSE exists only when ALL scheduled references finish. Crosses along the bottom mean an incomplete suite; the adjacent number gives completed/expected motions. Those crosses are status marks, NOT zero error. Vertical ticks labeled no record mean evaluation data are missing. Right: completed motions at those same checkpoints. Shading marks when this case is trained; D45 is trained last, so early failures do not mean forgetting. Different line styles and hollow markers help identify overlapping methods.}\end{figure}
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/rl_learning_passes.pdf}
 \caption{A motion passes when it completes and meets both the RMSE and peak-error limits. Each additional pass moves the curve by one motion. The shaded interval marks training on that case.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/learning_example_A_90.pdf}
+\caption{No CL learning example on the same first fixed validation ID: A\_90\_A\_e50\_validation\_00. Gray is initial, blue is just after acquisition, orange is after later cases. This shows learning and any subsequent regression separately. Failed traces stop at recorded failure; they are not extended. For D the acquired/final checkpoints coincide.}\end{figure}
 \clearpage
 \section{Why continual learning: retention after acquisition}
 The central comparison is each method with itself: tracking immediately after learning a case versus tracking after the sequence. Final-minus-acquired RMSE above zero means regression on the same references.
