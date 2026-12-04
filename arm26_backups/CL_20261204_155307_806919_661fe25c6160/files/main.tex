@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx,longtable}
+\begin{document}
+\section*{Supervised OpenSim continual learning}
+All methods share the A model after common pruning/retraining, so their B starts are identical. PackNet uses a known A mask on return and all weights on B; its biases are frozen during B. EWC uses a diagonal expected Gaussian Fisher (unit variance in normalized force), estimated from A training inputs, and a weighted parameter penalty. This is a supervised adaptation, not unchanged original RL code. Replay uses a reservoir of A+B training rows; repeat epochs do not insert duplicate identities. The ratio is sampling share, not an extra loss coefficient. Fixed total minibatch size and optimizer-update budget are matched; fresh-B exposure differs. Hyperparameter search budgets and Fisher/preparation costs are not equal and are disclosed. No test fitting or winner reselection is allowed. Weak initial A tracking limits forgetting conclusions. One seed cannot establish a general ranking. Failed trials are excluded from completed RMSE and explicitly counted; missing is never zero. Best means best among tested validation settings under the stated B constraint, not a proven universal optimum.
+\section*{Held-out results}
+\begin{longtable}{llrr}
+Method & Case & RMSE (deg) & Completion \\ \hline
+Initial A & A\_90 & 0.018902891292599037 & 1.0 \\
+Initial A & B\_60 & 2.3063486214190574 & 1.0 \\
+Fine-tuning & A\_90 & 1.6924678583413066 & 1.0 \\
+Fine-tuning & B\_60 & 0.05801775051076499 & 1.0 \\
+Replay & A\_90 & 0.8604482604760588 & 1.0 \\
+Replay & B\_60 & 0.029222206736013816 & 1.0 \\
+EWC & A\_90 & 0.1785678686725697 & 1.0 \\
+EWC & B\_60 & 0.023003120897808687 & 1.0 \\
+PackNet & A\_90 & 0.018902891292599037 & 1.0 \\
+PackNet & B\_60 & 0.20790196571969533 & 1.0 \\
+\end{longtable}
+\clearpage\includegraphics[width=\textwidth]{figures/final_comparison.pdf}
+\par Frozen A/B tests: RMSE is conditional on completed trials. Read the completion panel with it. Error bars are SD across independent training seeds, not confidence intervals; one seed gives no uncertainty estimate.
+\clearpage\includegraphics[width=\textwidth]{figures/forgetting.pdf}
+\par Positive values mean A tracking worsened after B. Only matched completed pairs enter this RMSE difference. Completion failures remain separately disclosed; PackNet uses its A mask.
+\clearpage\includegraphics[width=\textwidth]{figures/replay_capacity.pdf}
+\par Buffer-size and mixture effects use validation only. Capacity controls storage; replay fraction controls sampling. Samples are time-step/probe rows, not full episodes. No universal optimum is claimed.
+\clearpage\includegraphics[width=\textwidth]{figures/replay_mixture.pdf}
+\par All-from-replay still learns B because new B training rows enter the reservoir before sampling. This is supervised reservoir replay inspired by the CLEAR ablations, not its actor-critic/V-trace/behavior-cloning algorithm.
+\clearpage\includegraphics[width=\textwidth]{figures/validation_tradeoff.pdf}
+\par All tested candidates are shown. Candidate choice uses validation completion and a B-adaptation constraint. The highlighted ranking is not selected using held-out test results. See full validation rows for failures.
+\clearpage\includegraphics[width=\textwidth]{figures/learning_curves.pdf}
+\par Force prediction uses recorded PID states. It is not closed-loop angle accuracy. The latter is measured by the separate frozen OpenSim evaluations.
+\clearpage\includegraphics[width=\textwidth]{figures/return_overlay.pdf}
+\par One prespecified first held-out A reference from the first seed, not a selected best example. Failed trajectories are not extrapolated.
+\clearpage\includegraphics[width=\textwidth]{figures/training_cost.pdf}
+\par Measured final-candidate adaptation cost. Total hyperparameter search, common A preparation, EWC Fisher estimation and OpenSim evaluation are additional. See TRAINING\_COSTS.json and MECHANISM\_COSTS.json. Matched update count does not imply equal fresh-B exposure.
+\end{document}
