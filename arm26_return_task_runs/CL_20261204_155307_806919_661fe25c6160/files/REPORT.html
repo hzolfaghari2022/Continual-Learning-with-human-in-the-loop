@@ -1,0 +1,548 @@
+<!doctype html><meta charset="utf-8"><title>Supervised CL comparison</title><style>body{font:16px Arial;max-width:1150px;margin:35px auto;line-height:1.5}img{max-width:100%}td,th{padding:8px;border:1px solid #ccc}table{border-collapse:collapse}pre{white-space:pre-wrap}</style><h1>Supervised OpenSim continual learning study</h1><p>All methods share the A model after common pruning/retraining, so their B starts are identical. PackNet uses a known A mask on return and all weights on B; its biases are frozen during B. EWC uses a diagonal expected Gaussian Fisher (unit variance in normalized force), estimated from A training inputs, and a weighted parameter penalty. This is a supervised adaptation, not unchanged original RL code. Replay uses a reservoir of A+B training rows; repeat epochs do not insert duplicate identities. The ratio is sampling share, not an extra loss coefficient. Fixed total minibatch size and optimizer-update budget are matched; fresh-B exposure differs. Hyperparameter search budgets and Fisher/preparation costs are not equal and are disclosed. No test fitting or winner reselection is allowed. Weak initial A tracking limits forgetting conclusions. One seed cannot establish a general ranking. Failed trials are excluded from completed RMSE and explicitly counted; missing is never zero. Best means best among tested validation settings under the stated B constraint, not a proven universal optimum.</p><h2>Protocol</h2><pre>{
+  &quot;kind&quot;: &quot;supervised_OpenSim_replay_EWC_PackNet_v1&quot;,
+  &quot;source_hashes&quot;: {
+    &quot;advisor_report.py&quot;: &quot;252469a76ebb752b4eb2c1c49e294bf3f72d379412110a997819ddff57c36853&quot;,
+    &quot;backup.py&quot;: &quot;6c67bd0438c8c03809d99e982ab305720a92a6547aa8a1b246926acfa9c550a5&quot;,
+    &quot;collect_data.py&quot;: &quot;4115a27847cbf804907c83b74edb8e9ed2c22f3d8d2eae23c64e32597903dac5&quot;,
+    &quot;collection_report.py&quot;: &quot;9cd8a9aad95bfba9fe4dfc84a18f8f033cd21d7e82d8b3f096f999c28a92701d&quot;,
+    &quot;core/add_dumbbell.py&quot;: &quot;10072810b3ec81ae4090bc324a6f15d4d784da328624ae6ce60ac5df37eb7d55&quot;,
+    &quot;core/arm26_exosuit.osim&quot;: &quot;a1c7039d30d9284ccf10f9e5587b74d25bdcf9cbfc4e2177155519e75d18d6e6&quot;,
+    &quot;core/atomic_io.py&quot;: &quot;ca4f775cf73a8a52929833927a1cef0082c7a5435b0eceeed7bec00ac3f45bcb&quot;,
+    &quot;core/complex_engine.py&quot;: &quot;c33c1858b4e4141ab5a2361541a2cb8568212d146dc8e4dafacdabe22c461670&quot;,
+    &quot;core/complex_trajectories.py&quot;: &quot;d84f1d7ed6adabd45c5c649e2c181b8e95e4ab7a269f8a06a4aaeffb49fc960b&quot;,
+    &quot;core/environment_check.py&quot;: &quot;806ae31af9d23909e3e1f0f586210ba5a1731796adb20ebc29f419752cafb68c&quot;,
+    &quot;core/four_trajectories.py&quot;: &quot;3ba4260732e45ad125737f6c6c6cc097638338861a6ecf2721b6d448b280864d&quot;,
+    &quot;core/Geometry/arm_r_1mc.vtp&quot;: &quot;df0cc5fb6ff1b27f87fd621165a02ed3947194dc7af2d7c6cab3c00c2fee2002&quot;,
+    &quot;core/Geometry/arm_r_2distph.vtp&quot;: &quot;b9b5ad1e161520a84a1cf49d852dcf8b71f82aa532b064b7106d06bd646d4240&quot;,
+    &quot;core/Geometry/arm_r_2mc.vtp&quot;: &quot;389a1263188206769a607ef7b00a6f1c2ef8abf6d79b49df582392b847518a3b&quot;,
+    &quot;core/Geometry/arm_r_2midph.vtp&quot;: &quot;3b0bc8b4fc94b3868ff55f5d68dfa733becc0f2cab68a9d3e2e41484c426b87b&quot;,
+    &quot;core/Geometry/arm_r_2proxph.vtp&quot;: &quot;15f7d43d8be130e10a45e857615cd8b7af0a49daf22bf30d3199cf23fc8c7197&quot;,
+    &quot;core/Geometry/arm_r_3distph.vtp&quot;: &quot;2531fe708175bce122bb0f1bca0b2fc8996fbd04187fb97538cc9b76c5a988c3&quot;,
+    &quot;core/Geometry/arm_r_3mc.vtp&quot;: &quot;e5d50df702edba78e61e9495b0614d7e0b9db84b2dd2ae69a20522ae6551a85a&quot;,
+    &quot;core/Geometry/arm_r_3midph.vtp&quot;: &quot;a0d6638e63abaf505ebd4602c9e4e8ccb391d8005d4bcb44bff0531f1680c752&quot;,
+    &quot;core/Geometry/arm_r_3proxph.vtp&quot;: &quot;41decef3b4fc779359ffa571482d98dbc436fc629f1a3e3ade36e00b27d8e812&quot;,
+    &quot;core/Geometry/arm_r_4distph.vtp&quot;: &quot;ad424665759a270b7d450e246c70bf8d59d3cf35882929fa4d0555817d1a9b81&quot;,
+    &quot;core/Geometry/arm_r_4mc.vtp&quot;: &quot;62f1865851bdd90194661be8139cbc4708199168048f83e248013523ca69900f&quot;,
+    &quot;core/Geometry/arm_r_4midph.vtp&quot;: &quot;184204896e413f269ce3e1075399d84bd84dda76205aca821b962d8efba1429c&quot;,
+    &quot;core/Geometry/arm_r_4proxph.vtp&quot;: &quot;08b2403a5c16b4e3f4cdecb39ba56a0aaaa300f6451062e963feeed8f50b30d3&quot;,
+    &quot;core/Geometry/arm_r_5distph.vtp&quot;: &quot;870b750200242d9e276ca9e038939dda2cdc6d483c8bd2e27cecb68594f86de0&quot;,
+    &quot;core/Geometry/arm_r_5mc.vtp&quot;: &quot;33d975deba31ba93ef84f054049459a3307d769e3775b8d7b86512efc7f7fe10&quot;,
+    &quot;core/Geometry/arm_r_5midph.vtp&quot;: &quot;4f8c36a376febf9274a0a157e62ca370ed766790ef76c3fcb02ac0273c0ec330&quot;,
+    &quot;core/Geometry/arm_r_5proxph.vtp&quot;: &quot;842ed811e658dce59d94f1cf056b55a1376e4bbae189b525185867b2f4102f99&quot;,
+    &quot;core/Geometry/arm_r_capitate.vtp&quot;: &quot;06bf13216ab6513ef455f37b2c2de0a1e301ed10d6cb1a10728f2acee00213d3&quot;,
+    &quot;core/Geometry/arm_r_hamate.vtp&quot;: &quot;1e5f3c223c1365299a15277c3db5df9b8e28128333713fd6b3b5ce1fbbaf8005&quot;,
+    &quot;core/Geometry/arm_r_humerus.vtp&quot;: &quot;46496ac6e4c1f8e0c1973ace8f9d4c6e60af34c65e147b13bacca1dbf3d8fe32&quot;,
+    &quot;core/Geometry/arm_r_lunate.vtp&quot;: &quot;6547cb65c880645bc74b241bf2e89bb8103237445e1da81b6c053833f7e6fda3&quot;,
+    &quot;core/Geometry/arm_r_pisiform.vtp&quot;: &quot;c20c62feb5ca34020fdc68b63f386874c8f437cff287f75335c6a7142b60d875&quot;,
+    &quot;core/Geometry/arm_r_radius.vtp&quot;: &quot;04bddb2abaa5ac4de266828137627ece9c72783cc534eb664285ddddbd5468b5&quot;,
+    &quot;core/Geometry/arm_r_scaphoid.vtp&quot;: &quot;cab032f7c9c90180d4825821b2bc5685d6cea1e7bc79a4971d1651da5a3a32c8&quot;,
+    &quot;core/Geometry/arm_r_thumbdist.vtp&quot;: &quot;8439845b26c30e73286f95cc2597441c5b52f95499ed30684c950348d677a66b&quot;,
+    &quot;core/Geometry/arm_r_thumbprox.vtp&quot;: &quot;32545ff2f479d6d036726b6283de1ecb3ca3d663252150e481ea00f51976b9d4&quot;,
+    &quot;core/Geometry/arm_r_trapezium.vtp&quot;: &quot;8da49700bcf486fafd23bf72bee1c9b0d9d9a48b4ff82e2ce887a84987521dc1&quot;,
+    &quot;core/Geometry/arm_r_trapezoid.vtp&quot;: &quot;4fb570061ba99bdf135cd196697ce6c5219e4639f1eb0d665d4d5f35e74a62eb&quot;,
+    &quot;core/Geometry/arm_r_triquetrum.vtp&quot;: &quot;70234c8074cf2ad22108d01dd0dcb6be9e8e52bd7f82f1a17722fbf76ed23984&quot;,
+    &quot;core/Geometry/arm_r_ulna.vtp&quot;: &quot;f277b9404b127c1a14f300275a98a95d5282f5394431c9e819426f33e455bffa&quot;,
+    &quot;core/Geometry/ground_jaw.vtp&quot;: &quot;8588c5cfbfed5dbce98c1a544a7aee725159c28d2b95ca55e8931943bd22d162&quot;,
+    &quot;core/Geometry/ground_r_clavicle.vtp&quot;: &quot;ecee8ee66bf6d3f4b58286090c14b00372db4a264f36824a56bb46ba47a102a4&quot;,
+    &quot;core/Geometry/ground_r_scapula.vtp&quot;: &quot;2498dbd83cb332965651f46bef9b004c8c03b804224677917c4a4b421dced832&quot;,
+    &quot;core/Geometry/ground_ribs.vtp&quot;: &quot;4a76ce6bb82e32745988be01b88e3f7e6b198dfdefbe50a5d1af2fccde603d02&quot;,
+    &quot;core/Geometry/ground_skull.vtp&quot;: &quot;a29b845f62761187f3914d782cc566c414b7e2de60b383eb40b929992540a520&quot;,
+    &quot;core/Geometry/ground_spine.vtp&quot;: &quot;ce28cb7efea661c1adda6bd8097f31b696fb25c206e514aad530660ebaa97207&quot;,
+    &quot;core/live_viewer.py&quot;: &quot;dc4ff007e0acdb6ef0fc1801163697d8d50fcfcc437a8b9ac5f334a2029563b9&quot;,
+    &quot;core/original_pi_demo.py&quot;: &quot;cca3cfb0f573c84ed9568372e78538edcb7e7a6894c313700414701aa0debc50&quot;,
+    &quot;core/path_geometry.py&quot;: &quot;449b3e29f67a2725c701ab39aecfc97c867b8b140b109db7579bd60fa33a5877&quot;,
+    &quot;core/policy_numpy.py&quot;: &quot;4db3f14367b642c6f3215da825f78b4e6e1da3da529f9e1ec184ba3141ab9966&quot;,
+    &quot;core/process_helpers.py&quot;: &quot;8999fca45d4d7da8c797883358bb25dc0fbba16f0141a51c025ee2136a1f3e2e&quot;,
+    &quot;core/runtime_setup.py&quot;: &quot;f89c7c6188ab47890ef46b91f98d0befab43bd1f9cd923bd7a518b7c4c776fa1&quot;,
+    &quot;core/storage_guard.py&quot;: &quot;ba03e511348b08d0cb09b8b62dba4e2b65c17d3d2fac1b184f2b1fe4cdd0f60b&quot;,
+    &quot;core/strength_scaling.py&quot;: &quot;94e6eb883e6a7bae98c67e9d2e72eeebc3379485b7bbd4c2e1d97f6913358f56&quot;,
+    &quot;core/task_plan.py&quot;: &quot;4404c7c000c86430befb57b07ce4839909e0bf7050794c5b64ca0a8f00e0081b&quot;,
+    &quot;corrective.py&quot;: &quot;79bd62014ca571f4684379d41d93da61604afdd8cc1ec7beafc0d5b79eca8289&quot;,
+    &quot;flow.py&quot;: &quot;1cf9e641c20a9eebf4f6db169eb5899c50682be2d1002720b634786c62647f7d&quot;,
+    &quot;launcher.py&quot;: &quot;5915e0bb6012c64edd5244a96f553670692c490df6cee7b82f83171a6577198c&quot;,
+    &quot;learning.py&quot;: &quot;57f583e3326908862b003c7ddb857469900c2922a359fc431f2eac10c09e9a73&quot;,
+    &quot;model_archive.py&quot;: &quot;62cb43cd90660bf032ddd934736ac5b138ce57437cac20603a8f615ba1f1b47a&quot;,
+    &quot;progress.py&quot;: &quot;dc872f333581aa7e0e7eb4fb9f17c02db71c70da1e3e7e6714e9f34513eb82c1&quot;,
+    &quot;REBUILD_STUDY_REPORT.py&quot;: &quot;a2f641bd6e2e89deef5c3eb188b2fb9f16800bbec0da93a006aef29416cc773f&quot;,
+    &quot;RUN_CL_STUDY.py&quot;: &quot;eb1922c0712059fa4894ff0bbdca5ff4e1a6f4f5ac1172876712ec9f4445cd7d&quot;,
+    &quot;RUN_COLLECT_AND_STUDY.py&quot;: &quot;383e90122d3530088dca29e904ef0c9c67e37000633e790985545c2e59e1abdb&quot;,
+    &quot;RUN_PILOT_STUDY.py&quot;: &quot;d02f921a729fdd8da9bfafd53d7564e187e0e1f0f39e96f298a205251c62fe49&quot;,
+    &quot;RUN_REVISED_PILOT.py&quot;: &quot;4e90a7566001cf7f54d497212423df1317e5166bfbd705f8dfb2bb0c1de56a30&quot;,
+    &quot;target_report.py&quot;: &quot;43a5cf266a01d4558a05307aec95baade2c128ede0b3112aba1276bfdacf2368&quot;,
+    &quot;TEST_A_QUALIFICATION.py&quot;: &quot;e5ca9e053de20d9370f518eb103a0b832695c6c868ec3a93caa62c3726f8c692&quot;,
+    &quot;TEST_CL_MECHANISMS.py&quot;: &quot;f81d0135d08767867395b609a32a3dc8f5e010abfb0f7d8dac4249ff7d41fff7&quot;,
+    &quot;train_nn.py&quot;: &quot;45e4cb305dd7e85f7bafa6c1659aac35d616598434e2fceadfb81830bf884cab&quot;,
+    &quot;study/mechanisms.py&quot;: &quot;0b77db6c3ebd9b6e7b246b312da941fd233d4926d550b8e6e67b61bfb47956e9&quot;,
+    &quot;study/qualification.py&quot;: &quot;d7ae9cbfef418cc78ade6d61aa25dbc2165fcd6a44a4c6a364b230e292cbf4c4&quot;,
+    &quot;study/reporting.py&quot;: &quot;45c20f45de1fdc9145184466c433e4dc568c0e1e77062eaf65fdda2c8d74f657&quot;,
+    &quot;study/training.py&quot;: &quot;54fbc0389dd64b3bed8a8f2684bf1b3579c87a0e700f4ca28081a4bfbff3a792&quot;
+  },
+  &quot;collection&quot;: &quot;C:\\Users\\hzlfghri\\SC3_86ae6e\\Arm26_Supervised_CL_Study_300\\runs\\PID300_20261204_103633_042393&quot;,
+  &quot;seeds&quot;: [
+    42
+  ],
+  &quot;epochs_A&quot;: 100,
+  &quot;epochs_B&quot;: 30,
+  &quot;prune_epochs&quot;: 10,
+  &quot;keep_fraction&quot;: 0.5,
+  &quot;capacities&quot;: [
+    256,
+    1024,
+    4096
+  ],
+  &quot;total_unique_A_B_training_rows&quot;: 486298,
+  &quot;options&quot;: {
+    &quot;fine_tuning&quot;: {
+      &quot;kind&quot;: &quot;ordinary&quot;
+    },
+    &quot;replay_m256_r0.25&quot;: {
+      &quot;kind&quot;: &quot;replay&quot;,
+      &quot;capacity&quot;: 256,
+      &quot;replay_fraction&quot;: 0.25
+    },
+    &quot;replay_m256_r0.5&quot;: {
+      &quot;kind&quot;: &quot;replay&quot;,
+      &quot;capacity&quot;: 256,
+      &quot;replay_fraction&quot;: 0.5
+    },
+    &quot;replay_m256_r1&quot;: {
+      &quot;kind&quot;: &quot;replay&quot;,
+      &quot;capacity&quot;: 256,
+      &quot;replay_fraction&quot;: 1.0
+    },
+    &quot;replay_m1024_r0.25&quot;: {
+      &quot;kind&quot;: &quot;replay&quot;,
+      &quot;capacity&quot;: 1024,
+      &quot;replay_fraction&quot;: 0.25
+    },
+    &quot;replay_m1024_r0.5&quot;: {
+      &quot;kind&quot;: &quot;replay&quot;,
+      &quot;capacity&quot;: 1024,
+      &quot;replay_fraction&quot;: 0.5
+    },
+    &quot;replay_m1024_r1&quot;: {
+      &quot;kind&quot;: &quot;replay&quot;,
+      &quot;capacity&quot;: 1024,
+      &quot;replay_fraction&quot;: 1.0
+    },
+    &quot;replay_m4096_r0.25&quot;: {
+      &quot;kind&quot;: &quot;replay&quot;,
+      &quot;capacity&quot;: 4096,
+      &quot;replay_fraction&quot;: 0.25
+    },
+    &quot;replay_m4096_r0.5&quot;: {
+      &quot;kind&quot;: &quot;replay&quot;,
+      &quot;capacity&quot;: 4096,
+      &quot;replay_fraction&quot;: 0.5
+    },
+    &quot;replay_m4096_r1&quot;: {
+      &quot;kind&quot;: &quot;replay&quot;,
+      &quot;capacity&quot;: 4096,
+      &quot;replay_fraction&quot;: 1.0
+    },
+    &quot;ewc_l0.1&quot;: {
+      &quot;kind&quot;: &quot;ewc&quot;,
+      &quot;ewc_lambda&quot;: 0.1
+    },
+    &quot;ewc_l1&quot;: {
+      &quot;kind&quot;: &quot;ewc&quot;,
+      &quot;ewc_lambda&quot;: 1.0
+    },
+    &quot;ewc_l10&quot;: {
+      &quot;kind&quot;: &quot;ewc&quot;,
+      &quot;ewc_lambda&quot;: 10.0
+    },
+    &quot;packnet&quot;: {
+      &quot;kind&quot;: &quot;packnet_B&quot;
+    }
+  },
+  &quot;physical_validation_episode_limit&quot;: 3,
+  &quot;known_case_masks&quot;: true,
+  &quot;batch_size&quot;: 2048,
+  &quot;lr&quot;: 0.001,
+  &quot;model&quot;: &quot;28-64-64-1 tanh&quot;,
+  &quot;replay&quot;: &quot;Uniform reservoir seeded with unique A training rows, then each unique B training row added once in first epoch; new B examples and replay sampled at fixed total batch size. Replay can contain A AND B.&quot;,
+  &quot;fairness&quot;: &quot;All methods share one A checkpoint after common magnitude pruning and masked A retraining. Identical B epoch/update counts, no optimizer state inherited. Replay ratio reduces direct fresh B exposures; all-replay receives B via insertion before sampling. EWC Fisher and common preparation are extra cost.&quot;,
+  &quot;limitations&quot;: &quot;New supervised implementations of EWC and PackNet mechanisms; not unchanged authors RL code or full CLEAR. Case identity must select the PackNet inference mask. Best tested validation setting is not a universal optimum. Candidate tuning budgets differ and are disclosed.&quot;,
+  &quot;reuse_A&quot;: {
+    &quot;path&quot;: &quot;C:\\Users\\hzlfghri\\AR_5cb47738\\Arm26_Retention\\study_runs\\CL_20261204_142528_956348\\seeds\\42\\models\\dense_A_repair_2\\policy.pt&quot;,
+    &quot;sha256&quot;: &quot;854aaaec59b086c34178de49053be49c76fd447ad98d844613271f78f1724cf9&quot;
+  },
+  &quot;A_qualification&quot;: {
+    &quot;validation&quot;: &quot;all A validation episodes before B&quot;,
+    &quot;max_correction_rounds_per_stage&quot;: 6,
+    &quot;epochs_per_round&quot;: 80,
+    &quot;teacher_labels&quot;: &quot;training-only NN-visited A states&quot;,
+    &quot;original_sample_weights&quot;: &quot;dataset transient and probe weights&quot;
+  }
+}</pre><h2>Validation-selected settings</h2><pre>{
+  &quot;Replay&quot;: {
+    &quot;candidate&quot;: &quot;replay_m4096_r1&quot;,
+    &quot;B_adaptation_constraint_passed_all_seeds&quot;: true,
+    &quot;any_eligible&quot;: true,
+    &quot;tested_candidates&quot;: [
+      {
+        &quot;candidate&quot;: &quot;replay_m256_r0.25&quot;,
+        &quot;eligible&quot;: false
+      },
+      {
+        &quot;candidate&quot;: &quot;replay_m256_r0.5&quot;,
+        &quot;eligible&quot;: false
+      },
+      {
+        &quot;candidate&quot;: &quot;replay_m256_r1&quot;,
+        &quot;eligible&quot;: false
+      },
+      {
+        &quot;candidate&quot;: &quot;replay_m1024_r0.25&quot;,
+        &quot;eligible&quot;: true
+      },
+      {
+        &quot;candidate&quot;: &quot;replay_m1024_r0.5&quot;,
+        &quot;eligible&quot;: false
+      },
+      {
+        &quot;candidate&quot;: &quot;replay_m1024_r1&quot;,
+        &quot;eligible&quot;: true
+      },
+      {
+        &quot;candidate&quot;: &quot;replay_m4096_r0.25&quot;,
+        &quot;eligible&quot;: true
+      },
+      {
+        &quot;candidate&quot;: &quot;replay_m4096_r0.5&quot;,
+        &quot;eligible&quot;: true
+      },
+      {
+        &quot;candidate&quot;: &quot;replay_m4096_r1&quot;,
+        &quot;eligible&quot;: true
+      }
+    ],
+    &quot;rule&quot;: &quot;Require B completion at least baseline and B completed RMSE &lt;=1.25*max(baseline B RMSE,0.5deg) in every seed; among eligible prioritize A completion then A RMSE; if none eligible report best balanced fallback as UNQUALIFIED&quot;,
+    &quot;settings&quot;: {
+      &quot;kind&quot;: &quot;replay&quot;,
+      &quot;capacity&quot;: 4096,
+      &quot;replay_fraction&quot;: 1.0
+    }
+  },
+  &quot;EWC&quot;: {
+    &quot;candidate&quot;: &quot;ewc_l1&quot;,
+    &quot;B_adaptation_constraint_passed_all_seeds&quot;: true,
+    &quot;any_eligible&quot;: true,
+    &quot;tested_candidates&quot;: [
+      {
+        &quot;candidate&quot;: &quot;ewc_l0.1&quot;,
+        &quot;eligible&quot;: true
+      },
+      {
+        &quot;candidate&quot;: &quot;ewc_l1&quot;,
+        &quot;eligible&quot;: true
+      },
+      {
+        &quot;candidate&quot;: &quot;ewc_l10&quot;,
+        &quot;eligible&quot;: true
+      }
+    ],
+    &quot;rule&quot;: &quot;Require B completion at least baseline and B completed RMSE &lt;=1.25*max(baseline B RMSE,0.5deg) in every seed; among eligible prioritize A completion then A RMSE; if none eligible report best balanced fallback as UNQUALIFIED&quot;,
+    &quot;settings&quot;: {
+      &quot;kind&quot;: &quot;ewc&quot;,
+      &quot;ewc_lambda&quot;: 1.0
+    }
+  },
+  &quot;PackNet&quot;: {
+    &quot;candidate&quot;: &quot;packnet&quot;,
+    &quot;B_adaptation_constraint_passed_all_seeds&quot;: false,
+    &quot;any_eligible&quot;: false,
+    &quot;tested_candidates&quot;: [
+      {
+        &quot;candidate&quot;: &quot;packnet&quot;,
+        &quot;eligible&quot;: false
+      }
+    ],
+    &quot;rule&quot;: &quot;Require B completion at least baseline and B completed RMSE &lt;=1.25*max(baseline B RMSE,0.5deg) in every seed; among eligible prioritize A completion then A RMSE; if none eligible report best balanced fallback as UNQUALIFIED&quot;,
+    &quot;settings&quot;: {
+      &quot;kind&quot;: &quot;packnet_B&quot;
+    }
+  }
+}</pre><h2>Held-out comparison</h2><table><tr><th>method</th><th>task</th><th>mean_completed_rmse_deg</th><th>seed_sd_deg</th><th>valid_seed_count</th><th>total_seeds</th><th>mean_completion_fraction</th><th>completion_seed_sd</th></tr><tr><td>Initial A</td><td>A_90</td><td>0.018902891292599037</td><td>0.0</td><td>1</td><td>1</td><td>1.0</td><td>0.0</td></tr><tr><td>Initial A</td><td>B_60</td><td>2.3063486214190574</td><td>0.0</td><td>1</td><td>1</td><td>1.0</td><td>0.0</td></tr><tr><td>Fine-tuning</td><td>A_90</td><td>1.6924678583413066</td><td>0.0</td><td>1</td><td>1</td><td>1.0</td><td>0.0</td></tr><tr><td>Fine-tuning</td><td>B_60</td><td>0.05801775051076499</td><td>0.0</td><td>1</td><td>1</td><td>1.0</td><td>0.0</td></tr><tr><td>Replay</td><td>A_90</td><td>0.8604482604760588</td><td>0.0</td><td>1</td><td>1</td><td>1.0</td><td>0.0</td></tr><tr><td>Replay</td><td>B_60</td><td>0.029222206736013816</td><td>0.0</td><td>1</td><td>1</td><td>1.0</td><td>0.0</td></tr><tr><td>EWC</td><td>A_90</td><td>0.1785678686725697</td><td>0.0</td><td>1</td><td>1</td><td>1.0</td><td>0.0</td></tr><tr><td>EWC</td><td>B_60</td><td>0.023003120897808687</td><td>0.0</td><td>1</td><td>1</td><td>1.0</td><td>0.0</td></tr><tr><td>PackNet</td><td>A_90</td><td>0.018902891292599037</td><td>0.0</td><td>1</td><td>1</td><td>1.0</td><td>0.0</td></tr><tr><td>PackNet</td><td>B_60</td><td>0.20790196571969533</td><td>0.0</td><td>1</td><td>1</td><td>1.0</td><td>0.0</td></tr></table><h2>Final Comparison</h2><img src="figures/final_comparison.png"><p>Frozen A/B tests: RMSE is conditional on completed trials. Read the completion panel with it. Error bars are SD across independent training seeds, not confidence intervals; one seed gives no uncertainty estimate.</p><h2>Forgetting</h2><img src="figures/forgetting.png"><p>Positive values mean A tracking worsened after B. Only matched completed pairs enter this RMSE difference. Completion failures remain separately disclosed; PackNet uses its A mask.</p><h2>Replay Capacity</h2><img src="figures/replay_capacity.png"><p>Buffer-size and mixture effects use validation only. Capacity controls storage; replay fraction controls sampling. Samples are time-step/probe rows, not full episodes. No universal optimum is claimed.</p><h2>Replay Mixture</h2><img src="figures/replay_mixture.png"><p>All-from-replay still learns B because new B training rows enter the reservoir before sampling. This is supervised reservoir replay inspired by the CLEAR ablations, not its actor-critic/V-trace/behavior-cloning algorithm.</p><h2>Validation Tradeoff</h2><img src="figures/validation_tradeoff.png"><p>All tested candidates are shown. Candidate choice uses validation completion and a B-adaptation constraint. The highlighted ranking is not selected using held-out test results. See full validation rows for failures.</p><h2>Learning Curves</h2><img src="figures/learning_curves.png"><p>Force prediction uses recorded PID states. It is not closed-loop angle accuracy. The latter is measured by the separate frozen OpenSim evaluations.</p><h2>Return Overlay</h2><img src="figures/return_overlay.png"><p>One prespecified first held-out A reference from the first seed, not a selected best example. Failed trajectories are not extrapolated.</p><h2>Training Cost</h2><img src="figures/training_cost.png"><p>Measured final-candidate adaptation cost. Total hyperparameter search, common A preparation, EWC Fisher estimation and OpenSim evaluation are additional. See TRAINING_COSTS.json and MECHANISM_COSTS.json. Matched update count does not imply equal fresh-B exposure.</p><h2>Initial tracking / preparation checks</h2><pre>{
+  &quot;42&quot;: {
+    &quot;dense_A_rows&quot;: [
+      {
+        &quot;task&quot;: &quot;A_90&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;dense_A_check_1&quot;,
+        &quot;episode_id&quot;: &quot;A_90_A_e50_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 0.023712772859101165,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 0.1014336027802293,
+        &quot;all_max_error_deg&quot;: 2.1933793571581295,
+        &quot;speed_rmse_deg_s&quot;: 0.03252556746220342,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: true,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/dense_A_check_1/A_90_A_e50_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;A_90&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;dense_A_check_1&quot;,
+        &quot;episode_id&quot;: &quot;A_90_A_e60_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 0.028878218010557784,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 0.06536672375115149,
+        &quot;all_max_error_deg&quot;: 2.3671967600805224,
+        &quot;speed_rmse_deg_s&quot;: 0.023778108313720334,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: true,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/dense_A_check_1/A_90_A_e60_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;A_90&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;dense_A_check_1&quot;,
+        &quot;episode_id&quot;: &quot;A_90_A_e70_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 0.0217501183112552,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 0.0631831182778755,
+        &quot;all_max_error_deg&quot;: 0.1570058039325273,
+        &quot;speed_rmse_deg_s&quot;: 0.028003379957309175,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: true,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/dense_A_check_1/A_90_A_e70_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;A_90&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;dense_A_check_1&quot;,
+        &quot;episode_id&quot;: &quot;A_90_B_e50_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 0.018204013349316834,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 0.06254457606159788,
+        &quot;all_max_error_deg&quot;: 2.0000000000000027,
+        &quot;speed_rmse_deg_s&quot;: 0.01988232736442611,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: true,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/dense_A_check_1/A_90_B_e50_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;A_90&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;dense_A_check_1&quot;,
+        &quot;episode_id&quot;: &quot;A_90_B_e60_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 0.02803459117148064,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 0.05939163569033888,
+        &quot;all_max_error_deg&quot;: 1.99999999999999,
+        &quot;speed_rmse_deg_s&quot;: 0.027253061260620357,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: true,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/dense_A_check_1/A_90_B_e60_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;A_90&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;dense_A_check_1&quot;,
+        &quot;episode_id&quot;: &quot;A_90_B_e70_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 0.020088974674445398,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 0.03643330543934888,
+        &quot;all_max_error_deg&quot;: 2.0000000000000027,
+        &quot;speed_rmse_deg_s&quot;: 0.02246372237684149,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: true,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/dense_A_check_1/A_90_B_e70_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;A_90&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;dense_A_check_1&quot;,
+        &quot;episode_id&quot;: &quot;A_90_B_e80_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 0.06725913883579948,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 0.21633247876567657,
+        &quot;all_max_error_deg&quot;: 2.0000000000000027,
+        &quot;speed_rmse_deg_s&quot;: 0.05690303832440945,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: true,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/dense_A_check_1/A_90_B_e80_validation_00&quot;
+      }
+    ],
+    &quot;shared_initial_rows&quot;: [
+      {
+        &quot;task&quot;: &quot;A_90&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;prepared_A_check_5&quot;,
+        &quot;episode_id&quot;: &quot;A_90_A_e50_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 0.037280141733081085,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 0.09032203100219133,
+        &quot;all_max_error_deg&quot;: 2.5172360229004536,
+        &quot;speed_rmse_deg_s&quot;: 0.058460341880023005,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: true,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/prepared_A_check_5/A_90_A_e50_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;A_90&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;prepared_A_check_5&quot;,
+        &quot;episode_id&quot;: &quot;A_90_A_e60_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 0.03997077866056377,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 0.12558437342129047,
+        &quot;all_max_error_deg&quot;: 2.207425889790908,
+        &quot;speed_rmse_deg_s&quot;: 0.05663765119570834,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: true,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/prepared_A_check_5/A_90_A_e60_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;A_90&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;prepared_A_check_5&quot;,
+        &quot;episode_id&quot;: &quot;A_90_A_e70_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 0.015724074032782896,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 0.03915021210172165,
+        &quot;all_max_error_deg&quot;: 0.2157254341603608,
+        &quot;speed_rmse_deg_s&quot;: 0.025930944274404587,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: true,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/prepared_A_check_5/A_90_A_e70_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;A_90&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;prepared_A_check_5&quot;,
+        &quot;episode_id&quot;: &quot;A_90_B_e50_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 0.023307629885357208,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 0.07604624062640668,
+        &quot;all_max_error_deg&quot;: 2.000446843823247,
+        &quot;speed_rmse_deg_s&quot;: 0.016996706280469228,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: true,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/prepared_A_check_5/A_90_B_e50_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;A_90&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;prepared_A_check_5&quot;,
+        &quot;episode_id&quot;: &quot;A_90_B_e60_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 0.01846286192349754,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 0.05253554926430834,
+        &quot;all_max_error_deg&quot;: 1.99999999999999,
+        &quot;speed_rmse_deg_s&quot;: 0.02661375525678524,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: true,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/prepared_A_check_5/A_90_B_e60_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;A_90&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;prepared_A_check_5&quot;,
+        &quot;episode_id&quot;: &quot;A_90_B_e70_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 0.02151582313719178,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 0.04499243565053995,
+        &quot;all_max_error_deg&quot;: 2.002363910366778,
+        &quot;speed_rmse_deg_s&quot;: 0.01719267884364289,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: true,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/prepared_A_check_5/A_90_B_e70_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;A_90&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;prepared_A_check_5&quot;,
+        &quot;episode_id&quot;: &quot;A_90_B_e80_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 0.02314675090201798,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 0.07903243646014971,
+        &quot;all_max_error_deg&quot;: 2.0000000000000027,
+        &quot;speed_rmse_deg_s&quot;: 0.04004430749350059,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: true,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/prepared_A_check_5/A_90_B_e80_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;B_60&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;initial_A&quot;,
+        &quot;episode_id&quot;: &quot;B_60_A_e50_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 2.5369049986836094,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 8.458670835052981,
+        &quot;all_max_error_deg&quot;: 8.458670835052981,
+        &quot;speed_rmse_deg_s&quot;: 11.42249229477067,
+        &quot;saturation_percent&quot;: 0.1905972045743329,
+        &quot;high_accuracy&quot;: false,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/initial_A/B_60_A_e50_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;B_60&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;initial_A&quot;,
+        &quot;episode_id&quot;: &quot;B_60_A_e60_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 1.9821364614444672,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 6.600376834812465,
+        &quot;all_max_error_deg&quot;: 6.600376834812465,
+        &quot;speed_rmse_deg_s&quot;: 6.27705462295261,
+        &quot;saturation_percent&quot;: 0.0,
+        &quot;high_accuracy&quot;: false,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/initial_A/B_60_A_e60_validation_00&quot;
+      },
+      {
+        &quot;task&quot;: &quot;B_60&quot;,
+        &quot;split&quot;: &quot;validation&quot;,
+        &quot;label&quot;: &quot;initial_A&quot;,
+        &quot;episode_id&quot;: &quot;B_60_A_e70_validation_00&quot;,
+        &quot;completed&quot;: true,
+        &quot;rmse_deg&quot;: 2.120910795698587,
+        &quot;partial_rmse_deg&quot;: null,
+        &quot;motion_max_error_deg&quot;: 12.740292282107223,
+        &quot;all_max_error_deg&quot;: 12.740292282107223,
+        &quot;speed_rmse_deg_s&quot;: 15.073043306626952,
+        &quot;saturation_percent&quot;: 0.5714285714285714,
+        &quot;high_accuracy&quot;: false,
+        &quot;error&quot;: null,
+        &quot;folder&quot;: &quot;validation/initial_A/B_60_A_e70_validation_00&quot;
+      }
+    ],
+    &quot;all_shared_A_validation_passed&quot;: true,
+    &quot;note&quot;: &quot;Pruning/retraining cost shared by all methods; dense-versus-prepared A tracking is disclosed&quot;
+  }
+}</pre><p>See TRAINING_COSTS.json, VALIDATION_GRID.json, TEST_RESULTS.json and individual signals for full evidence. Memory-specific finite stored A/B counts are recorded per candidate.</p>
