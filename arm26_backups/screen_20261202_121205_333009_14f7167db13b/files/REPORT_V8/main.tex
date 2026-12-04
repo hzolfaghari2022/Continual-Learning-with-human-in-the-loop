@@ -171,7 +171,7 @@ These are single-seed estimates. Independent scratch learning tests the benefit 
 T01 & No CL (SAC) & 9e+04 & 3579 & 0.35 & 0.5574 & not reached / unavailable\\
 T01 & PackNet + SAC & not reached / unavailable & not reached / unavailable & 0.35 & 0.2894 & not reached / unavailable\\
 T02 & No CL (SAC) & 7e+04 & 3977 & 0.5 & 0.3038 & not reached / unavailable\\
-T02 & PackNet + SAC & not reached / unavailable & not reached / unavailable & not reached / unavailable & not reached / unavailable & not reached / unavailable\\
+T02 & PackNet + SAC & not reached / unavailable & not reached / unavailable & 0.1667 & 0.6255 & not reached / unavailable\\
 T03 & No CL (SAC) & 9e+04 & 6415 & 0.35 & 0.4222 & not reached / unavailable\\
 T03 & PackNet + SAC & not reached / unavailable & not reached / unavailable & not reached / unavailable & not reached / unavailable & not reached / unavailable\\
 T04 & No CL (SAC) & 8e+04 & 6473 & 0.35 & 0.4099 & not reached / unavailable\\
@@ -239,7 +239,7 @@ Case D is last, so its acquired and final checkpoints coincide. It cannot demons
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
 T01 & 0.5574 to 4.5970 deg; change 4.0359; Acquisition incomplete & 0.2894 to pending deg; change pending; Acquired all & pending\\
-T02 & 0.3038 to pending deg; change pending; Acquired all & pending to pending deg; change pending; Acquisition incomplete & pending\\
+T02 & 0.3038 to pending deg; change pending; Acquired all & 0.6255 to pending deg; change pending; Acquisition incomplete & pending\\
 T03 & 0.4222 to pending deg; change pending; Acquired all & pending to pending deg; change pending; Acquisition incomplete & pending\\
 T04 & 0.4099 to pending deg; change pending; Acquired all & pending to pending deg; change pending; Acquisition incomplete & pending\\
 T05 & 0.2664 to pending deg; change pending; Acquired all & pending to pending deg; change pending; Acquisition incomplete & pending\\
@@ -276,6 +276,9 @@ Intervals resample matched final reference episodes, not individual time points.
 
 
 METHOD SELECTION PENDING: scheduled final evaluations for both EWC and PackNet are not fully recorded. Do not rank unequal partial totals.
+
+
+Measured maximum change of previously reserved controller connections: 0.0000. This checks weight preservation, not overall CL superiority.
 
 
 Plain explanation: a weight is the strength of one connection inside the controller. Once PackNet finishes pruning and retraining a case, it reserves some connections and freezes them for later training. These counts explain storage allocation, not performance. The force-response figure above shows the consequence in newtons when measured. The count table excludes biases and output heads.
@@ -330,6 +333,16 @@ T09 & No CL (SAC) & 6 & 56.6849\\
 80000 & None & 0 & 203776\\
 90000 & None & 0 & 203776\\
 100000 & T01 & 20375 & 183401\\
+110000 & T01 & 20375 & 183401\\
+120000 & T01 & 20375 & 183401\\
+130000 & T01 & 20375 & 183401\\
+140000 & T01 & 20375 & 183401\\
+150000 & T01 & 20375 & 183401\\
+160000 & T01 & 20375 & 183401\\
+170000 & T01 & 20375 & 183401\\
+180000 & T01 & 20375 & 183401\\
+190000 & T01 & 20375 & 183401\\
+200000 & T01, T02 & 40750 & 163026\\
 \bottomrule\end{longtable}\endgroup
 \begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/remembered_force_response_1.pdf}
 \caption{The same stored initial-state input vectors are sent to the acquired and final controllers, without stepping physics. Bars show mean absolute change of the deterministic cable-force command. Zero means that force response was preserved at these probes; it does NOT mean zero tracking error or universally better control. PackNet selects the earlier case mask. These few initial-state probes are a mechanism check, not coverage of every state or a replacement for full trajectories.}\end{figure}
@@ -355,7 +368,7 @@ An untrained policy may fail physically. Such episodes have no invented full-mot
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
 T01 & passes 0/6 to 2/6; RMSE pending to 0.5574 & passes 0/6 to 6/6; RMSE pending to 0.2894 & pending\\
-T02 & passes 0/6 to 6/6; RMSE pending to 0.3038 & passes 0/6 to 0/0; RMSE pending to pending & pending\\
+T02 & passes 0/6 to 6/6; RMSE pending to 0.3038 & passes 0/6 to 0/6; RMSE pending to 0.6255 & pending\\
 T03 & passes 0/6 to 6/6; RMSE pending to 0.4222 & passes 0/6 to 0/0; RMSE pending to pending & pending\\
 T04 & passes 0/6 to 6/6; RMSE pending to 0.4099 & passes 0/6 to 0/0; RMSE pending to pending & pending\\
 T05 & passes 0/6 to 6/6; RMSE pending to 0.2664 & passes 0/6 to 0/0; RMSE pending to pending & pending\\
