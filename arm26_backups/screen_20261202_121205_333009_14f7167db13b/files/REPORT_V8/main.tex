@@ -48,17 +48,19 @@ T10 & Combined demand and load pulse & 0.85 & 5.0\\
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
 \toprule Case & No CL (SAC) & PackNet + SAC & EWC + SAC\\\midrule\endhead
-T01 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-T02 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-T03 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-T04 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-T05 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-T06 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-T07 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-T08 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-T09 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
-T10 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+T01 & 4.8774 deg; accurate 0/30; complete 20/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+T02 & pending deg; accurate 0/30; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+T03 & pending deg; accurate 0/30; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+T04 & pending deg; accurate 0/30; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+T05 & pending deg; accurate 0/30; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+T06 & pending deg; accurate 0/30; complete 0/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+T07 & 0.8097 deg; accurate 0/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+T08 & 0.1960 deg; accurate 30/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+T09 & 0.6233 deg; accurate 0/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
+T10 & 0.1352 deg; accurate 30/30; complete 30/30 & pending deg; accurate 0/0; complete 0/30 & pending deg; accurate 0/0; complete 0/30\\
 \bottomrule\end{longtable}\endgroup
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/final_case_comparison.pdf}
+\caption{All recorded final trials. Left uses a symmetric-log axis to keep small errors readable; use the table for exact values. Right exposes whether small error differences affect the declared accuracy criterion. Pending methods are not shown as zero. Completed-only errors require the completion table alongside them.}\end{figure}
 \clearpage
 \section{PackNet versus EWC: learning new stages}
 These plots compare acquisition in the actual later stages, not hypothetical unobserved future tasks. Forward transfer is measured against an independent same-stage SAC run from scratch. Positive PackNet-minus-EWC differences favor PackNet; negative differences favor EWC.
@@ -268,7 +270,7 @@ T10 & 0 & pending & unavailable & 0 & 0 & 0\\
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}>{\raggedright\arraybackslash}p{0.1880\linewidth}}
 \toprule Method & New steps/case & Extra updates/boundary & Wall seconds & Status\\\midrule\endhead
-No CL (SAC) & 100000 & 0 & pending & running\\
+No CL (SAC) & 100000 & 0 & 124693.0940 & completed\\
 \bottomrule\end{longtable}\endgroup
 \begingroup\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.2}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}>{\raggedright\arraybackslash}p{0.2350\linewidth}}
@@ -398,6 +400,26 @@ For each case, the first recorded reserved reference by ID is shown. Selection d
 Desired angle is black dashed; No CL is orange; PackNet is blue; EWC is purple; the known-model PID reference is green when available. The error panel resolves differences hidden by overlapping angle curves. Cable force is the control output; shoulder/yaw/load are context and are not separate learned outputs.
 
 
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/tracking_T01.pdf}
+\caption{T01 | T01\_A\_e50\_test\_00. Actual recorded traces, including startup. A failed physical trajectory stops at its recorded endpoint; no extrapolation or fabricated continuation. A lower force is beneficial only if acceptable tracking is maintained.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/tracking_T02.pdf}
+\caption{T02 | T02\_A\_e50\_test\_00. Actual recorded traces, including startup. A failed physical trajectory stops at its recorded endpoint; no extrapolation or fabricated continuation. A lower force is beneficial only if acceptable tracking is maintained.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/tracking_T03.pdf}
+\caption{T03 | T03\_A\_e50\_test\_00. Actual recorded traces, including startup. A failed physical trajectory stops at its recorded endpoint; no extrapolation or fabricated continuation. A lower force is beneficial only if acceptable tracking is maintained.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/tracking_T04.pdf}
+\caption{T04 | T04\_A\_e50\_test\_00. Actual recorded traces, including startup. A failed physical trajectory stops at its recorded endpoint; no extrapolation or fabricated continuation. A lower force is beneficial only if acceptable tracking is maintained.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/tracking_T05.pdf}
+\caption{T05 | T05\_A\_e50\_test\_00. Actual recorded traces, including startup. A failed physical trajectory stops at its recorded endpoint; no extrapolation or fabricated continuation. A lower force is beneficial only if acceptable tracking is maintained.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/tracking_T06.pdf}
+\caption{T06 | T06\_A\_e50\_test\_00. Actual recorded traces, including startup. A failed physical trajectory stops at its recorded endpoint; no extrapolation or fabricated continuation. A lower force is beneficial only if acceptable tracking is maintained.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/tracking_T07.pdf}
+\caption{T07 | T07\_A\_e50\_test\_00. Actual recorded traces, including startup. A failed physical trajectory stops at its recorded endpoint; no extrapolation or fabricated continuation. A lower force is beneficial only if acceptable tracking is maintained.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/tracking_T08.pdf}
+\caption{T08 | T08\_A\_e50\_test\_00. Actual recorded traces, including startup. A failed physical trajectory stops at its recorded endpoint; no extrapolation or fabricated continuation. A lower force is beneficial only if acceptable tracking is maintained.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/tracking_T09.pdf}
+\caption{T09 | T09\_A\_e50\_test\_00. Actual recorded traces, including startup. A failed physical trajectory stops at its recorded endpoint; no extrapolation or fabricated continuation. A lower force is beneficial only if acceptable tracking is maintained.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/tracking_T10.pdf}
+\caption{T10 | T10\_A\_e50\_test\_00. Actual recorded traces, including startup. A failed physical trajectory stops at its recorded endpoint; no extrapolation or fabricated continuation. A lower force is beneficial only if acceptable tracking is maintained.}\end{figure}
 \clearpage
 \section{Protocol, limitations and next decisions}
 Ten declared motion/load/muscle-capacity demands. Paired references, splits, force envelope, model, learning budget and observed context across methods
@@ -528,5 +550,7 @@ Force-change penalty & -0.01 (force change / 650.0)\textasciicircum{}2 & Discour
 Speed penalty & -0.05 min[(speed error / 0.5)\textasciicircum{}2, 25] & Match elbow speed; speed error is rad/s\\
 Physical failure & -20.0 & Replace that step reward and terminate invalid episode\\
 \bottomrule\end{longtable}\endgroup
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth,height=.57\textheight,keepaspectratio]{figures/reward_components.pdf}
+\caption{Measured reward components averaged per step over completed final episodes; methods with failures may be survivor-biased, so use completion counts too. Penalty terms are drawn negative. This is an optimization explanation, not a substitute for tracking and force metrics.}\end{figure}
 \clearpage
 \end{document}
