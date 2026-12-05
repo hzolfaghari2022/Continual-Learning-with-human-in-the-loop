@@ -1,0 +1,90 @@
+{
+  "Replay": {
+    "candidate": "replay_m4096_r1",
+    "B_adaptation_constraint_passed_all_seeds": true,
+    "any_eligible": true,
+    "tested_candidates": [
+      {
+        "candidate": "replay_m256_r0.25",
+        "eligible": false
+      },
+      {
+        "candidate": "replay_m256_r0.5",
+        "eligible": false
+      },
+      {
+        "candidate": "replay_m256_r1",
+        "eligible": false
+      },
+      {
+        "candidate": "replay_m1024_r0.25",
+        "eligible": true
+      },
+      {
+        "candidate": "replay_m1024_r0.5",
+        "eligible": false
+      },
+      {
+        "candidate": "replay_m1024_r1",
+        "eligible": true
+      },
+      {
+        "candidate": "replay_m4096_r0.25",
+        "eligible": true
+      },
+      {
+        "candidate": "replay_m4096_r0.5",
+        "eligible": true
+      },
+      {
+        "candidate": "replay_m4096_r1",
+        "eligible": true
+      }
+    ],
+    "rule": "Require B completion at least baseline and B completed RMSE <=1.25*max(baseline B RMSE,0.5deg) in every seed; among eligible prioritize A completion then A RMSE; if none eligible report best balanced fallback as UNQUALIFIED",
+    "settings": {
+      "kind": "replay",
+      "capacity": 4096,
+      "replay_fraction": 1.0
+    }
+  },
+  "EWC": {
+    "candidate": "ewc_l1",
+    "B_adaptation_constraint_passed_all_seeds": true,
+    "any_eligible": true,
+    "tested_candidates": [
+      {
+        "candidate": "ewc_l0.1",
+        "eligible": true
+      },
+      {
+        "candidate": "ewc_l1",
+        "eligible": true
+      },
+      {
+        "candidate": "ewc_l10",
+        "eligible": true
+      }
+    ],
+    "rule": "Require B completion at least baseline and B completed RMSE <=1.25*max(baseline B RMSE,0.5deg) in every seed; among eligible prioritize A completion then A RMSE; if none eligible report best balanced fallback as UNQUALIFIED",
+    "settings": {
+      "kind": "ewc",
+      "ewc_lambda": 1.0
+    }
+  },
+  "PackNet": {
+    "candidate": "packnet",
+    "B_adaptation_constraint_passed_all_seeds": false,
+    "any_eligible": false,
+    "tested_candidates": [
+      {
+        "candidate": "packnet",
+        "eligible": false
+      }
+    ],
+    "rule": "Require B completion at least baseline and B completed RMSE <=1.25*max(baseline B RMSE,0.5deg) in every seed; among eligible prioritize A completion then A RMSE; if none eligible report best balanced fallback as UNQUALIFIED",
+    "settings": {
+      "kind": "packnet_B"
+    }
+  }
+}
