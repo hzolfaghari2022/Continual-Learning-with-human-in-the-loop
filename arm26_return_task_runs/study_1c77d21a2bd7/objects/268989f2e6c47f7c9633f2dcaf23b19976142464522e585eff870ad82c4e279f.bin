@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx}
+\begin{document}
+\section*{Retaining A and learning B}
+\subsection*{Experiment}
+Each controller learns A, then adapts to B. Fine-tuning continues the same neural network. Replay reuses stored training examples, EWC penalizes changes in important weights, and PackNet protects A weights and uses available weights for B. The experiment uses 1 independent seed(s). All four adaptations start from the same qualified A checkpoint within each seed. The common checkpoint is pruned and retrained before branching. PackNet uses the known case identity to restore its A mask. A and B differ in muscle strength and movement distribution. The network imitates PID force demonstrations in OpenSim. Error bars show variation across seeds when multiple seeds exist. A single-seed pilot is a preliminary comparison. Failed episodes contribute to completion and success rates; tracking RMSE is computed over completed episodes. The B epoch and optimizer-update budgets are matched. Replay changes the share of fresh B samples. Parameter settings are selected on validation before final tests. Common A training, EWC importance estimation and the search over settings add cost.
+
+\subsection*{Measured outcomes}
+Fine-tuning: A motion RMSE unavailable with 0.000\% completion; B motion RMSE 0.038 degrees with 100.000\% completion. Replay: A motion RMSE 10.367 degrees with 6.667\% completion; B motion RMSE 0.049 degrees with 86.667\% completion. EWC: A motion RMSE 10.533 degrees with 33.333\% completion; B motion RMSE 0.719 degrees with 100.000\% completion. PackNet: A motion RMSE 0.130 degrees with 100.000\% completion; B motion RMSE 1.903 degrees with 80.000\% completion. Replay uses capacity 1024 and replay share 50.000\%. EWC uses penalty coefficient 10.0. PackNet uses the A inference mask on return to A.
+
+\clearpage\section*{Tracking after learning B}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/final_comparison.pdf}
+\par Frozen A/B tests: RMSE is conditional on completed trials. Read the completion panel with it. Error bars are SD across independent training seeds, not confidence intervals; one seed gives no uncertainty estimate.
+\clearpage\section*{Remembering the earlier movement}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/A_retained_accuracy.pdf}
+\par Each pair compares the same initial A checkpoint with the controller after B training on matched A test episodes. Accurate episodes must complete within both tracking thresholds. A drop indicates loss of previously demonstrated A control. PackNet uses its task-specific A mask, which restores the protected A subnetwork. A single seed shows one training realization.
+\clearpage\section*{How much A tracking changed}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/forgetting.pdf}
+\par Positive values mean A tracking worsened after B. Only matched completed pairs enter this RMSE difference. Completion failures remain separately disclosed; PackNet uses its A mask. Replay: mean change 10.337 degrees. EWC: mean change 10.197 degrees. PackNet: mean change 0.000 degrees.
+\clearpage\section*{Replay memory size}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/replay_capacity.pdf}
+\par Buffer-size and mixture effects use validation only. Capacity controls storage; replay fraction controls sampling. Samples are time-step/probe rows, not full episodes. No universal optimum is claimed.
+\clearpage\section*{Replay share of the training batch}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/replay_mixture.pdf}
+\par All-from-replay still learns B because new B training rows enter the reservoir before sampling. This is supervised reservoir replay inspired by the CLEAR ablations, not its actor-critic/V-trace/behavior-cloning algorithm.
+\clearpage\section*{Preserving A while learning B}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/validation_tradeoff.pdf}
+\par All tested candidates are shown. Candidate choice uses validation completion and a B-adaptation constraint. The highlighted ranking is not selected using held-out test results. See full validation rows for failures.
+\clearpage\section*{Agreement with the PID force teacher}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/learning_curves.pdf}
+\par Force prediction uses recorded PID states. It is not closed-loop angle accuracy. The latter is measured by the separate frozen OpenSim evaluations.
+\clearpage\section*{The same A movement after learning B}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/return_overlay.pdf}
+\par One prespecified first held-out A reference from the first seed, not a selected best example. Failed trajectories are not extrapolated.
+\clearpage\section*{Cost of B adaptation}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/training_cost.pdf}
+\par Measured final-candidate adaptation cost. Total hyperparameter search, common A preparation, EWC Fisher estimation and OpenSim evaluation are additional. See TRAINING\_COSTS.json and MECHANISM\_COSTS.json. Matched update count does not imply equal fresh-B exposure.
+\clearpage\section*{Learning the new movement}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/B_learning_speed.pdf}
+\par Each panel shows one adaptation method and the same randomly initialized B baseline. Separate panels keep equal curves visible. Every marker evaluates a frozen checkpoint on matched B test episodes. Accurate episodes must complete with motion RMSE at most 0.5 degrees and maximum motion error at most 2 degrees. Curves average seeds; shading shows one seed standard deviation when multiple seeds exist. Higher success earlier indicates faster acquisition. Overlapping curves indicate equal measured success at those checkpoints.
+\clearpage\section*{Learning B by elapsed learner time}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/B_learning_time.pdf}
+\par Each panel shows learner time for one method against the scratch baseline, with one curve per seed. Learner wall time includes force-validation and checkpoint overhead. OpenSim evaluation, A preparation and hyperparameter search are additional costs. Reaching the dotted 90\% target earlier means faster acquisition. Distinct panels preserve visibility when methods perform similarly.
+\clearpage\section*{Learning efficiency and forward transfer}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/B_forward_transfer.pdf}
+\par EWC has mean success AUC 0.887. PackNet has mean success AUC 0.753. Replay has mean success AUC 0.607. Fine-tuning has mean success AUC 0.581. Bars are sorted by measured success AUC. AUC integrates accurate-episode fraction over the fraction of the B epoch budget using the recorded checkpoints. Forward transfer is (AUC\_method - AUC\_scratch) / (1 - AUC\_scratch), paired by seed. Positive values indicate faster learning than random initialization. It is undefined if scratch AUC is one. These tracking metrics adapt the AUC idea to supervised control.
+\clearpage\section*{Time to accurate B tracking}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/B_time_to_target.pdf}
+\par The first evaluated checkpoint reaching 90\% accurate B test episodes defines acquisition time. Labels count seeds that reached the target. Means include reaching seeds only. A missing bar means the target was not reached within the budget. A zero time means the initial checkpoint already met the target. Checkpoint spacing limits time resolution, and later regressions remain visible in the learning curves.
+\end{document}
