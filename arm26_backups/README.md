@@ -2,6 +2,7 @@
 
 Every run below contains original named files in **files/**, source, models, reports and a complete chunk manifest.
 
+- [2026-12-06-Original-Zip_Arm26_Advisor7_1_102350_949470_aaf71f2fa4ea](2026-12-06-Original-Zip_Arm26_Advisor7_1_102350_949470_aaf71f2fa4ea/files/) — [manifest](2026-12-06-Original-Zip_Arm26_Advisor7_1_102350_949470_aaf71f2fa4ea/LATEST_MANIFEST.json)
 - [CL_20261204_112410_228487_da145822bcf7](CL_20261204_112410_228487_da145822bcf7/files/) — [manifest](CL_20261204_112410_228487_da145822bcf7/LATEST_MANIFEST.json)
 - [CL_20261204_142528_956348_ae460603f289](CL_20261204_142528_956348_ae460603f289/files/) — [manifest](CL_20261204_142528_956348_ae460603f289/LATEST_MANIFEST.json)
 - [CL_20261204_155307_806919_661fe25c6160](CL_20261204_155307_806919_661fe25c6160/files/) — [manifest](CL_20261204_155307_806919_661fe25c6160/LATEST_MANIFEST.json)
