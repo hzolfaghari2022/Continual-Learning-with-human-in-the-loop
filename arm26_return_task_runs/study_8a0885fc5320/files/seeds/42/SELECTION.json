@@ -1,0 +1,135 @@
+{
+  "Replay": {
+    "candidate": "replay_m4096_r0.5_mixed_stream",
+    "B_adaptation_constraint_passed_all_seeds": true,
+    "any_eligible": true,
+    "tested_candidates": [
+      {
+        "candidate": "replay_m256_r0.25_mixed_stream",
+        "eligible": false
+      },
+      {
+        "candidate": "replay_m256_r0.25_previous_only",
+        "eligible": false
+      },
+      {
+        "candidate": "replay_m256_r0.5_mixed_stream",
+        "eligible": false
+      },
+      {
+        "candidate": "replay_m256_r0.5_previous_only",
+        "eligible": false
+      },
+      {
+        "candidate": "replay_m256_r1_mixed_stream",
+        "eligible": false
+      },
+      {
+        "candidate": "replay_m256_r1_previous_only",
+        "eligible": false
+      },
+      {
+        "candidate": "replay_m1024_r0.25_mixed_stream",
+        "eligible": false
+      },
+      {
+        "candidate": "replay_m1024_r0.25_previous_only",
+        "eligible": true
+      },
+      {
+        "candidate": "replay_m1024_r0.5_mixed_stream",
+        "eligible": true
+      },
+      {
+        "candidate": "replay_m1024_r0.5_previous_only",
+        "eligible": true
+      },
+      {
+        "candidate": "replay_m1024_r1_mixed_stream",
+        "eligible": false
+      },
+      {
+        "candidate": "replay_m1024_r1_previous_only",
+        "eligible": false
+      },
+      {
+        "candidate": "replay_m4096_r0.25_mixed_stream",
+        "eligible": false
+      },
+      {
+        "candidate": "replay_m4096_r0.25_previous_only",
+        "eligible": true
+      },
+      {
+        "candidate": "replay_m4096_r0.5_mixed_stream",
+        "eligible": true
+      },
+      {
+        "candidate": "replay_m4096_r0.5_previous_only",
+        "eligible": true
+      },
+      {
+        "candidate": "replay_m4096_r1_mixed_stream",
+        "eligible": true
+      },
+      {
+        "candidate": "replay_m4096_r1_previous_only",
+        "eligible": false
+      }
+    ],
+    "rule": "Prioritize A tracking accuracy, then completion and RMSE. Require B accuracy within 10 percentage points of baseline, B completion at least baseline and B completed RMSE <=1.25*max(baseline B RMSE,0.5deg) in every seed; among eligible prioritize A accuracy, completion and RMSE; if none eligible report best balanced fallback as UNQUALIFIED",
+    "settings": {
+      "kind": "replay",
+      "capacity": 4096,
+      "replay_fraction": 0.5,
+      "memory_scope": "mixed_stream"
+    }
+  },
+  "EWC": {
+    "candidate": "ewc_l100",
+    "B_adaptation_constraint_passed_all_seeds": true,
+    "any_eligible": true,
+    "tested_candidates": [
+      {
+        "candidate": "ewc_l0.1",
+        "eligible": true
+      },
+      {
+        "candidate": "ewc_l1",
+        "eligible": false
+      },
+      {
+        "candidate": "ewc_l10",
+        "eligible": true
+      },
+      {
+        "candidate": "ewc_l100",
+        "eligible": true
+      },
+      {
+        "candidate": "ewc_l1000",
+        "eligible": false
+      }
+    ],
+    "rule": "Prioritize A tracking accuracy, then completion and RMSE. Require B accuracy within 10 percentage points of baseline, B completion at least baseline and B completed RMSE <=1.25*max(baseline B RMSE,0.5deg) in every seed; among eligible prioritize A accuracy, completion and RMSE; if none eligible report best balanced fallback as UNQUALIFIED",
+    "settings": {
+      "kind": "ewc",
+      "ewc_lambda": 100.0
+    }
+  },
+  "PackNet": {
+    "candidate": "packnet",
+    "B_adaptation_constraint_passed_all_seeds": true,
+    "any_eligible": true,
+    "tested_candidates": [
+      {
+        "candidate": "packnet",
+        "eligible": true
+      }
+    ],
+    "rule": "Prioritize A tracking accuracy, then completion and RMSE. Require B accuracy within 10 percentage points of baseline, B completion at least baseline and B completed RMSE <=1.25*max(baseline B RMSE,0.5deg) in every seed; among eligible prioritize A accuracy, completion and RMSE; if none eligible report best balanced fallback as UNQUALIFIED",
+    "settings": {
+      "kind": "packnet_B"
+    }
+  }
+}
