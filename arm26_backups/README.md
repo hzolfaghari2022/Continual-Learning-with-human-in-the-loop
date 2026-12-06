@@ -9,6 +9,7 @@ Every run below contains original named files in **files/**, source, models, rep
 - [PID300_20261204_103633_042393_01040c745fd8](PID300_20261204_103633_042393_01040c745fd8/files/) — [manifest](PID300_20261204_103633_042393_01040c745fd8/LATEST_MANIFEST.json)
 - [collect_20261114_164226_441056_ae8e0bebb808](collect_20261114_164226_441056_ae8e0bebb808/files/) — [manifest](collect_20261114_164226_441056_ae8e0bebb808/LATEST_MANIFEST.json)
 - [collection_03581ece6309](collection_03581ece6309/files/) — [manifest](collection_03581ece6309/LATEST_MANIFEST.json)
+- [collection_e6abc502f00a](collection_e6abc502f00a/files/) — [manifest](collection_e6abc502f00a/LATEST_MANIFEST.json)
 - [collection_ebfe7596a8d0](collection_ebfe7596a8d0/files/) — [manifest](collection_ebfe7596a8d0/LATEST_MANIFEST.json)
 - [collection_fa3ed4a2deab](collection_fa3ed4a2deab/files/) — [manifest](collection_fa3ed4a2deab/LATEST_MANIFEST.json)
 - [compare_20261115_073953_554679_b2af7db96391](compare_20261115_073953_554679_b2af7db96391/files/) — [manifest](compare_20261115_073953_554679_b2af7db96391/LATEST_MANIFEST.json)
