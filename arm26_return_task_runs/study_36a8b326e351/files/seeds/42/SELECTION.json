@@ -1,0 +1,32 @@
+{
+  "methods": {
+    "Fine-tuning": "Fine-tuning",
+    "PackNet": "PackNet",
+    "EWC": "EWC_100",
+    "Replay": "Replay_30_m1024"
+  },
+  "ratios": {
+    "30% old": "Replay_30_m1024",
+    "40% old": "Replay_40_m1024",
+    "50% old": "Replay_50_m1024"
+  },
+  "settings": {
+    "Fine-tuning": {
+      "kind": "ordinary"
+    },
+    "PackNet": {
+      "kind": "packnet_B"
+    },
+    "EWC": {
+      "kind": "ewc",
+      "ewc_lambda": 100.0
+    },
+    "Replay": {
+      "kind": "replay",
+      "replay_fraction": 0.3,
+      "capacity": 1024,
+      "memory_scope": "previous_only"
+    }
+  },
+  "rule": "Same final average validation success objective for all candidate hyperparameters; fixed terminal checkpoints."
+}
