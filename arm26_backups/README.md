@@ -22,6 +22,7 @@ Every run below contains original named files in **files/**, source, models, rep
 - [full_20261123_124145_924131_d57ceeff742a](full_20261123_124145_924131_d57ceeff742a/files/) — [manifest](full_20261123_124145_924131_d57ceeff742a/LATEST_MANIFEST.json)
 - [full_20261124_111244_942210_f80d7c4d0b7f](full_20261124_111244_942210_f80d7c4d0b7f/files/) — [manifest](full_20261124_111244_942210_f80d7c4d0b7f/LATEST_MANIFEST.json)
 - [full_20261124_121834_686351_c065790443fe](full_20261124_121834_686351_c065790443fe/files/) — [manifest](full_20261124_121834_686351_c065790443fe/LATEST_MANIFEST.json)
+- [github_check_83f8456b2e8d](github_check_83f8456b2e8d/files/) — [manifest](github_check_83f8456b2e8d/LATEST_MANIFEST.json)
 - [github_check_e4b53a0d9ac4](github_check_e4b53a0d9ac4/files/) — [manifest](github_check_e4b53a0d9ac4/LATEST_MANIFEST.json)
 - [pilot_20261123_151717_339410_6dc5883e7074](pilot_20261123_151717_339410_6dc5883e7074/files/) — [manifest](pilot_20261123_151717_339410_6dc5883e7074/LATEST_MANIFEST.json)
 - [pilot_20261124_100413_519798_a848881315b4](pilot_20261124_100413_519798_a848881315b4/files/) — [manifest](pilot_20261124_100413_519798_a848881315b4/LATEST_MANIFEST.json)
