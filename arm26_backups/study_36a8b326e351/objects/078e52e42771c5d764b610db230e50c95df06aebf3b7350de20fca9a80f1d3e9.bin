@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage[margin=2cm]{geometry}\usepackage{graphicx}\begin{document}
+\section*{Four-task continual control}
+Supervised PID imitation with headless CPU OpenSim and CUDA neural training. Task order: A\_90 -> B\_60 -> D\_45 -> C\_30. All candidates use fixed terminal adaptation checkpoints; hyperparameters are selected on final mean validation performance before testing. EWC uses online accumulated diagonal Fisher importance. PackNet stores known-task masks and has extra pruning/retraining cost. Replay stores previous training samples only. A success requires both motion RMSE <=0.5 degrees and maximum motion error <=2 degrees. A zero success score can coexist with reduced continuous tracking error. 1 independent seed(s); a one-seed pilot is exploratory. This adapts supervised mechanisms and does not reproduce the paper's SAC implementation or CW20 experiment.  New-data numerical solver: RungeKuttaMerson, accuracy 1e-07, maximum internal step equal to the control interval divided by 16. These settings were fixed globally after a training-only regression/convergence gate. No reference, control rate, PID gain or accuracy threshold was relaxed. Observed trajectory families: baseline\_smooth, chirp, multisine, variable\_speed. Old collections retain their original scenario coverage; new Broad collections use matched reference families across strengths. Continuation: initial A preparation reused saved weights and training-only corrective labels from an earlier run. Prior preparation time is excluded from the new run timings; provenance is in CONTINUATION.json. The original accuracy gates remain enforced. Physical model correction in Advisor7.2: the biceps-long-head wrapping ellipsoid semiaxes are reduced from 25/20/20 mm to 22.5/18/18 mm to prevent its attachment crossing the surface during moving-shoulder trials. This changes the muscle path and may change forces. All methods use the same corrected model; compare methods within this run. Earlier model results are not pooled with these results.
+\clearpage\section*{Main comparison}
+\resizebox{\textwidth}{!}{\begin{tabular}{llllll}
+\hline
+Method & Final mean success (\%) & Mean forgetting (pp) & New-task forward transfer & New-task AUC & Adapt + retrain seconds \\
+\hline
+Fine-tuning & 73.3 & 25.0 & 0.934 & 0.935 & 202.1 \\
+EWC & 93.3 & 6.7 & 0.996 & 0.996 & 251.5 \\
+Replay & 83.3 & 16.7 & 0.992 & 0.992 & 198.3 \\
+PackNet & 85.0 & 0.0 & 0.856 & 0.865 & 682.6 \\
+Scratch latest & 8.3 & N/A & Reference & See curves & See costs \\
+\hline\end{tabular}}\par Higher success, AUC and transfer are better. Lower forgetting and time are better. Forgetting averages the change from each task's post-training success to final success, including zero change for the final task. Transfer/AUC average tasks 2-4. Times include extra PackNet retraining, but exclude common preparation, Fisher estimation, physical evaluation and candidate search. Scratch latest never trained on earlier tasks; its final score includes generalization, not retention. Values are seed mean +/- sample SD when multiple seeds exist.
+\clearpage\section*{Final task accuracy (\%)}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllll}
+\hline
+Method & A\_90 & B\_60 & D\_45 & C\_30 \\
+\hline
+Fine-tuning & 20.0 & 73.3 & 100.0 & 100.0 \\
+EWC & 73.3 & 100.0 & 100.0 & 100.0 \\
+Replay & 60.0 & 86.7 & 86.7 & 100.0 \\
+PackNet & 66.7 & 100.0 & 100.0 & 73.3 \\
+Scratch latest & 0.0 & 0.0 & 6.7 & 26.7 \\
+\hline\end{tabular}}\par Success requires completion and both original tracking thresholds. RMSE includes completed movements only. Completion and success always retain all attempted test movements in their denominator. A strength label is a condition; each condition contains multiple test movements.
+\clearpage\section*{Final completed-movement RMSE (degrees)}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllll}
+\hline
+Method & A\_90 & B\_60 & D\_45 & C\_30 \\
+\hline
+Fine-tuning & 1.837 & 0.716 & 0.139 & 0.019 \\
+EWC & 0.429 & 0.168 & 0.113 & 0.042 \\
+Replay & 0.667 & 0.304 & 0.183 & 0.019 \\
+PackNet & 0.173 & 0.039 & 0.024 & 0.226 \\
+Scratch latest & 4.379 & 3.699 & 2.792 & 3.056 \\
+\hline\end{tabular}}\par Success requires completion and both original tracking thresholds. RMSE includes completed movements only. Completion and success always retain all attempted test movements in their denominator. A strength label is a condition; each condition contains multiple test movements.
+\clearpage\section*{Simulation completion (\%)}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllll}
+\hline
+Method & A\_90 & B\_60 & D\_45 & C\_30 \\
+\hline
+Fine-tuning & 100.0 & 100.0 & 100.0 & 100.0 \\
+EWC & 100.0 & 100.0 & 100.0 & 100.0 \\
+Replay & 100.0 & 100.0 & 100.0 & 100.0 \\
+PackNet & 100.0 & 100.0 & 100.0 & 100.0 \\
+Scratch latest & 100.0 & 100.0 & 100.0 & 93.3 \\
+\hline\end{tabular}}\par Success requires completion and both original tracking thresholds. RMSE includes completed movements only. Completion and success always retain all attempted test movements in their denominator. A strength label is a condition; each condition contains multiple test movements.
+\clearpage\section*{Old/new replay mixtures at fixed capacity}
+\resizebox{\textwidth}{!}{\begin{tabular}{llllll}
+\hline
+Old samples in batch & Memory samples & Final mean success (\%) & Mean forgetting (pp) & New-task AUC & Forward transfer \\
+\hline
+30\% old & 1024 & 83.3 & 16.7 & 0.992 & 0.992 \\
+40\% old & 1024 & 83.3 & 16.7 & 0.992 & 0.992 \\
+50\% old & 1024 & 85.0 & 15.0 & 0.997 & 0.997 \\
+\hline\end{tabular}}\par 30\%, 40\% and 50\% old examples are mixed with 70\%, 60\% and 50\% current-task examples. Memory contains previous tasks only, never validation or test samples. The comparison fixes memory to 1024 samples. The main Replay row may select another capacity in Full mode, using validation only. Realized fractions and memory composition are in TRAINING.json.
+\clearpage\section*{EWC initialization-pipeline check}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllll}
+\hline
+Initialization & EWC coefficient & Initial A (\%) & Final A (\%) & Final mean (\%) \\
+\hline
+EWC dense control & 10000 & 100.0 & 0.0 & 21.7 \\
+EWC pruned control & 10000 & 66.7 & 26.7 & 61.7 \\
+\hline\end{tabular}}\par The same EWC coefficient, training budget, previous-task Fisher inputs and seeds are used. The pruned control begins from the qualified pruned A controller; the dense control begins from the qualified dense A controller. Their preparation histories differ. This tests the initialization pipeline, not a claim that pruning is inherently harmful.
+\clearpage\section*{Completion versus tracking versus numerical failure}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllll}
+\hline
+Method & Accurate and completed & Completed but not accurate & Incomplete & Nonfinite-state subset \\
+\hline
+Fine-tuning & 44 & 16 & 0 & 0 \\
+EWC & 56 & 4 & 0 & 0 \\
+Replay & 50 & 10 & 0 & 0 \\
+PackNet & 51 & 9 & 0 & 0 \\
+Scratch latest & 5 & 54 & 1 & 0 \\
+\hline\end{tabular}}\par Counts cover all final task/seed test movements. Nonfinite-state detections are a subset of incomplete attempts. This classification identifies where a failure was detected; it does not by itself prove whether the cause is integration, muscle dynamics or controller behavior. Incomplete attempts are not accepted because their earlier partial tracking error was small.
+\clearpage\section*{New-task learning: epochs and seconds}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllll}
+\hline
+Method & Mean success AUC & Epochs to 90\% success & Seconds to 90\% success & Task/seed targets reached \\
+\hline
+Fine-tuning & 0.935 +/- 0.085 & 1.0 +/- 0.0 & 1.4 +/- 0.0 & 3/3 \\
+EWC & 0.996 +/- 0.004 & 0.7 +/- 0.6 & 0.9 +/- 0.8 & 3/3 \\
+Replay & 0.992 +/- 0.014 & 0.3 +/- 0.6 & 0.5 +/- 0.8 & 3/3 \\
+PackNet & 0.865 +/- 0.137 & 10.7 +/- 16.7 & 36.4 +/- 56.7 & 3/3 \\
+Scratch & 0.028 +/- 0.048 & Not reached & Not reached & 0/3 \\
+\hline\end{tabular}}\par AUC uses all new-task learning curves over the same fixed adaptation budget. Time averages include only reaching task/seed pairs, with counts shown. PackNet pruning/retraining occurs after this curve and is disclosed separately; no speed-up is inferred solely from epoch count. A missing target is not replaced by zero.
+\clearpage\section*{Overall performance and forgetting}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/main_comparison.pdf}
+\par Each method is evaluated on the same held-out movements. Error bars show variation across seeds when available. A method can preserve previously achieved skill while learning later tasks poorly, so both panels must be read together.
+\clearpage\section*{Accuracy in each condition}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/task_accuracy.pdf}
+\par Fifteen test movements in a condition are fifteen episodes, not fifteen tasks. Scratch latest is trained only on the final task; its earlier-task accuracy measures generalization. Exact movement counts remain in the result JSON.
+\clearpage\section*{Every completed movement: angle error}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/episode_errors.pdf}
+\par Each point is a completed test movement. Incomplete attempts are not drawn as zero-error points; see the completion table. The dotted line marks only the RMSE requirement. A movement can still fail the separate 2-degree maximum-error requirement.
+\clearpage\section*{Retention after each training stage}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/retention_matrix.pdf}
+\par Read down a column to see whether a learned task is retained. The diagonal shows performance immediately after learning each task. Blank cells are future tasks, not zero successes. This is a retention matrix, not the paper's pairwise forward-transfer matrix.
+\clearpage\section*{Remembering the first task}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/first_task_retention.pdf}
+\par All methods return to the same first-task movements without extra fitting. PackNet supplies the known first-task mask; exact retention is expected when that subnetwork is unchanged. Initial held-out accuracy may be below 100\% even after validation qualification.
+\clearpage\section*{Old-data mixture comparison}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/replay_ratios.pdf}
+\par Memory capacity is held fixed at 1024 examples. More old data may improve retention while reducing current-task exposure. Every ratio is measured; no preferred percentage is inserted into the results. Optimum settings are selected on validation, not by choosing the highest test bar.
+\clearpage\section*{Training data loss}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/data_loss.pdf}
+\par Actual per-epoch measurements from saved histories. Data loss excludes the EWC penalty; replay data loss uses its old/new batch mixture. Validation uses held-out PID states for the current task. Closed-loop tracking is measured separately in frozen OpenSim tests.
+\clearpage\section*{Validation force learning}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/validation.pdf}
+\par Actual per-epoch measurements from saved histories. Data loss excludes the EWC penalty; replay data loss uses its old/new batch mixture. Validation uses held-out PID states for the current task. Closed-loop tracking is measured separately in frozen OpenSim tests.
+\clearpage\section*{Learning each new task}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/new_task_curves.pdf}
+\par Frozen checkpoints are evaluated after all training and validation selection are sealed. Curves cover the common adaptation budget; PackNet's later prune/retrain phase is an additional cost and the deployed endpoint can differ. Shading is seed SD, not a confidence interval. The scratch reference is independently initialized for each new task.
+\clearpage\section*{Learning efficiency and forward transfer}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/forward_transfer.pdf}
+\par For each new task and seed, FT=(AUC\_method-AUC\_scratch)/(1-AUC\_scratch). It is undefined when scratch AUC=1. The table uses a mean over tasks 2-4, not the paper's full CW20 sequence. Positive FT is not a percentage reduction in wall time.
+\clearpage\section*{EWC coefficient comparison}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/ewc_validation.pdf}
+\par These are validation measurements used for selection, not post-test tuning. The Fisher estimate uses up to 2560 previous-task training samples and a default 1e-5 importance floor. The normalization is for a supervised scalar-force model, so the paper's coefficient is not assumed transferable unchanged.
+\clearpage\section*{Does EWC impose a meaningful penalty?}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/ewc_losses.pdf}
+\par Measured data-loss and EWC-penalty contributions from the first seed. A nonzero penalty alone does not prove sufficient retention. HISTORY.json also records the penalty/data gradient-norm ratio at the first minibatch of each epoch. Fisher sampling counts, floor fractions and distributions are saved in FISHER\_AUDIT.json.
+\clearpage\section*{PackNet capacity and computational cost}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/capacity_cost.pdf}
+\par Protected weights accumulate across tasks. Only free weights are pruned and allocated; all previous masks remain available. The final task may consume the remaining capacity. Timing includes the selected sequence's extra PackNet retraining; Fisher estimation, A preparation, simulations and hyperparameter search are additional.
+\clearpage\section*{Returning to the first movement}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/tracking_A_90.pdf}
+\par The first prespecified held-out movement from the first seed is shown for every method. Failed traces end at their actual stopping time. Overlapping curves indicate similar outputs, not missing results. This example complements all-movement tables and is not selected by accuracy.
+\clearpage\section*{Tracking the latest movement}
+\includegraphics[width=\textwidth,height=.65\textheight,keepaspectratio]{figures/tracking_C_30.pdf}
+\par The first prespecified held-out movement from the first seed is shown for every method. Failed traces end at their actual stopping time. Overlapping curves indicate similar outputs, not missing results. This example complements all-movement tables and is not selected by accuracy.
+\end{document}
