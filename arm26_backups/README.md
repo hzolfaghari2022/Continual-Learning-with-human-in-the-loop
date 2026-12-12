@@ -24,6 +24,7 @@ Every run below contains original named files in **files/**, source, models, rep
 - [full_20261124_111244_942210_f80d7c4d0b7f](full_20261124_111244_942210_f80d7c4d0b7f/files/) — [manifest](full_20261124_111244_942210_f80d7c4d0b7f/LATEST_MANIFEST.json)
 - [full_20261124_121834_686351_c065790443fe](full_20261124_121834_686351_c065790443fe/files/) — [manifest](full_20261124_121834_686351_c065790443fe/LATEST_MANIFEST.json)
 - [github_check_00092b41f8ea](github_check_00092b41f8ea/files/) — [manifest](github_check_00092b41f8ea/LATEST_MANIFEST.json)
+- [github_check_03bdffbed6d9](github_check_03bdffbed6d9/files/) — [manifest](github_check_03bdffbed6d9/LATEST_MANIFEST.json)
 - [github_check_70edd03d7ac7](github_check_70edd03d7ac7/files/) — [manifest](github_check_70edd03d7ac7/LATEST_MANIFEST.json)
 - [github_check_7a080f216664](github_check_7a080f216664/files/) — [manifest](github_check_7a080f216664/LATEST_MANIFEST.json)
 - [github_check_83f8456b2e8d](github_check_83f8456b2e8d/files/) — [manifest](github_check_83f8456b2e8d/LATEST_MANIFEST.json)
