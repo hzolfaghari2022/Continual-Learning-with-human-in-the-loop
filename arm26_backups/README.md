@@ -78,6 +78,7 @@ Every run below contains original named files in **files/**, source, models, rep
 - [study_af1a0c582b17](study_af1a0c582b17/files/) — [manifest](study_af1a0c582b17/LATEST_MANIFEST.json)
 - [study_b912db071fd8](study_b912db071fd8/files/) — [manifest](study_b912db071fd8/LATEST_MANIFEST.json)
 - [study_da5c471edbdc](study_da5c471edbdc/files/) — [manifest](study_da5c471edbdc/LATEST_MANIFEST.json)
+- [study_e3257652ddb5](study_e3257652ddb5/files/) — [manifest](study_e3257652ddb5/LATEST_MANIFEST.json)
 - [study_e759f82de813](study_e759f82de813/files/) — [manifest](study_e759f82de813/LATEST_MANIFEST.json)
 - [study_f9b466222db0](study_f9b466222db0/files/) — [manifest](study_f9b466222db0/LATEST_MANIFEST.json)
 
