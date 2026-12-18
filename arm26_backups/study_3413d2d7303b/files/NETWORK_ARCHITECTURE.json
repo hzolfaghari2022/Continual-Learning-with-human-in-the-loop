@@ -1,0 +1,165 @@
+{
+  "type": "fully connected feedforward MLP",
+  "layers": [
+    28,
+    64,
+    64,
+    1
+  ],
+  "hidden_activation": "tanh",
+  "output_activation": "linear",
+  "inputs": [
+    {
+      "index": 1,
+      "raw_feature": "angle_rad",
+      "encoded": "angle_rad / 1.0"
+    },
+    {
+      "index": 2,
+      "raw_feature": "velocity_rad_s",
+      "encoded": "velocity_rad_s / 2.0"
+    },
+    {
+      "index": 3,
+      "raw_feature": "reference_rad",
+      "encoded": "(reference_rad - angle_rad) / 0.02"
+    },
+    {
+      "index": 4,
+      "raw_feature": "reference_velocity_rad_s",
+      "encoded": "(reference_velocity_rad_s - velocity_rad_s) / 0.2"
+    },
+    {
+      "index": 5,
+      "raw_feature": "reference_acceleration_rad_s2",
+      "encoded": "reference_acceleration_rad_s2 / 10.0"
+    },
+    {
+      "index": 6,
+      "raw_feature": "mass_kg",
+      "encoded": "mass_kg / 20.0"
+    },
+    {
+      "index": 7,
+      "raw_feature": "shoulder_angle_rad",
+      "encoded": "shoulder_angle_rad / 1.0"
+    },
+    {
+      "index": 8,
+      "raw_feature": "previous_tension_N",
+      "encoded": "previous_tension_N / 650.0"
+    },
+    {
+      "index": 9,
+      "raw_feature": "error_integral_rad_s",
+      "encoded": "error_integral_rad_s / 0.10000000149011612"
+    },
+    {
+      "index": 10,
+      "raw_feature": "TRIlong_activation",
+      "encoded": "TRIlong_activation / 1.0"
+    },
+    {
+      "index": 11,
+      "raw_feature": "TRIlat_activation",
+      "encoded": "TRIlat_activation / 1.0"
+    },
+    {
+      "index": 12,
+      "raw_feature": "TRImed_activation",
+      "encoded": "TRImed_activation / 1.0"
+    },
+    {
+      "index": 13,
+      "raw_feature": "BIClong_activation",
+      "encoded": "BIClong_activation / 1.0"
+    },
+    {
+      "index": 14,
+      "raw_feature": "BICshort_activation",
+      "encoded": "BICshort_activation / 1.0"
+    },
+    {
+      "index": 15,
+      "raw_feature": "BRA_activation",
+      "encoded": "BRA_activation / 1.0"
+    },
+    {
+      "index": 16,
+      "raw_feature": "TRIlong_normalized_fiber_length",
+      "encoded": "TRIlong_normalized_fiber_length / 1.0"
+    },
+    {
+      "index": 17,
+      "raw_feature": "TRIlat_normalized_fiber_length",
+      "encoded": "TRIlat_normalized_fiber_length / 1.0"
+    },
+    {
+      "index": 18,
+      "raw_feature": "TRImed_normalized_fiber_length",
+      "encoded": "TRImed_normalized_fiber_length / 1.0"
+    },
+    {
+      "index": 19,
+      "raw_feature": "BIClong_normalized_fiber_length",
+      "encoded": "BIClong_normalized_fiber_length / 1.0"
+    },
+    {
+      "index": 20,
+      "raw_feature": "BICshort_normalized_fiber_length",
+      "encoded": "BICshort_normalized_fiber_length / 1.0"
+    },
+    {
+      "index": 21,
+      "raw_feature": "BRA_normalized_fiber_length",
+      "encoded": "BRA_normalized_fiber_length / 1.0"
+    },
+    {
+      "index": 22,
+      "raw_feature": "strength_scale",
+      "encoded": "strength_scale / 1.0"
+    },
+    {
+      "index": 23,
+      "raw_feature": "shoulder_velocity_rad_s",
+      "encoded": "shoulder_velocity_rad_s / 2.0"
+    },
+    {
+      "index": 24,
+      "raw_feature": "shoulder_acceleration_rad_s2",
+      "encoded": "shoulder_acceleration_rad_s2 / 10.0"
+    },
+    {
+      "index": 25,
+      "raw_feature": "yaw_rad",
+      "encoded": "yaw_rad / 1.5"
+    },
+    {
+      "index": 26,
+      "raw_feature": "yaw_velocity_rad_s",
+      "encoded": "yaw_velocity_rad_s / 2.0"
+    },
+    {
+      "index": 27,
+      "raw_feature": "yaw_acceleration_rad_s2",
+      "encoded": "yaw_acceleration_rad_s2 / 10.0"
+    },
+    {
+      "index": 28,
+      "raw_feature": "external_load_y_N",
+      "encoded": "external_load_y_N / 25.0"
+    }
+  ],
+  "weights": 5952,
+  "biases": 129,
+  "parameters": 6081,
+  "layer_parameters": [
+    1856,
+    4160,
+    65
+  ],
+  "output": "normalized scalar force",
+  "applied_force_N": "clip(650 * output, 0, 650)",
+  "recurrent_state": false,
+  "note": "Previous cable tension and integrated tracking error are external history features, not internal RNN state."
+}
