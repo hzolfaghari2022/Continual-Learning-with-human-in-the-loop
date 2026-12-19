@@ -1,0 +1,43 @@
+{
+  "methods": {
+    "Fine-tuning": "Fine-tuning",
+    "PackNet": "PackNet",
+    "FT tuned": "FT_low",
+    "EWC": "EWC_100",
+    "Replay": "Replay_30_m1024",
+    "PN tuned": "PN_flex"
+  },
+  "ratios": {
+    "30% old": "Replay_30_m1024",
+    "40% old": "Replay_40_m1024",
+    "50% old": "Replay_50_m1024"
+  },
+  "settings": {
+    "Fine-tuning": {
+      "kind": "ordinary"
+    },
+    "PackNet": {
+      "kind": "packnet_B"
+    },
+    "FT tuned": {
+      "kind": "ordinary",
+      "lr_scale": 0.5
+    },
+    "EWC": {
+      "kind": "ewc",
+      "ewc_lambda": 100.0
+    },
+    "Replay": {
+      "kind": "replay",
+      "replay_fraction": 0.3,
+      "capacity": 1024,
+      "memory_scope": "previous_only"
+    },
+    "PN tuned": {
+      "kind": "packnet_B",
+      "rule": "flex",
+      "lr_scale": 1.0
+    }
+  },
+  "rule": "Same final average validation objective across candidate hyperparameters; current-task deployment selected only on predeclared physical validation candidates."
+}
