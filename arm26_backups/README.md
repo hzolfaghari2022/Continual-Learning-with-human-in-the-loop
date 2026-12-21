@@ -1,6 +1,6 @@
 # Arm26 data and result backups
 
-Every run below contains original named files in **files/**, source, models, reports and a complete chunk manifest.
+Every run below has original named files in **files/** and a manifest of its selected backup scope. V5 compact backups contain reports, metrics, source and final policy exports; raw data and optimizer checkpoints remain local.
 
 - [2026-12-06-Original-Zip_Arm26_Advisor7_1_102350_949470_aaf71f2fa4ea](2026-12-06-Original-Zip_Arm26_Advisor7_1_102350_949470_aaf71f2fa4ea/files/) — [manifest](2026-12-06-Original-Zip_Arm26_Advisor7_1_102350_949470_aaf71f2fa4ea/LATEST_MANIFEST.json)
 - [2026-12-06-Original-Zip_Native_Observer_Diagnostic_105743_882117_c444656587a9](2026-12-06-Original-Zip_Native_Observer_Diagnostic_105743_882117_c444656587a9/files/) — [manifest](2026-12-06-Original-Zip_Native_Observer_Diagnostic_105743_882117_c444656587a9/LATEST_MANIFEST.json)
@@ -9,6 +9,7 @@ Every run below contains original named files in **files/**, source, models, rep
 - [CL_20261204_155307_806919_661fe25c6160](CL_20261204_155307_806919_661fe25c6160/files/) — [manifest](CL_20261204_155307_806919_661fe25c6160/LATEST_MANIFEST.json)
 - [CL_20261204_194809_355471_415d54d30786](CL_20261204_194809_355471_415d54d30786/files/) — [manifest](CL_20261204_194809_355471_415d54d30786/LATEST_MANIFEST.json)
 - [PID300_20261204_103633_042393_01040c745fd8](PID300_20261204_103633_042393_01040c745fd8/files/) — [manifest](PID300_20261204_103633_042393_01040c745fd8/LATEST_MANIFEST.json)
+- [advisor_v5_20261221_140614_37b508143bb4_compact](advisor_v5_20261221_140614_37b508143bb4_compact/files/) — [manifest](advisor_v5_20261221_140614_37b508143bb4_compact/LATEST_MANIFEST.json)
 - [collect_20261114_164226_441056_ae8e0bebb808](collect_20261114_164226_441056_ae8e0bebb808/files/) — [manifest](collect_20261114_164226_441056_ae8e0bebb808/LATEST_MANIFEST.json)
 - [collection_03581ece6309](collection_03581ece6309/files/) — [manifest](collection_03581ece6309/LATEST_MANIFEST.json)
 - [collection_19a51b65e6ab](collection_19a51b65e6ab/files/) — [manifest](collection_19a51b65e6ab/LATEST_MANIFEST.json)
