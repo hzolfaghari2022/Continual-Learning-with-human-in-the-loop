@@ -1,0 +1,1674 @@
+{
+  "protocol": {
+    "version": "fewshot_v3.2",
+    "budgets": [
+      2,
+      8
+    ],
+    "steps": 1200,
+    "seeds": [
+      21,
+      22,
+      23
+    ],
+    "tune_seeds": [
+      11
+    ],
+    "tune_budgets": [
+      2,
+      8
+    ],
+    "device": "cuda",
+    "grid": {
+      "Fine-tuning": [
+        [
+          0.0003,
+          0,
+          0,
+          0.25,
+          0.25
+        ],
+        [
+          0.0005,
+          0,
+          0,
+          0.25,
+          0.25
+        ],
+        [
+          0.001,
+          0,
+          0,
+          0.25,
+          0.25
+        ],
+        [
+          0.002,
+          0,
+          0,
+          0.25,
+          0.25
+        ],
+        [
+          0.003,
+          0,
+          0,
+          0.25,
+          0.25
+        ],
+        [
+          0.005,
+          0,
+          0,
+          0.25,
+          0.25
+        ]
+      ],
+      "Replay": [
+        [
+          0.001,
+          0,
+          0.25,
+          0.25,
+          0.25
+        ],
+        [
+          0.001,
+          0,
+          0.5,
+          0.25,
+          0.25
+        ],
+        [
+          0.001,
+          0,
+          0.75,
+          0.25,
+          0.25
+        ],
+        [
+          0.003,
+          0,
+          0.25,
+          0.25,
+          0.25
+        ],
+        [
+          0.003,
+          0,
+          0.5,
+          0.25,
+          0.25
+        ],
+        [
+          0.003,
+          0,
+          0.75,
+          0.25,
+          0.25
+        ]
+      ],
+      "EWC": [
+        [
+          0.001,
+          0.01,
+          0,
+          0.25,
+          0.25
+        ],
+        [
+          0.001,
+          0.1,
+          0,
+          0.25,
+          0.25
+        ],
+        [
+          0.001,
+          1.0,
+          0,
+          0.25,
+          0.25
+        ],
+        [
+          0.003,
+          0.01,
+          0,
+          0.25,
+          0.25
+        ],
+        [
+          0.003,
+          0.1,
+          0,
+          0.25,
+          0.25
+        ],
+        [
+          0.003,
+          1.0,
+          0,
+          0.25,
+          0.25
+        ]
+      ],
+      "PackNet": [
+        [
+          0.001,
+          0,
+          0,
+          0.25,
+          0.3
+        ],
+        [
+          0.001,
+          0,
+          0,
+          [
+            0.35,
+            0.4,
+            0.2
+          ],
+          0.35
+        ],
+        [
+          0.001,
+          0,
+          0,
+          {
+            "fractions": [
+              0.3,
+              0.4,
+              0.35
+            ],
+            "gradual": true
+          },
+          0.4
+        ],
+        [
+          0.003,
+          0,
+          0,
+          0.25,
+          0.3
+        ],
+        [
+          0.003,
+          0,
+          0,
+          [
+            0.35,
+            0.4,
+            0.2
+          ],
+          0.35
+        ],
+        [
+          0.003,
+          0,
+          0,
+          {
+            "fractions": [
+              0.3,
+              0.4,
+              0.35
+            ],
+            "gradual": true
+          },
+          0.4
+        ]
+      ]
+    },
+    "order": [
+      "A_90",
+      "B_60",
+      "C_30",
+      "D_45"
+    ],
+    "smoke": false
+  },
+  "metrics": [
+    {
+      "budget": 2,
+      "method": "Fine-tuning",
+      "seed": 21,
+      "acquisition": 5.350785136222839,
+      "acquisition_success": 1.0,
+      "zero_shot": 17.89558204015096,
+      "forgetting_N": 1.7952267328898113,
+      "signed_drift_N": -1.028306007385254,
+      "absolute_drift_N": 4.618759473164876,
+      "final_rmse": 7.274874001741409,
+      "final_success": 1.0,
+      "binary_forgetting": -0.25,
+      "rmse_transfer": 0.4494984544936891,
+      "success_transfer": 0.9761904761904762,
+      "trainable_pct": 100.0,
+      "runtime_s": 20.169679899991024
+    },
+    {
+      "budget": 2,
+      "method": "Replay",
+      "seed": 21,
+      "acquisition": 7.611087361971538,
+      "acquisition_success": 0.8333333333333334,
+      "zero_shot": 14.438488006591797,
+      "forgetting_N": 0.2799619436264038,
+      "signed_drift_N": -2.622226595878601,
+      "absolute_drift_N": 3.1821504831314087,
+      "final_rmse": 6.040127396583557,
+      "final_success": 1.0,
+      "binary_forgetting": -0.125,
+      "rmse_transfer": 0.36546025254341097,
+      "success_transfer": 0.5357142857142857,
+      "trainable_pct": 100.0,
+      "runtime_s": 27.140172799990978
+    },
+    {
+      "budget": 2,
+      "method": "EWC",
+      "seed": 21,
+      "acquisition": 6.6895599365234375,
+      "acquisition_success": 1.0,
+      "zero_shot": 13.669539292653402,
+      "forgetting_N": 0.3380170663197835,
+      "signed_drift_N": 0.09359264373779297,
+      "absolute_drift_N": 0.582441488901774,
+      "final_rmse": 7.385846257209778,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.26398461373786847,
+      "success_transfer": 0.8571428571428571,
+      "trainable_pct": 100.0,
+      "runtime_s": 20.687536000012187
+    },
+    {
+      "budget": 2,
+      "method": "PackNet",
+      "seed": 21,
+      "acquisition": 5.926175872484843,
+      "acquisition_success": 1.0,
+      "zero_shot": 17.45499833424886,
+      "forgetting_N": 0.0,
+      "signed_drift_N": 0.0,
+      "absolute_drift_N": 0.0,
+      "final_rmse": 7.078006953001022,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.4093554940482616,
+      "success_transfer": 0.9761904761904762,
+      "trainable_pct": 20.14471304061832,
+      "runtime_s": 16.142413299996406
+    },
+    {
+      "budget": 2,
+      "method": "Fine-tuning",
+      "seed": 22,
+      "acquisition": 5.206303874651591,
+      "acquisition_success": 1.0,
+      "zero_shot": 13.01357396443685,
+      "forgetting_N": 0.5345524152119955,
+      "signed_drift_N": 0.425991694132487,
+      "absolute_drift_N": 0.6431131362915039,
+      "final_rmse": 6.497767776250839,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.4235398443264676,
+      "success_transfer": 0.9333333333333332,
+      "trainable_pct": 100.0,
+      "runtime_s": 14.074468200007686
+    },
+    {
+      "budget": 2,
+      "method": "Replay",
+      "seed": 22,
+      "acquisition": 4.126997470855713,
+      "acquisition_success": 1.0,
+      "zero_shot": 15.920872688293457,
+      "forgetting_N": 0.0,
+      "signed_drift_N": -2.0590447584788003,
+      "absolute_drift_N": 2.0590447584788003,
+      "final_rmse": 4.784234464168549,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.33822383742724677,
+      "success_transfer": 0.5666666666666668,
+      "trainable_pct": 100.0,
+      "runtime_s": 53.15445770000224
+    },
+    {
+      "budget": 2,
+      "method": "EWC",
+      "seed": 22,
+      "acquisition": 5.414717475573222,
+      "acquisition_success": 1.0,
+      "zero_shot": 15.233251889546713,
+      "forgetting_N": 1.5006362994511921,
+      "signed_drift_N": 1.5006362994511921,
+      "absolute_drift_N": 1.5006362994511921,
+      "final_rmse": 8.419785261154175,
+      "final_success": 0.875,
+      "binary_forgetting": 0.125,
+      "rmse_transfer": 0.34814459455619007,
+      "success_transfer": 0.6333333333333334,
+      "trainable_pct": 100.0,
+      "runtime_s": 20.452769700001227
+    },
+    {
+      "budget": 2,
+      "method": "PackNet",
+      "seed": 22,
+      "acquisition": 5.263090809186299,
+      "acquisition_success": 1.0,
+      "zero_shot": 12.854445457458496,
+      "forgetting_N": 0.0,
+      "signed_drift_N": 0.0,
+      "absolute_drift_N": 0.0,
+      "final_rmse": 6.550560504198074,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.3244586690371872,
+      "success_transfer": 0.9666666666666668,
+      "trainable_pct": 20.14471304061832,
+      "runtime_s": 16.711234200018225
+    },
+    {
+      "budget": 2,
+      "method": "Fine-tuning",
+      "seed": 23,
+      "acquisition": 5.0803013642628985,
+      "acquisition_success": 1.0,
+      "zero_shot": 14.964223225911459,
+      "forgetting_N": 1.5372129281361897,
+      "signed_drift_N": 0.20017178853352866,
+      "absolute_drift_N": 2.874254067738851,
+      "final_rmse": 6.736161291599274,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.6000795855228127,
+      "success_transfer": 0.5555555555555568,
+      "trainable_pct": 100.0,
+      "runtime_s": 15.056197099998826
+    },
+    {
+      "budget": 2,
+      "method": "Replay",
+      "seed": 23,
+      "acquisition": 5.469807863235474,
+      "acquisition_success": 1.0,
+      "zero_shot": 17.145211855570476,
+      "forgetting_N": 0.0,
+      "signed_drift_N": -3.169784148534139,
+      "absolute_drift_N": 3.169784148534139,
+      "final_rmse": 4.591974258422852,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.5525482237434631,
+      "success_transfer": 0.5555555555555554,
+      "trainable_pct": 100.0,
+      "runtime_s": 60.61136750000878
+    },
+    {
+      "budget": 2,
+      "method": "EWC",
+      "seed": 23,
+      "acquisition": 5.629192113876343,
+      "acquisition_success": 1.0,
+      "zero_shot": 17.34008280436198,
+      "forgetting_N": 4.0602043469746905,
+      "signed_drift_N": 2.960791746775309,
+      "absolute_drift_N": 5.159616947174072,
+      "final_rmse": 9.30944436788559,
+      "final_success": 0.875,
+      "binary_forgetting": 0.125,
+      "rmse_transfer": 0.5648313626596434,
+      "success_transfer": 0.5555555555555554,
+      "trainable_pct": 100.0,
+      "runtime_s": 20.908511899993755
+    },
+    {
+      "budget": 2,
+      "method": "PackNet",
+      "seed": 23,
+      "acquisition": 5.790014266967773,
+      "acquisition_success": 1.0,
+      "zero_shot": 17.49516216913859,
+      "forgetting_N": 0.0,
+      "signed_drift_N": 0.0,
+      "absolute_drift_N": 0.0,
+      "final_rmse": 6.995027422904968,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.5428274267062895,
+      "success_transfer": 0.7222222222222228,
+      "trainable_pct": 20.14471304061832,
+      "runtime_s": 16.31057209998835
+    },
+    {
+      "budget": 8,
+      "method": "Fine-tuning",
+      "seed": 21,
+      "acquisition": 3.940837025642395,
+      "acquisition_success": 1.0,
+      "zero_shot": 18.948402404785156,
+      "forgetting_N": 4.4825408061345415,
+      "signed_drift_N": 2.0441073973973594,
+      "absolute_drift_N": 6.920974214871724,
+      "final_rmse": 8.521722972393036,
+      "final_success": 1.0,
+      "binary_forgetting": -0.25,
+      "rmse_transfer": 0.4782606557625096,
+      "success_transfer": 0.5000000000000008,
+      "trainable_pct": 100.0,
+      "runtime_s": 14.756577099993592
+    },
+    {
+      "budget": 8,
+      "method": "Replay",
+      "seed": 21,
+      "acquisition": 5.156329711278279,
+      "acquisition_success": 1.0,
+      "zero_shot": 12.793116013209024,
+      "forgetting_N": 1.0552926858266194,
+      "signed_drift_N": 0.4414710998535156,
+      "absolute_drift_N": 1.6691142717997234,
+      "final_rmse": 6.496832430362701,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.4322238628353041,
+      "success_transfer": 0.6666666666666666,
+      "trainable_pct": 100.0,
+      "runtime_s": 57.021716099989135
+    },
+    {
+      "budget": 8,
+      "method": "EWC",
+      "seed": 21,
+      "acquisition": 6.928489724795024,
+      "acquisition_success": 1.0,
+      "zero_shot": 15.48466682434082,
+      "forgetting_N": 2.826792041460673,
+      "signed_drift_N": 2.0344654321670532,
+      "absolute_drift_N": 3.619118650754293,
+      "final_rmse": 9.020698189735413,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.3534340416272171,
+      "success_transfer": 0.6666666666666666,
+      "trainable_pct": 100.0,
+      "runtime_s": 21.543196599988732
+    },
+    {
+      "budget": 8,
+      "method": "PackNet",
+      "seed": 21,
+      "acquisition": 4.68062686920166,
+      "acquisition_success": 1.0,
+      "zero_shot": 18.262335777282715,
+      "forgetting_N": 0.0,
+      "signed_drift_N": 0.0,
+      "absolute_drift_N": 0.0,
+      "final_rmse": 6.143845200538635,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.38500959127812356,
+      "success_transfer": 0.6666666666666666,
+      "trainable_pct": 20.14471304061832,
+      "runtime_s": 16.16717040000367
+    },
+    {
+      "budget": 8,
+      "method": "Fine-tuning",
+      "seed": 22,
+      "acquisition": 4.737448453903198,
+      "acquisition_success": 1.0,
+      "zero_shot": 14.12006171544393,
+      "forgetting_N": 0.5151011149088541,
+      "signed_drift_N": 0.47328559557596844,
+      "absolute_drift_N": 0.5569166342417399,
+      "final_rmse": 6.181596636772156,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.4708901281812796,
+      "success_transfer": 0.8095238095238102,
+      "trainable_pct": 100.0,
+      "runtime_s": 14.845102399995085
+    },
+    {
+      "budget": 8,
+      "method": "Replay",
+      "seed": 22,
+      "acquisition": 4.11679748694102,
+      "acquisition_success": 1.0,
+      "zero_shot": 14.65725040435791,
+      "forgetting_N": 0.06871978441874187,
+      "signed_drift_N": -1.6924301783243816,
+      "absolute_drift_N": 1.8298697471618652,
+      "final_rmse": 5.051545411348343,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.4704146256066551,
+      "success_transfer": 0.6071428571428571,
+      "trainable_pct": 100.0,
+      "runtime_s": 62.09730550000677
+    },
+    {
+      "budget": 8,
+      "method": "EWC",
+      "seed": 22,
+      "acquisition": 5.044100642204285,
+      "acquisition_success": 1.0,
+      "zero_shot": 14.711736361185709,
+      "forgetting_N": 0.544025699297587,
+      "signed_drift_N": -0.13753894964853922,
+      "absolute_drift_N": 1.2255903482437134,
+      "final_rmse": 6.913191199302673,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.4310830727383184,
+      "success_transfer": 0.6547619047619048,
+      "trainable_pct": 100.0,
+      "runtime_s": 20.69050480000442
+    },
+    {
+      "budget": 8,
+      "method": "PackNet",
+      "seed": 22,
+      "acquisition": 4.919663111368815,
+      "acquisition_success": 1.0,
+      "zero_shot": 12.964180787404379,
+      "forgetting_N": 0.0,
+      "signed_drift_N": 0.0,
+      "absolute_drift_N": 0.0,
+      "final_rmse": 6.292989730834961,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.4326338344310206,
+      "success_transfer": 0.9880952380952381,
+      "trainable_pct": 20.14471304061832,
+      "runtime_s": 17.0776060000062
+    },
+    {
+      "budget": 8,
+      "method": "Fine-tuning",
+      "seed": 23,
+      "acquisition": 3.8588839769363403,
+      "acquisition_success": 1.0,
+      "zero_shot": 14.096731980641684,
+      "forgetting_N": 2.2048407793045044,
+      "signed_drift_N": 1.1098746061325073,
+      "absolute_drift_N": 3.2998069524765015,
+      "final_rmse": 6.502375364303589,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.6147237275051528,
+      "success_transfer": 0.6666666666666674,
+      "trainable_pct": 100.0,
+      "runtime_s": 15.47644300002139
+    },
+    {
+      "budget": 8,
+      "method": "Replay",
+      "seed": 23,
+      "acquisition": 4.956910093625386,
+      "acquisition_success": 1.0,
+      "zero_shot": 16.712115446726482,
+      "forgetting_N": 0.0,
+      "signed_drift_N": -2.596690058708191,
+      "absolute_drift_N": 2.596690058708191,
+      "final_rmse": 4.637121498584747,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.5674697434091388,
+      "success_transfer": 0.5,
+      "trainable_pct": 100.0,
+      "runtime_s": 72.34794120001607
+    },
+    {
+      "budget": 8,
+      "method": "EWC",
+      "seed": 23,
+      "acquisition": 6.819858551025391,
+      "acquisition_success": 1.0,
+      "zero_shot": 19.24823792775472,
+      "forgetting_N": 0.06865628560384114,
+      "signed_drift_N": -1.1455316543579102,
+      "absolute_drift_N": 1.2828442255655925,
+      "final_rmse": 7.122701644897461,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.5708255443276347,
+      "success_transfer": 0.3333333333333341,
+      "trainable_pct": 100.0,
+      "runtime_s": 20.596973000006983
+    },
+    {
+      "budget": 8,
+      "method": "PackNet",
+      "seed": 23,
+      "acquisition": 4.6033183336257935,
+      "acquisition_success": 1.0,
+      "zero_shot": 16.8326629002889,
+      "forgetting_N": 0.0,
+      "signed_drift_N": 0.0,
+      "absolute_drift_N": 0.0,
+      "final_rmse": 6.105005472898483,
+      "final_success": 1.0,
+      "binary_forgetting": 0.0,
+      "rmse_transfer": 0.542906939407417,
+      "success_transfer": 0.5,
+      "trainable_pct": 20.14471304061832,
+      "runtime_s": 15.781473900016863
+    }
+  ],
+  "physical": [
+    {
+      "budget": 2,
+      "method": "Fine-tuning",
+      "seed": 21,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 5,
+        "rmse": 26.836493051011985
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 2,
+        "rmse": 37.60062708203154
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "Fine-tuning",
+      "seed": 21,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.6980961091706595
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.6384449340209449
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "Replay",
+      "seed": 21,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 1,
+        "rmse": 41.91030694922006
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "Replay",
+      "seed": 21,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.44142895681903727
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.6988371151449491
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "EWC",
+      "seed": 21,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "EWC",
+      "seed": 21,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.6296933874212406
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.5032163210358198
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "PackNet",
+      "seed": 21,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "PackNet",
+      "seed": 21,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.6154562259514825
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.6154562259514825
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "Fine-tuning",
+      "seed": 22,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 1,
+        "rmse": 26.906809236705755
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "Fine-tuning",
+      "seed": 22,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.621494529093529
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.40427807020500384
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "Replay",
+      "seed": 22,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 1,
+        "rmse": 17.359579527495335
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "Replay",
+      "seed": 22,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.28209262975873417
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.4324930263914639
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "EWC",
+      "seed": 22,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 1,
+        "rmse": 18.438669259904298
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "EWC",
+      "seed": 22,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.6657610479841988
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.497463582042204
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "PackNet",
+      "seed": 22,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "PackNet",
+      "seed": 22,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.5187748813591854
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.5187748813591854
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "Fine-tuning",
+      "seed": 23,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 2,
+        "rmse": 16.837364888618264
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "Fine-tuning",
+      "seed": 23,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.6274033186003255
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.3673863120064816
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "Replay",
+      "seed": 23,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 2,
+        "rmse": 27.94284228410811
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 1,
+        "rmse": 31.74139137074313
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "Replay",
+      "seed": 23,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.32903202387636243
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.47219518541348016
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "EWC",
+      "seed": 23,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "EWC",
+      "seed": 23,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.8184128252497859
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.446561462268089
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "PackNet",
+      "seed": 23,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 2,
+      "method": "PackNet",
+      "seed": 23,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.5075315747997009
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.5075315747997009
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "Fine-tuning",
+      "seed": 21,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 4,
+        "rmse": 32.22359241785885
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 1,
+        "rmse": 37.95700520943544
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "Fine-tuning",
+      "seed": 21,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.7124294111951683
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.4764513826355756
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "Replay",
+      "seed": 21,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 4,
+        "rmse": 32.144899901091804
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "Replay",
+      "seed": 21,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.3707197000609664
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.38061013527065246
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "EWC",
+      "seed": 21,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "EWC",
+      "seed": 21,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.6083095316411843
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.46787259997722097
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "PackNet",
+      "seed": 21,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "PackNet",
+      "seed": 21,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.45341193215187137
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.45341193215187137
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "Fine-tuning",
+      "seed": 22,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 1,
+        "rmse": 26.715148844400343
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "Fine-tuning",
+      "seed": 22,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.5242699045521386
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.3831704614276089
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "Replay",
+      "seed": 22,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 1,
+        "rmse": 21.384453178074846
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "Replay",
+      "seed": 22,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.3310988519706206
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.46130699127711633
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "EWC",
+      "seed": 22,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 1,
+        "rmse": 17.342775008731493
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "EWC",
+      "seed": 22,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.5743405498713029
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.48330664359639736
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "PackNet",
+      "seed": 22,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "PackNet",
+      "seed": 22,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.49364519371803606
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.49364519371803606
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "Fine-tuning",
+      "seed": 23,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 4,
+        "rmse": 32.45725930421938
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "Fine-tuning",
+      "seed": 23,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.515165897670406
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.30557924667766256
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "Replay",
+      "seed": 23,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "Replay",
+      "seed": 23,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.3218106324335339
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.41498307760752107
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "EWC",
+      "seed": 23,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "EWC",
+      "seed": 23,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.5328402413243088
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.4950012309849379
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "PackNet",
+      "seed": 23,
+      "controller": "direct",
+      "final": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 0,
+        "completed": 0,
+        "rmse": null
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    },
+    {
+      "budget": 8,
+      "method": "PackNet",
+      "seed": 23,
+      "controller": "hybrid",
+      "final": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.44123430878439285
+      },
+      "acquisition": {
+        "n": 8,
+        "passed": 8,
+        "completed": 8,
+        "rmse": 0.44123430878439285
+      },
+      "expected": 8,
+      "hashes": 14,
+      "total": 14
+    }
+  ]
+}
