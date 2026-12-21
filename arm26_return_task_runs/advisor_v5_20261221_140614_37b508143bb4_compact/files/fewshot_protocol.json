@@ -1,0 +1,974 @@
+{
+  "version": "fewshot_v5.0",
+  "heads": 1,
+  "reference_probes": false,
+  "splits": {
+    "A_90": {
+      "train": [
+        "A_90_A_45_train_00",
+        "A_90_A_45_train_04",
+        "A_90_A_55_train_02",
+        "A_90_A_55_train_06",
+        "A_90_B_50_train_03",
+        "A_90_B_50_train_07",
+        "A_90_B_60_train_01",
+        "A_90_B_60_train_05"
+      ],
+      "validation": [
+        "A_90_A_45_validation_00",
+        "A_90_B_60_validation_01"
+      ],
+      "test": [
+        "A_90_A_45_test_00",
+        "A_90_B_60_test_01"
+      ]
+    },
+    "B_60": {
+      "train": [
+        "B_60_A_45_train_00",
+        "B_60_A_45_train_04",
+        "B_60_A_55_train_02",
+        "B_60_A_55_train_06",
+        "B_60_B_50_train_03",
+        "B_60_B_50_train_07",
+        "B_60_B_60_train_01",
+        "B_60_B_60_train_05"
+      ],
+      "validation": [
+        "B_60_A_45_validation_00",
+        "B_60_B_60_validation_01"
+      ],
+      "test": [
+        "B_60_A_45_test_00",
+        "B_60_B_60_test_01"
+      ]
+    },
+    "C_30": {
+      "train": [
+        "C_30_A_45_train_00",
+        "C_30_A_45_train_04",
+        "C_30_A_55_train_02",
+        "C_30_A_55_train_06",
+        "C_30_B_50_train_03",
+        "C_30_B_50_train_07",
+        "C_30_B_60_train_01",
+        "C_30_B_60_train_05"
+      ],
+      "validation": [
+        "C_30_A_45_validation_00",
+        "C_30_B_60_validation_01"
+      ],
+      "test": [
+        "C_30_A_45_test_00",
+        "C_30_B_60_test_01"
+      ]
+    },
+    "D_45": {
+      "train": [
+        "D_45_A_45_train_00",
+        "D_45_A_45_train_04",
+        "D_45_A_55_train_02",
+        "D_45_A_55_train_06",
+        "D_45_B_50_train_03",
+        "D_45_B_50_train_07",
+        "D_45_B_60_train_01",
+        "D_45_B_60_train_05"
+      ],
+      "validation": [
+        "D_45_A_45_validation_00",
+        "D_45_B_60_validation_01"
+      ],
+      "test": [
+        "D_45_A_45_test_00",
+        "D_45_B_60_test_01"
+      ]
+    }
+  },
+  "budgets": [
+    2,
+    8
+  ],
+  "steps": 1200,
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "tune_seeds": [
+    11,
+    12
+  ],
+  "tune_budgets": [
+    2,
+    8
+  ],
+  "device": "cuda",
+  "grid": {
+    "Fine-tuning": [
+      [
+        0.0003,
+        0,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.0005,
+        0,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.001,
+        0,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.002,
+        0,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.003,
+        0,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.0001,
+        0,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.00075,
+        0,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.0015,
+        0,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.004,
+        0,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "pair_weight": 0.25
+          }
+        },
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "pair_weight": 0.75
+          }
+        },
+        0.25
+      ],
+      [
+        0.003,
+        0,
+        0,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "pair_weight": 0.25
+          }
+        },
+        0.25
+      ],
+      [
+        0.003,
+        0,
+        0,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "pair_weight": 0.75
+          }
+        },
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "command_weight": 0.15
+          }
+        },
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "command_weight": 0.5
+          }
+        },
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0,
+        {
+          "fractions": 0.25,
+          "cosine_polish": true
+        },
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0,
+        {
+          "fractions": 0.25,
+          "cosine_polish": true,
+          "objective": {
+            "pair_weight": 0.1,
+            "n_pairs": 8
+          }
+        },
+        0.25
+      ]
+    ],
+    "Replay": [
+      [
+        0.001,
+        0,
+        0.25,
+        0.25,
+        0.25
+      ],
+      [
+        0.001,
+        0,
+        0.5,
+        0.25,
+        0.25
+      ],
+      [
+        0.001,
+        0,
+        0.75,
+        0.25,
+        0.25
+      ],
+      [
+        0.003,
+        0,
+        0.25,
+        0.25,
+        0.25
+      ],
+      [
+        0.003,
+        0,
+        0.5,
+        0.25,
+        0.25
+      ],
+      [
+        0.003,
+        0,
+        0.75,
+        0.25,
+        0.25
+      ],
+      [
+        0.0005,
+        0,
+        0.25,
+        0.25,
+        0.25
+      ],
+      [
+        0.0005,
+        0,
+        0.5,
+        0.25,
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0.25,
+        0.25,
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0.5,
+        0.25,
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0.5,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "pair_weight": 0.25
+          }
+        },
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0.5,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "pair_weight": 0.75
+          }
+        },
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0.25,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "pair_weight": 0.25
+          }
+        },
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0.25,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "pair_weight": 0.75
+          }
+        },
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0.5,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "command_weight": 0.15
+          }
+        },
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0.5,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "command_weight": 0.5
+          }
+        },
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0.5,
+        {
+          "fractions": 0.25,
+          "cosine_polish": true
+        },
+        0.25
+      ],
+      [
+        0.005,
+        0,
+        0.5,
+        {
+          "fractions": 0.25,
+          "cosine_polish": true,
+          "objective": {
+            "pair_weight": 0.1,
+            "n_pairs": 8
+          }
+        },
+        0.25
+      ]
+    ],
+    "EWC": [
+      [
+        0.001,
+        0.01,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.001,
+        0.1,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.001,
+        1.0,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.003,
+        0.01,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.003,
+        0.1,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.003,
+        1.0,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.0005,
+        0.03,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.0005,
+        0.3,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.005,
+        0.03,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.005,
+        0.3,
+        0,
+        0.25,
+        0.25
+      ],
+      [
+        0.003,
+        0.1,
+        0,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "pair_weight": 0.25
+          }
+        },
+        0.25
+      ],
+      [
+        0.003,
+        0.1,
+        0,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "pair_weight": 0.75
+          }
+        },
+        0.25
+      ],
+      [
+        0.003,
+        0.01,
+        0,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "pair_weight": 0.25
+          }
+        },
+        0.25
+      ],
+      [
+        0.003,
+        0.01,
+        0,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "pair_weight": 0.75
+          }
+        },
+        0.25
+      ],
+      [
+        0.003,
+        0.1,
+        0,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "command_weight": 0.15
+          }
+        },
+        0.25
+      ],
+      [
+        0.003,
+        0.1,
+        0,
+        {
+          "fractions": 0.25,
+          "objective": {
+            "command_weight": 0.5
+          }
+        },
+        0.25
+      ],
+      [
+        0.003,
+        0.1,
+        0,
+        {
+          "fractions": 0.25,
+          "cosine_polish": true
+        },
+        0.25
+      ],
+      [
+        0.003,
+        0.1,
+        0,
+        {
+          "fractions": 0.25,
+          "cosine_polish": true,
+          "objective": {
+            "pair_weight": 0.1,
+            "n_pairs": 8
+          }
+        },
+        0.25
+      ]
+    ],
+    "PackNet": [
+      [
+        0.001,
+        0,
+        0,
+        0.25,
+        0.3
+      ],
+      [
+        0.001,
+        0,
+        0,
+        [
+          0.35,
+          0.4,
+          0.2
+        ],
+        0.35
+      ],
+      [
+        0.001,
+        0,
+        0,
+        {
+          "fractions": [
+            0.3,
+            0.4,
+            0.35
+          ],
+          "gradual": true
+        },
+        0.4
+      ],
+      [
+        0.003,
+        0,
+        0,
+        0.25,
+        0.3
+      ],
+      [
+        0.003,
+        0,
+        0,
+        [
+          0.35,
+          0.4,
+          0.2
+        ],
+        0.35
+      ],
+      [
+        0.003,
+        0,
+        0,
+        {
+          "fractions": [
+            0.3,
+            0.4,
+            0.35
+          ],
+          "gradual": true
+        },
+        0.4
+      ],
+      [
+        0.003,
+        0,
+        0,
+        {
+          "fractions": [
+            0.3,
+            0.35,
+            0.4
+          ],
+          "later_keep": [
+            0.4,
+            0.5
+          ],
+          "gradual": true,
+          "importance": "activation",
+          "rewind": true
+        },
+        0.45
+      ],
+      [
+        0.003,
+        0,
+        0,
+        {
+          "fractions": [
+            0.4,
+            0.4,
+            0.3
+          ],
+          "later_keep": [
+            0.33,
+            0.5
+          ],
+          "gradual": true,
+          "importance": "activation"
+        },
+        0.45
+      ],
+      [
+        0.005,
+        0,
+        0,
+        {
+          "fractions": [
+            0.3,
+            0.3,
+            0.25
+          ],
+          "later_keep": [
+            0.35,
+            0.5
+          ],
+          "gradual": true,
+          "rewind": true
+        },
+        0.4
+      ],
+      [
+        0.002,
+        0,
+        0,
+        {
+          "fractions": [
+            0.4,
+            0.35,
+            0.35
+          ],
+          "later_keep": [
+            0.3,
+            0.45
+          ],
+          "gradual": true,
+          "importance": "activation",
+          "rewind": true
+        },
+        0.5
+      ],
+      [
+        0.003,
+        0,
+        0,
+        {
+          "fractions": [
+            0.4,
+            0.4,
+            0.3
+          ],
+          "later_keep": [
+            0.33,
+            0.5
+          ],
+          "gradual": true,
+          "importance": "activation",
+          "objective": {
+            "pair_weight": 0.25
+          }
+        },
+        0.45
+      ],
+      [
+        0.003,
+        0,
+        0,
+        {
+          "fractions": [
+            0.4,
+            0.4,
+            0.3
+          ],
+          "later_keep": [
+            0.33,
+            0.5
+          ],
+          "gradual": true,
+          "importance": "activation",
+          "objective": {
+            "pair_weight": 0.75
+          }
+        },
+        0.45
+      ],
+      [
+        0.003,
+        0,
+        0,
+        {
+          "fractions": [
+            0.4,
+            0.4,
+            0.3
+          ],
+          "later_keep": [
+            0.33,
+            0.5
+          ],
+          "gradual": true,
+          "importance": "activation",
+          "objective": {
+            "pair_weight": 0.25
+          },
+          "stage_layer_keep": [
+            [
+              0.4,
+              0.4,
+              0.2
+            ],
+            [
+              0.33,
+              0.33,
+              0.25
+            ],
+            [
+              0.5,
+              0.5,
+              0.4
+            ]
+          ]
+        },
+        0.45
+      ],
+      [
+        0.005,
+        0,
+        0,
+        {
+          "fractions": [
+            0.3,
+            0.3,
+            0.25
+          ],
+          "later_keep": [
+            0.35,
+            0.5
+          ],
+          "gradual": true,
+          "rewind": true,
+          "objective": {
+            "pair_weight": 0.75
+          },
+          "stage_layer_keep": [
+            [
+              0.35,
+              0.35,
+              0.18
+            ],
+            [
+              0.35,
+              0.35,
+              0.25
+            ],
+            [
+              0.5,
+              0.5,
+              0.4
+            ]
+          ]
+        },
+        0.4
+      ],
+      [
+        0.003,
+        0,
+        0,
+        {
+          "fractions": [
+            0.4,
+            0.4,
+            0.3
+          ],
+          "later_keep": [
+            0.33,
+            0.5
+          ],
+          "gradual": true,
+          "importance": "activation",
+          "latent_reuse": true,
+          "rewind": false
+        },
+        0.45
+      ],
+      [
+        0.003,
+        0,
+        0,
+        {
+          "fractions": [
+            0.4,
+            0.4,
+            0.3
+          ],
+          "later_keep": [
+            0.33,
+            0.5
+          ],
+          "gradual": true,
+          "importance": "activation",
+          "objective": {
+            "command_weight": 0.15
+          },
+          "latent_reuse": true,
+          "rewind": false
+        },
+        0.45
+      ],
+      [
+        0.003,
+        0,
+        0,
+        {
+          "fractions": [
+            0.4,
+            0.4,
+            0.3
+          ],
+          "later_keep": [
+            0.33,
+            0.5
+          ],
+          "gradual": true,
+          "importance": "activation",
+          "cosine_polish": true
+        },
+        0.45
+      ],
+      [
+        0.003,
+        0,
+        0,
+        {
+          "fractions": [
+            0.4,
+            0.4,
+            0.3
+          ],
+          "later_keep": [
+            0.33,
+            0.5
+          ],
+          "gradual": true,
+          "importance": "activation",
+          "cosine_polish": true,
+          "objective": {
+            "pair_weight": 0.1,
+            "n_pairs": 8
+          }
+        },
+        0.45
+      ]
+    ]
+  },
+  "order": [
+    "A_90",
+    "B_60",
+    "C_30",
+    "D_45"
+  ],
+  "smoke": false
+}
